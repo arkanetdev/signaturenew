@@ -41,7 +41,7 @@ export function ProductCard({
     >
       {/* Product Image Container (Maison Francis Kurkdjian Soft Luxury Studio Surface) */}
       <div
-        className={`relative w-full ${imageHeightClass} bg-[#fafafa] rounded-[2px] p-6 sm:p-7 md:p-8 overflow-hidden pointer-events-none select-none`}
+        className={`bottle-stage relative w-full ${imageHeightClass} bg-[#fafafa] rounded-[2px] p-6 sm:p-7 md:p-8 overflow-hidden pointer-events-none select-none`}
       >
         {/* 1. Default Resting Bottle Display */}
         <div className="w-full h-full relative flex items-center justify-center">
