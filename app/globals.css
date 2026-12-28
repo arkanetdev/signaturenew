@@ -532,10 +532,10 @@
 @font-face{font-family:Jost;src:url('/Jost.ttf');font-weight:100 900;font-display:swap}
 :root{--font-jost:Jost}
 
-.house-header{background:#0a382f;border-bottom:1px solid #ecd39966}
-.house-header.over-photo{background:#092f29ed}
-.house-navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4vw;height:94px;color:#fff4da}
-.house-navigation img{width:166px;filter:brightness(0) invert(93%) sepia(30%) saturate(584%) hue-rotate(330deg)}
+.house-header{border-bottom:1px solid #211d181c}
+.house-header.over-photo{background:linear-gradient(#fff9,transparent)}
+.house-navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4vw;height:94px;color:#211d18}
+.house-navigation img{width:166px;filter:brightness(.46)}
 .house-navigation nav,.house-navigation button{display:flex;align-items:center;gap:2.2vw;font-size:11px;text-transform:uppercase;letter-spacing:.16em}
 .house-navigation nav:last-child{justify-content:flex-end}
 .house-navigation button{gap:12px}
@@ -549,22 +549,3 @@
  .house-navigation img{width:132px}
  .house-navigation svg{width:20px}
 }
-
-/* Storefront surfaces */
-main.flex-grow, main.flex-grow :is(section,article,div.min-h-screen)[class~="bg-[#ffffff]"]{background:#fcf7ee}
-main.flex-grow .heading-section,main.flex-grow article h1{color:#12483e}
-main.flex-grow #catalog, main.flex-grow #collection{background:#fcf7ee}
-main.flex-grow #story>div>div:first-child{background:#f0d9cb}
-main.flex-grow #story>div>div:last-child{background:#ead1ce}
-main.flex-grow article>section:nth-of-type(even){background:#e2eee5}
-main.flex-grow a[href^="/collection/"]>.bottle-stage{background:linear-gradient(145deg,#f6ebd8,#e9d6bd)}
-main.flex-grow :nth-child(3n+1)>a>.bottle-stage{background:linear-gradient(145deg,#e6f1ea,#c4ddd1)}
-main.flex-grow :nth-child(3n+2)>a>.bottle-stage{background:linear-gradient(145deg,#faebe8,#ebced0)}
-main.flex-grow :nth-child(4n)>a>.bottle-stage{background:linear-gradient(145deg,#eee9f7,#d7cde5)}
-footer#contact{background:#092f29;color:#fff4da}
-footer#contact>div:first-child{background:#edd9b9;color:#163f35}
-footer#contact button[type=submit]{background:#103e35}
-footer#contact button[type=submit]:hover{background:#6c3040}
-footer#contact>div:last-child :is(a,p,ul,li,div){color:#ebeadb;border-color:#e2c89544}
-footer#contact>div:last-child :is(h3,h4,a:hover){color:#f5ce89}
-footer#contact>div:last-child img{filter:brightness(0) invert(92%) sepia(35%)}

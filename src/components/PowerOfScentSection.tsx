@@ -25,7 +25,7 @@ const INGREDIENT_CARDS = [
 
 export function PowerOfScentSection() {
   return (
-    <section className="py-16 md:py-20 lg:py-24 px-[40px] bg-[#e0ebe4] w-full">
+    <section className="py-16 md:py-20 lg:py-24 px-[40px] bg-[#f2f2f2] w-full">
       <div className="w-full">
         
         {/* Section Header */}
