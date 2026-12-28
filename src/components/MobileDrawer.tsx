@@ -95,7 +95,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
   if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden flex justify-start">
+    <div className="fixed inset-0 z-50 flex justify-start">
       {/* Dimmed & Blurred Luxury Backdrop */}
       <div
         onClick={onClose}
@@ -112,7 +112,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile Navigation"
+        aria-label="Site navigation"
       >
         {/* ════════════════════════════════════════════════════════════════
             TOP SECTION
