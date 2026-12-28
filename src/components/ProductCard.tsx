@@ -1,0 +1,100 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+
+export interface ProductCardProps {
+  slug: string;
+  name: string;
+  sub?: string;
+  tagline?: string;
+  image: string;
+  hoverImage?: string;
+  notes?: string;
+  className?: string;
+  imageHeightClass?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  priority?: boolean;
+}
+
+export function ProductCard({
+  slug,
+  name,
+  sub,
+  tagline,
+  image,
+  hoverImage,
+  className = '',
+  imageHeightClass = 'h-[320px] sm:h-[360px] md:h-[400px] lg:h-[430px]',
+  onClick,
+  priority = false,
+}: ProductCardProps) {
+  const subtitle = sub || tagline;
+
+  return (
+    <Link
+      href={`/collection/${slug}`}
+      onClick={onClick}
+      draggable={false}
+      className={`group flex flex-col block transition-all select-none cursor-pointer ${className}`}
+    >
+      {/* Product Image Container (Maison Francis Kurkdjian Soft Luxury Studio Surface) */}
+      <div
+        className={`relative w-full ${imageHeightClass} bg-[#fafafa] rounded-[2px] p-6 sm:p-7 md:p-8 overflow-hidden pointer-events-none select-none`}
+      >
+        {/* 1. Default Resting Bottle Display */}
+        <div className="w-full h-full relative flex items-center justify-center">
+          <Image
+            src={image}
+            alt={name}
+            fill
+            priority={priority}
+            draggable={false}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className={`object-contain object-center transition-all duration-500 ease-out ${
+              hoverImage ? 'group-hover:opacity-0 group-hover:scale-95' : 'group-hover:scale-105'
+            } pointer-events-none select-none`}
+          />
+        </div>
+
+        {/* 2. Hover Packaging Box Cover */}
+        {hoverImage && (
+          <div className="absolute inset-0 bg-[#fafafa] p-3 sm:p-3.5 md:p-4 overflow-hidden flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out z-10">
+            <div className="relative w-full h-full flex items-center justify-center">
+              <Image
+                src={hoverImage}
+                alt={`${name} Packaging Box`}
+                fill
+                draggable={false}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-contain object-center origin-center scale-[1.14] group-hover:scale-[1.20] transition-transform duration-500 ease-out pointer-events-none select-none"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* 3. Bottom-Center Hover Button */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-0 group-hover:opacity-100 translate-y-1.5 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
+          <div className="h-8 sm:h-8.5 px-4 sm:px-5 rounded-full bg-white text-[#000000] border border-black/10 shadow-md flex items-center justify-center">
+            <span className="text-[10.5px] sm:text-[11px] font-body font-medium tracking-wider uppercase whitespace-nowrap">
+              EXPLORE SCENT
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Clean Product Lockup */}
+      <div className="mt-4.5 text-center sm:text-left px-1 flex flex-col items-center sm:items-start select-none">
+        <h3 className="card-title text-[15px] sm:text-[16px] uppercase text-[#000000] group-hover:text-neutral-600 transition-colors mb-1 font-normal tracking-widest text-center sm:text-left">
+          {name}
+        </h3>
+        {subtitle && (
+          <p className="small-text text-[#737373] uppercase tracking-wider text-[11.5px] sm:text-[12px] font-light text-center sm:text-left">
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </Link>
+  );
+}

@@ -1,0 +1,533 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #000000;      /* black - brand accent */
+  --color-secondary: #000000;    /* ink - main text */
+  --color-text-muted: #666666;   /* softer body text */
+
+  --color-bg: #ffffff;           /* base page surface */
+  --color-bg-alt: #f9f9f9;       /* raised surface, separates from the base */
+  --color-bg-deep: #f2f2f2;
+  --color-panel: #ffffff;
+  --color-paper: #ffffff;
+  --color-paper-dim: #f0f0f0;
+  --color-line: rgba(0, 0, 0, 0.1);
+  --color-gold: #000000;
+  --color-gold-hi: #222222;
+  --color-gold-dim: #666666;
+  --color-cream: #f9f9f9;
+  --color-ink: #000000;
+  --color-ink-dim: #666666;
+
+  /* Fonts */
+  --font-display: var(--font-jost), byredoSans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-jost), byredoSans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Strict Font Size Tokens */
+  --text-hero: clamp(2.25rem, 4.2vw, 3.5rem);   /* Level 1: Hero title */
+  --text-section: clamp(1.5rem, 2.5vw, 2.25rem); /* Level 2: All section headings */
+  --text-card: 1rem;                            /* Level 3: Card/product/icon titles */
+  --text-body: 0.9375rem;                       /* Regular body text (15px) */
+  --text-small: 0.8125rem;                      /* Small text, captions, footer links (13px) */
+  --text-button: 0.75rem;                       /* Buttons (12px) */
+  --text-eyebrow: 0.8125rem;                    /* Eyebrows & trust strip titles (13px) */
+
+  /* Line Heights */
+  --leading-hero: 1.1;
+  --leading-tight: 1.25;
+  --leading-body: 1.65;                        /* Crisp, elegant paragraph spacing */
+  --leading-small: 1.45;
+}
+
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    font-weight: 300;
+    margin: 0;
+    padding: 0;
+    /* clip, not hidden: overflow-x:hidden turns the body into a scroll
+       container, which silently stops position:sticky from working anywhere
+       on the page. clip contains the same overflow without that side effect. */
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Clean, luxury select & option styling (neutral palette, no harsh OS blue) */
+  select {
+    color-scheme: light;
+    accent-color: #000000;
+  }
+
+  select option {
+    background-color: #ffffff;
+    color: #171717;
+    padding: 8px 12px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 300;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    cursor: pointer;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus,
+  button:focus,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ────────────────────────────────────────
+   RULE SYSTEM UTILITY CLASSES
+   ──────────────────────────────────────── */
+
+/* Rule 1 — Heading Levels */
+.heading-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: var(--leading-hero);
+  color: #000000;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  line-height: var(--leading-tight);
+  color: #000000;
+}
+
+.card-title {
+  font-family: var(--font-body);
+  font-size: var(--text-card);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #000000;
+}
+
+/* Rule 2 — Body Text Sizes */
+.body-text {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: 300;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .body-text {
+    font-size: 1rem; /* 16px on lg screens */
+  }
+}
+
+.card-body-text {
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.6;
+  font-weight: 300;
+  color: var(--color-text-muted);
+}
+
+.small-text,
+.footer-link {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 300;
+  color: var(--color-text-muted);
+}
+
+/* Rule 3 — Buttons */
+.button-text {
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.button-text-lg {
+  font-family: var(--font-body);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Rule 5 — Eyebrow Labels & Trust Strip Titles */
+.eyebrow-label {
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.eyebrow-serif {
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+/* Rule 4 — Unified Professional Vertical Rhythm (5rem / 80px desktop, 3.5rem / 56px mobile) */
+.section-padding {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.gold-button {
+  background-color: #000000;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.gold-button:hover {
+  background-color: #222222;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.serif-display {
+  font-family: var(--font-display);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 140s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-slide-in {
+  animation: slideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Utility to hide scrollbars while preserving scroll functionality on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Neutral Soft Grey Scrollbar (Black & White Monochromatic) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #999999;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #999999 #f0f0f0;
+}
+
+/* Ultra-Slim Luxury Floating Scrollbar */
+.luxury-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.luxury-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.luxury-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+}
+.luxury-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+.luxury-scrollbar::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.luxury-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+}
+
+/* Sleek Luxury Dropdown Scrollbar (Ultra-thin 3.5px floating thumb, no arrows, transparent track) */
+.luxury-dropdown-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+}
+.luxury-dropdown-scroll::-webkit-scrollbar {
+  width: 3.5px !important;
+  height: 3.5px !important;
+}
+.luxury-dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.luxury-dropdown-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22) !important;
+  border-radius: 9999px !important;
+}
+.luxury-dropdown-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+.luxury-dropdown-scroll::-webkit-scrollbar-button,
+.luxury-dropdown-scroll::-webkit-scrollbar-button:start,
+.luxury-dropdown-scroll::-webkit-scrollbar-button:end {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Global suppression of scrollbar stepper arrow buttons across all browsers/OS */
+::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Mobile Hero Background Focal Point Adjustments: Shifts background image leftward on mobile screens to reveal right-hand perfume bottles */
+.hero-img-career {
+  object-position: 62% top;
+  transform: translateY(82px);
+}
+.hero-img-blog {
+  object-position: 68% top;
+}
+.hero-img-contact {
+  object-position: 68% top;
+}
+.hero-img-home-1 {
+  object-position: 49% top;
+}
+.hero-img-home-2 {
+  object-position: 56% top;
+}
+.hero-img-home-3 {
+  object-position: 67% top;
+}
+
+@media (min-width: 768px) {
+  .hero-img-career,
+  .hero-img-blog,
+  .hero-img-contact,
+  .hero-img-home-1,
+  .hero-img-home-2 {
+    object-position: center top;
+  }
+  .hero-img-career {
+    transform: none;
+  }
+}
+
+/* Editorial Rich Text Content Styling */
+.article-rich-content h1,
+.article-rich-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.875rem);
+  font-weight: 400;
+  color: #000000;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+}
+.article-rich-content h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 400;
+  color: #000000;
+  line-height: 1.3;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+.article-rich-content h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #111111;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.article-rich-content p {
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  color: #444444;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+}
+.article-rich-content ul {
+  list-style-type: disc;
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.article-rich-content ol {
+  list-style-type: decimal;
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.article-rich-content li {
+  font-size: clamp(0.9375rem, 1.05vw, 1rem);
+  color: #444444;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.article-rich-content li strong {
+  font-weight: 500;
+  color: #000000;
+}
+.article-rich-content blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background-color: #fafafa;
+  border-left: 2px solid #000000;
+  border-radius: 0 4px 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: #000000;
+  line-height: 1.7;
+}
+.article-rich-content a {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-rich-content hr {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 2rem 0;
+}
+.article-rich-content img {
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  max-width: 100%;
+  height: auto;
+}
+.article-rich-content iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 0;
+}
+.article-rich-content .sillage-media-video,
+.article-rich-content figure[data-media-type="video"] {
+  margin: 2rem 0;
+  width: 100%;
+}
+.article-rich-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+.article-rich-content th,
+.article-rich-content td {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0.65rem 0.85rem;
+}
+.article-rich-content th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* Admin Rich Text Editor: disable iframe pointer events inside editing canvas so user clicks register on parent for selection and deletion */
+.article-editor-canvas iframe {
+  pointer-events: none;
+}
+
+
+
+@font-face{font-family:Jost;src:url('/Jost.ttf');font-weight:100 900;font-display:swap}
+:root{--font-jost:Jost}

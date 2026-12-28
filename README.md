@@ -1,13 +1,20 @@
 # Signature by Sillage d’Orient
 
-Open public/index.html directly or start a local server from the project folder with Python 3.
+Next.js 15 and React 19. Use Node 22 or 24 with npm.
 
-    python3 -m http.server 3000 --bind 127.0.0.1 --directory public
+## Run locally
 
-On Windows use py instead of python3. Visit http://localhost:3000.
+1. Run `npm ci`.
+2. To enable the studio, create an untracked `.env.local` with `ADMIN_USERNAME=admin` and `ADMIN_PASSWORD=` followed by a unique, high-entropy password. Leave the password unset to disable sign-in.
+3. Run `npm run dev` and open http://localhost:3000. Use `npm run build` followed by `npm start` for the production build.
+4. With the server running, run `node tests/smoke.mjs`. The optional BASE_URL environment variable selects another local port.
 
-The static storefront uses the 20 active fragrances in the supplied catalog and photography from www.sillagedorient.com. Edit public/catalog.js to update fragrance details. Favorites are stored in the current browser. Product enquiries open an email draft to concierge@sillagedorient.com.
+## Content and operations
 
-This first build covers fragrance discovery. It does not run the previous Next.js admin, APIs, blog or careers system. No checkout or payment processing is connected.
+The home page leads to /collection, individual fragrances, /favorites, /about, /blog and its articles, /contact, /careers and each vacancy. The legacy /career route remains available. The store uses the supplied JSON content in data/store and local brand media in public. The external Elixir link follows the original purchase flow.
 
-Cormorant Garamond is distributed under the SIL Open Font License in public/media/OFL.txt.
+Use /admin to edit content. The server requires an authenticated HTTP-only session for changes. /admin/inbox displays enquiries, applications and newsletter requests. Submissions are saved in data/private/inbox.jsonl. No automated email or mailing list provider is connected. Favorites use local browser storage.
+
+Use a single Node server with persistent writable data and public/uploads directories. Back up the data and uploads before replacing a deployment. Keep submissions, uploads and credentials out of source control. Review the contact details, job availability, legal copy, retention policy, spam prevention and retail links before launch. Use HTTPS. The preview is for test submissions.
+
+See [the fragrance website review](BENCHMARK.md) for Dubai, UAE and international references.
