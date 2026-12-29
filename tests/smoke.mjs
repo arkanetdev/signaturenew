@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const base=process.env.BASE_URL || 'http://127.0.0.1:3000';
-const routes=new Set(['/','/about','/contact','/careers','/career','/blog','/collection','/favorites','/privacy','/terms','/admin','/sitemap.xml']);
+const routes=new Set(['/','/about','/contact','/careers','/career','/blog','/collection','/favorites','/scent-finder','/privacy','/terms','/admin','/sitemap.xml']);
 for(const [name,prefix] of [['products','/collection/'],['careers','/careers/'],['articles','/blog/']]){
   const list=JSON.parse(await readFile('data/store/'+name+'.json','utf8'));
   for (const item of list) if (!['Inactive','Closed','Filled'].includes(item.status)) routes.add(prefix+(item.slug||item.id));

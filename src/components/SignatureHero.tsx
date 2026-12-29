@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 const selection = [
-  {name:'Muse',tone:'#346978',copy:'White flowers and heliotrope settle into soft white musk and vanilla.'},
-  {name:'Ambre',tone:'#97502d',copy:'Saffron and warm spices unfold over labdanum, amber and sandalwood.'},
-  {name:'Aura',tone:'#286453',copy:'Passionfruit and peach give way to lily of the valley and a soft musk finish.'},
-  {name:'Rose',tone:'#8c4558',copy:'Bulgarian and Turkish roses, brightened by lemon and warmed by amber.'},
-  {name:'Sapphire',tone:'#384c88',copy:'Juniper and sage open onto iris, with a lasting trace of leather and birch.'}
+  {name:'Muse',copy:'White flowers and heliotrope settle into soft white musk and vanilla.'},
+  {name:'Ambre',copy:'Saffron and warm spices unfold over labdanum, amber and sandalwood.'},
+  {name:'Aura',copy:'Passionfruit and peach give way to lily of the valley and a soft musk finish.'},
+  {name:'Rose',copy:'Bulgarian and Turkish roses, brightened by lemon and warmed by amber.'},
+  {name:'Sapphire',copy:'Juniper and sage open onto iris, with a lasting trace of leather and birch.'}
 ];
 const bottle = (name:string) => '/images/products/'+name.toLowerCase()+'-duo-transparent.webp';
 const path = (name:string) => '/collection/'+name.toLowerCase();
@@ -53,8 +53,7 @@ export function SignatureHero(){
         const dx=touch.current[0]-e.changedTouches[0].clientX;
         if(Math.abs(dx)>Math.max(50,Math.abs(touch.current[1]-e.changedTouches[0].clientY))) select(index+(dx>0?1:-1));
       }}>
-      {selection.map((item,i)=><div key={item.name} className="aura-light" style={{background:'radial-gradient(ellipse at 51% 48%, '+item.tone+' 0%, transparent 68%)',opacity:i===index?1:0}}/>)}
-      <div className="stage-caption">In the spotlight</div>
+      <div className="stage-caption">Eau de parfum</div>
       <Link href={path(current.name)} className="stage-link" aria-label={'Explore '+current.name} onFocus={()=>setPaused(true)}>
         <h1 key={current.name} className="stage-name" style={{fontSize:'min('+ (current.name.length>6?18:current.name.length>4?24:29)+'vw, 40svh)'}}>{current.name}</h1>
         <div className="floating-flacon" key={index}>
@@ -77,22 +76,20 @@ export function SignatureHero(){
         <button aria-label="Next fragrance" onClick={()=>select(index+1)}><Arrow/></button>
       </div>
     </section>
-    <section className="signature-shelf" aria-label="Signature fragrance selection">
-      <div className="shelf-display">
-        <h2>Signature</h2>
-        <div className="shelf-row">
-          {[3,0,1,4,2].map(i=>{
-            const name=selection[i].name;
-            return <Link key={name} href={path(name)} aria-label={'Discover '+name}>
-              <img loading="lazy" src={bottle(name)} alt=""/><span>{name}</span>
-            </Link>
-          })}
-        </div>
+    <section id="editions" className="signature-shelf" aria-label="Signature fragrance selection">
+      <div className="shelf-title">
+        <h2>Selected fragrances</h2>
+        <Link href="/collection#catalog">View all <Arrow/></Link>
       </div>
-      <div className="shelf-foot">
-        <p>Five scents. Which one is yours?</p>
-        <Link href="/collection#catalog">Explore all fragrances <Arrow/></Link>
+      <div className="shelf-row">
+        {selection.map(({name})=>(
+          <Link key={name} href={path(name)}>
+            <div><img loading="lazy" src={bottle(name)} alt=""/></div>
+            <span>{name}</span>
+          </Link>
+        ))}
       </div>
+      <p id="finder">Looking for a personal recommendation? <Link href="/scent-finder">Try the scent finder</Link></p>
     </section>
   </>
 }

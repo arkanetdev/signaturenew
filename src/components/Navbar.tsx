@@ -86,7 +86,7 @@ export function Navbar() {
               <svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg><span>Menu</span>
             </button>
             <Link href="/collection" onMouseEnter={handleMouseEnterMegaMenu} onMouseLeave={handleMouseLeaveMegaMenu}>Collections</Link>
-            <Link href="/#finder" onMouseEnter={closeMegaMenuImmediately}>Scent finder</Link>
+            <Link href="/scent-finder" onMouseEnter={closeMegaMenuImmediately}>Scent finder</Link>
           </nav>
           <Link href="/" aria-label="Signature by Sillage d’Orient home" onMouseEnter={closeMegaMenuImmediately}>
             <Image src="/images/signature-logo-horizontal.webp" alt="Signature by Sillage d’Orient" width={194} height={60} priority/>

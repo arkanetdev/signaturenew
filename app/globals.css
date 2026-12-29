@@ -552,3 +552,5 @@
 .house-header.over-photo{background:linear-gradient(#04090e52,transparent);border-color:transparent}
 .house-header.over-photo .house-navigation{color:#f8f3ea}
 .house-header.over-photo .house-navigation img{filter:brightness(0) invert(1)}
+
+@font-face{font-family:Cormorant;src:url('/media/serif.ttf');font-display:swap}

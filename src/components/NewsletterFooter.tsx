@@ -3,8 +3,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function NewsletterFooter() {
+  const pathname = usePathname();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -16,6 +18,22 @@ export function NewsletterFooter() {
       else alert('Please check your email address and try again.');
     }
   };
+
+  if(pathname==='/') return <footer className="home-footer" id="contact">
+    <nav aria-label="House links">
+      <Link href="/collection">Collections</Link>
+      <Link href="/scent-finder">Scent finder</Link>
+      <Link href="/blog">Journal</Link>
+      <Link href="/careers">Careers</Link>
+      <Link href="/contact">Contact</Link>
+    </nav>
+    {subscribed ? <p role="status">Thank you for subscribing.</p> :
+      <form onSubmit={handleSubmit}>
+        <input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email for fragrance news" aria-label="Email for fragrance news"/>
+        <button type="submit">Subscribe</button>
+      </form>}
+    <div><span>© {new Date().getFullYear()} Sillage d’Orient</span><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+  </footer>;
 
   return (
     <footer id="contact" className="bg-[#ffffff] text-[#111111]">
