@@ -1,15 +1,12 @@
 import './campaign.css';
+import { StoneFinder } from '@/components/StoneFinder';
 import React from 'react';
 import type { Metadata } from 'next';
 import { constructMetadata } from '@/lib/seo';
 import { SignatureHero } from '@/components/SignatureHero';
 import { EditorialIntroSection } from '@/components/EditorialIntroSection';
 import { CatalogGrid } from '@/components/CatalogGrid';
-import { BrandStorySection } from '@/components/BrandStorySection';
-import { BrandPillarsBar } from '@/components/BrandPillarsBar';
-import { LifestyleGallery } from '@/components/LifestyleGallery';
 import { PowerOfScentSection } from '@/components/PowerOfScentSection';
-import { BrandQuadrantWheel } from '@/components/BrandQuadrantWheel';
 
 
 export const metadata: Metadata = constructMetadata({
@@ -34,6 +31,7 @@ export default function HomePage() {
           </a>)}
       </section>
       <EditorialIntroSection />
+      <StoneFinder />
       <nav aria-label="Explore by scent note" className="notes-bar">
         <span>Explore by note</span>
         {['Amber','Rose','Sandalwood','Bergamot','Musk','Saffron'].map(note=>
@@ -45,11 +43,12 @@ export default function HomePage() {
         <img src="/herotest.webp" alt="" loading="lazy"/>
         <div><span>Paris · France</span><h2>Our story</h2><span>Discover Sillage d’Orient →</span></div>
       </a>
-      <LifestyleGallery />
-      <BrandPillarsBar />
-      <BrandStorySection />
-      <BrandQuadrantWheel />
       <PowerOfScentSection />
+      <nav className="discovery-links" aria-label="More from Sillage">
+        <a href="/about#julia-volet">Meet the perfumer <span>↗</span></a>
+        <a href="/blog">Fragrance journal <span>↗</span></a>
+        <a href="/contact#form">Ask where to buy <span>↗</span></a>
+      </nav>
     </>
   );
 }

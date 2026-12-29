@@ -99,11 +99,11 @@ export function ProductDetail({ product }: { product: Product }) {
     },
     {
       q: 'Where can I purchase authentic Signature by Sillage d\'Orient creations?',
-      a: 'Signature fragrances can be acquired online through our authorized partner Elixir via the "BUY ON ELIXIR" button, as well as in authorized flagship luxury department stores, perfumery counters, and private salons worldwide.',
+      a: 'Signature fragrances can be acquired online through our authorized partner Elixir via the "VISIT ELIXIR" button, as well as in authorized flagship luxury department stores, perfumery counters, and private salons worldwide.',
     },
     {
       q: 'How can I access private concierge services or bespoke consultations?',
-      a: 'Our Private Client Concierge is at your service for personal fragrance consultations, bespoke presentation orders, and corporate gifting. You can reach out directly to our concierge team through our Contact page or click "BUY ON ELIXIR" for immediate boutique service.',
+      a: 'Our Private Client Concierge is at your service for personal fragrance consultations, bespoke presentation orders, and corporate gifting. You can reach out directly to our concierge team through our Contact page or click "VISIT ELIXIR" for immediate boutique service.',
     },
   ];
 
@@ -224,7 +224,7 @@ export function ProductDetail({ product }: { product: Product }) {
               );
             })()}
 
-            {/* Primary Showcase Action Button: BUY ON ELIXIR */}
+            {/* Primary Showcase Action Button: VISIT ELIXIR */}
             <div className="mb-6">
               <a
                 href="https://www.elixirbeauty.com/"
@@ -232,10 +232,12 @@ export function ProductDetail({ product }: { product: Product }) {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 bg-[#000000] text-white button-text hover:bg-[#222222] transition-all duration-300 shadow-sm rounded-[2px] cursor-pointer inline-flex items-center justify-center gap-3"
               >
-                <span>BUY ON ELIXIR</span>
+                <span>Visit Elixir</span>
                 <span className="text-sm">&rarr;</span>
               </a>
             </div>
+
+            <a className="inline-block mb-6 text-sm underline underline-offset-4" href={'mailto:concierge@sillagedorient.com?subject='+encodeURIComponent('Where can I try '+cleanProductName+'?')}>Ask about local availability →</a>
 
             {/* Olfactory Pyramid Summary Card (Exact Match to Reference Model with Icons) */}
             {hasNotes && (
@@ -442,66 +444,30 @@ export function ProductDetail({ product }: { product: Product }) {
             </h2>
           </div>
 
-          {/* 3-Column Botanical Notes Display (100% Transparent PNGs, No background box mismatch, Creative Base Notes) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 max-w-5xl mx-auto text-center items-start">
-            
-            {/* Top Notes */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
-                <Image
-                  src="/images/notes/top-note.webp"
-                  alt="Top Notes Minimal Botanical Sprig"
-                  fill
-                  sizes="100px"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
-                Top Notes
-              </h3>
-              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
-                {p.notes?.top?.join(', ') || ''}
-              </p>
-            </div>
-
-            {/* Heart Notes (Delicate floral bouquet - no rose, 100% transparent PNG) */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
-                <Image
-                  src="/images/notes/heart-note.webp"
-                  alt="Heart Notes Aromatic Blossom Bouquet"
-                  fill
-                  sizes="100px"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
-                Heart Notes
-              </h3>
-              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
-                {p.notes?.heart?.join(', ') || ''}
-              </p>
-            </div>
-
-            {/* Base Notes (Creative Amber Resin & Precious Spices, 100% transparent PNG) */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
-                <Image
-                  src="/images/notes/base-note.webp"
-                  alt="Base Notes Amber Resin & Precious Spices"
-                  fill
-                  sizes="100px"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
-                Base Notes
-              </h3>
-              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
-                {p.notes?.base?.join(', ') || ''}
-              </p>
-            </div>
-
+          <div className="max-w-3xl mx-auto space-y-3">
+            {(['top', 'heart', 'base'] as const).map((stage, index) => {
+              const notes = p.notes[stage];
+              if (!notes?.length) return null;
+              const explanation = [
+                'The opening you notice as soon as you spray.',
+                'The character that emerges as the opening softens.',
+                'The lingering trail left on skin as the fragrance settles.'
+              ][index];
+              return <details key={stage} open={index===0} className="group border border-black/10 bg-[#faf7f2]">
+                <summary className="flex items-center gap-5 p-5 cursor-pointer list-none">
+                  <img src={'/images/notes/'+stage+'-note.webp'} width="58" height="58" alt="" />
+                  <span className="flex-1"><strong className="block uppercase tracking-widest text-xs mb-1">{stage} notes</strong>{notes.join(', ')}</span>
+                  <span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
+                </summary>
+                <div className="px-6 pb-7">
+                  <p>{explanation}</p>
+                  <p className="text-xs uppercase tracking-widest mt-6 mb-3">Explore fragrances with</p>
+                  <div className="flex flex-wrap gap-4">{notes.map(note=>
+                    <Link key={note} className="underline underline-offset-4" href={'/collection?search='+encodeURIComponent(note)+'#catalog'}>{note} ↗</Link>
+                  )}</div>
+                </div>
+              </details>;
+            })}
           </div>
 
         </div>

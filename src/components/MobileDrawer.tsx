@@ -197,7 +197,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                 </svg>
               </button>
 
-              {/* ABOUT US (Direct link, no arrow) */}
+              <Link href="/#finder" onClick={onClose} className="py-4 text-[13px] tracking-[.22em] uppercase">Find your signature stone</Link>
               <Link
                 href="/about"
                 onClick={onClose}
