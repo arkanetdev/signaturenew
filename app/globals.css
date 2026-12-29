@@ -549,3 +549,6 @@
  .house-navigation img{width:132px}
  .house-navigation svg{width:20px}
 }
+.house-header.over-photo{background:linear-gradient(#04090e52,transparent);border-color:transparent}
+.house-header.over-photo .house-navigation{color:#f8f3ea}
+.house-header.over-photo .house-navigation img{filter:brightness(0) invert(1)}
