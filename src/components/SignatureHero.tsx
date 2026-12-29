@@ -89,7 +89,7 @@ export function SignatureHero(){
           </Link>
         ))}
       </div>
-      <p id="finder">Looking for a personal recommendation? <Link href="/scent-finder">Try the scent finder</Link></p>
+      <p id="finder">Looking for a personal recommendation? <a href="#scent-finder">Try the scent finder</a></p>
     </section>
   </>
 }

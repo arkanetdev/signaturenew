@@ -22,7 +22,7 @@ export function NewsletterFooter() {
   if(pathname==='/') return <footer className="home-footer" id="contact">
     <nav aria-label="House links">
       <Link href="/collection">Collections</Link>
-      <Link href="/scent-finder">Scent finder</Link>
+      <a href="#scent-finder">Scent finder</a>
       <Link href="/blog">Journal</Link>
       <Link href="/careers">Careers</Link>
       <Link href="/contact">Contact</Link>
@@ -32,7 +32,7 @@ export function NewsletterFooter() {
         <input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email for fragrance news" aria-label="Email for fragrance news"/>
         <button type="submit">Subscribe</button>
       </form>}
-    <div><span>© {new Date().getFullYear()} Sillage d’Orient</span><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+    <div><span>© {new Date().getFullYear()} Sillage d’Orient</span><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
   </footer>;
 
   return (
@@ -200,9 +200,9 @@ export function NewsletterFooter() {
           </p>
 
           <div className="flex items-center gap-6">
-            <a href="/privacy" className="hover:text-black transition-colors">Privacy Policy</a>
+            <a href="#privacy" className="hover:text-black transition-colors">Privacy Policy</a>
             <span>&bull;</span>
-            <a href="/terms" className="hover:text-black transition-colors">Terms &amp; Conditions</a>
+            <a href="#terms" className="hover:text-black transition-colors">Terms &amp; Conditions</a>
           </div>
         </div>
 

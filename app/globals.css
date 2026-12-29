@@ -554,3 +554,10 @@
 .house-header.over-photo .house-navigation img{filter:brightness(0) invert(1)}
 
 @font-face{font-family:Cormorant;src:url('/media/serif.ttf');font-display:swap}
+
+.store-panel{width:min(1080px,95vw);max-height:92svh;margin:auto;padding:0;background:white;color:#251f1b;overscroll-behavior:contain}
+.store-panel::backdrop{background:#100f0db3}
+body:has(.store-panel[open]){overflow:hidden}
+@media(min-width:1024px) and (max-width:1220px){
+ .house-navigation nav{gap:1.2vw;letter-spacing:.08em}
+}

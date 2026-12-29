@@ -11,9 +11,9 @@ Next.js 15 and React 19. Use Node 22 or 24 with npm.
 
 ## Content and operations
 
-The home page leads to /collection, individual fragrances, /favorites, /about, /blog and its articles, /contact, /careers and each vacancy. The legacy /career route remains available. The store uses the supplied JSON content in data/store and local brand media in public. The external Elixir link follows the original purchase flow.
+The home page leads to /collection, individual fragrances, /about, /blog and its articles, /contact, /careers and each vacancy. The legacy /career route remains available. The scent finder, favorites, terms and privacy open in dialogs. The store uses the supplied JSON content in data/store and local brand media in public. The external Elixir link follows the original purchase flow.
 
-Use /admin to edit content. The server requires an authenticated HTTP-only session for changes. /admin/inbox displays enquiries, applications and newsletter requests. Submissions are saved in data/private/inbox.jsonl. No automated email or mailing list provider is connected. Favorites use local browser storage.
+Use /admin to edit content. The server requires an authenticated HTTP-only session for changes. /admin?inbox=1 displays enquiries, applications and newsletter requests. Submissions are saved in data/private/inbox.jsonl. No automated email or mailing list provider is connected. Favorites use local browser storage.
 
 Use a single Node server with persistent writable data and public/uploads directories. Back up the data and uploads before replacing a deployment. Keep submissions, uploads and credentials out of source control. Review the contact details, job availability, legal copy, retention policy, spam prevention and retail links before launch. Use HTTPS. The preview is for test submissions.
 

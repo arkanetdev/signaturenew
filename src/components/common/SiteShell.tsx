@@ -1,5 +1,6 @@
 'use client';
 
+import {StorePanels} from '../panels/StorePanels';
 import {syncProductsWithServer} from "@/lib/productStorage";
 import {syncArticlesWithServer} from "@/lib/blogStorage";
 import {syncCareersWithServer} from "@/lib/careerStorage";
@@ -31,6 +32,7 @@ export function SiteShell({ children }: SiteShellProps) {
       <Navbar />
       <main className="flex-grow">{children}</main>
       <NewsletterFooter />
+      <StorePanels />
     </>
   );
 }

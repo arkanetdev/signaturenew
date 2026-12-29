@@ -197,7 +197,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                 </svg>
               </button>
 
-              <Link href="/scent-finder" onClick={onClose} className="py-4 text-[13px] tracking-[.22em] uppercase">Find your signature stone</Link>
+              <a href="#scent-finder" onClick={onClose} className="py-4 text-[13px] tracking-[.22em] uppercase">Find your signature stone</a>
               <Link
                 href="/about"
                 onClick={onClose}

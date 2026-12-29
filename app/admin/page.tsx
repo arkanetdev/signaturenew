@@ -1,3 +1,4 @@
+import Inbox from './Inbox';
 import React from 'react';
 import type { Metadata } from 'next';
 import { constructMetadata } from '@/lib/seo';
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AdminPage() {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ inbox?: string }> }) {
+  if ((await searchParams).inbox === "1") return <Inbox />;
   return <AdminDashboard />;
 }

@@ -1,7 +1,6 @@
 import { authorized } from '@/lib/session';
 import { redirect } from 'next/navigation';
-import { GET } from '../../api/inbox/route';
-export const metadata={robots:{index:false}};
+import { GET } from '../api/inbox/route';
 export default async function Inbox(){
   if(!await authorized()) redirect('/admin');
   const rows: {received:string,data:Record<string,unknown>}[] = await (await GET()).json();

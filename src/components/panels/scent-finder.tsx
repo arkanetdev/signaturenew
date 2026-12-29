@@ -1,17 +1,11 @@
 import './finder.css';
 import Link from 'next/link';
 import { StoneFinder } from '@/components/StoneFinder';
-import { constructMetadata } from '@/lib/seo';
 
-export const metadata = constructMetadata({
-  title: 'Scent Finder | Signature by Sillage d’Orient',
-  description: 'Answer three questions to discover your gemstone fragrance or explore perfumes by note.',
-  canonical: 'https://www.sillagedorient.com/scent-finder',
-});
 
 export default function FinderPage(){
   return <div className="finder-page">
-    <h1>Scent finder</h1>
+    <h2 className="panel-title">Scent finder</h2>
     <StoneFinder />
     <nav aria-label="Explore by scent note" className="notes-bar">
       <span>Explore by note</span>

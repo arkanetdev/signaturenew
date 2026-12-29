@@ -26,6 +26,6 @@
  .finder-answers button{padding:13px 4px}
 }
 
-.finder-page{padding:clamp(108px,10vw,165px) 5vw 6vw;max-width:1700px;margin:auto}
-.finder-page h1{font:400 clamp(42px,5vw,72px)/1 Cormorant,serif;text-align:center;margin-bottom:36px}
+.finder-page{padding:0 4% 24px;max-width:1700px;margin:auto}
+.finder-page .panel-title{font:400 clamp(42px,5vw,72px)/1 Cormorant,serif;text-align:center;margin-bottom:36px}
 .finder-page .notes-bar{background:white}

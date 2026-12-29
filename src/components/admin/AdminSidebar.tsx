@@ -259,7 +259,7 @@ export function AdminSidebar({
           </nav>
         </div>
 
-        <a className="px-6 py-3 text-sm text-white border-t border-white/10" href="/admin/inbox">Inbox</a>
+        <a className="px-6 py-3 text-sm text-white border-t border-white/10" href="/admin?inbox=1">Inbox</a>
         {/* Bottom User Profile Section */}
         <div className="p-4 border-t border-white/10 flex items-center justify-between bg-black/30">
           <div className="flex items-center gap-3">

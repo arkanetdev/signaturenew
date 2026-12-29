@@ -38,8 +38,8 @@ export function Save({slug}:{slug:string}){
 export function Saved(){
   const items=useFavorites();
   const list=getStoredProducts().filter(p=>items.includes(p.slug)&&p.status!=='Inactive');
-  return <section className="max-w-7xl mx-auto px-6 pt-40 pb-24 text-center">
-    <h1 className="heading-section mb-10">Your favorites</h1>
+  return <section className="max-w-7xl mx-auto px-6 pt-4 pb-14 text-center">
+    <h2 className="heading-section mb-10">Your favorites</h2>
     {!list.length && <p className="mb-10">Select the heart on a fragrance to save it on this device.</p>}
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">{list.map(p=>
       <div key={p.slug} className="relative"><ProductCard {...getProductCardItem(p)}/><div className="absolute top-2 right-2"><Save slug={p.slug}/></div></div>)}</div>

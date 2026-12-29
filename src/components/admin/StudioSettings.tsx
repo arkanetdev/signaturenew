@@ -73,7 +73,7 @@ export function StudioSettings({
             </div>
 
             <div className="flex items-center justify-between py-2 border-b border-black/5">
-              <a href="/admin/inbox" target="_blank" className="underline">View enquiries, applications and subscriptions</a>
+              <a href="/admin?inbox=1" target="_blank" className="underline">View enquiries, applications and subscriptions</a>
             </div>
             <div className="flex items-center justify-between py-2">
               <span className="text-neutral-500">Session Status</span>
