@@ -1,3 +1,11 @@
+# Signature storefront preview
+
+Run `npm run preview:storefront` from the repository root with Node 24, then open http://127.0.0.1:4173. This is the development preview for the Prostack handoff. No package installation is needed for preview or `npm run check:storefront`. Run `npm ci` before `npm run lint:storefront`.
+
+See [project status](PROJECT-STATUS.md) and [integration requirements](INTEGRATION-STATUS.md). Keep the preview private. Use test data only.
+
+---
+
 # Signature by Sillage d’Orient
 
 Next.js 15 and React 19. Use Node 22 or 24 with npm.

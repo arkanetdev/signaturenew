@@ -865,7 +865,7 @@ export function ArticleAddEdit({
           {/* Curated Suggestions */}
           <div className="pt-3 border-t border-black/[0.04] space-y-2">
             <span className="block text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
-              Official Sillage d'Orient Signature Tags (Click to toggle)
+              Official Sillage d&apos;Orient Signature Tags (Click to toggle)
             </span>
 
             <div className="flex flex-wrap items-center gap-1.5">

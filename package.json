@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "preview:storefront": "node storefront/preview.mjs",
+    "check:storefront": "node storefront/check.mjs && node --check storefront/preview.mjs && node --check storefront/ui.js",
+    "lint:storefront": "eslint -c storefront/eslint.config.mjs storefront",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
