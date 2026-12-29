@@ -120,7 +120,7 @@ export function CatalogGrid() {
 
   return (
     <section id="collection" className="pt-6 pb-12 sm:pb-18 md:pb-22 bg-[#ffffff] relative overflow-hidden">
-      
+
       {/* Section Header */}
       <div className="w-full px-6 sm:px-8 md:px-[40px] mb-8 sm:mb-13 text-center">
         <h2 className="heading-section uppercase tracking-widest">
@@ -131,7 +131,7 @@ export function CatalogGrid() {
       {/* Carousel Area with Consistent Page Margins Matching the Website */}
       <div className="w-full px-6 sm:px-8 md:px-[40px]">
         <div className="relative w-full group/carousel">
-          
+
           {/* Left Scroll Arrow (Desktop only - hidden initially, appears when scrolled) */}
           {canScrollLeft && (
             <button
@@ -213,6 +213,7 @@ export function CatalogGrid() {
             <span className="button-text-lg text-[#000000] group-hover:text-neutral-600 transition-colors mb-1.5 font-medium tracking-[0.24em] uppercase text-xs sm:text-[13px]">
               EXPLORE COLLECTION
             </span>
+            <div className="w-8 h-[1px] bg-black group-hover:w-16 transition-all duration-300" />
           </Link>
         </div>
       </div>

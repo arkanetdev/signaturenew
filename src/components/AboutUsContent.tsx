@@ -1,4 +1,3 @@
-import { AboutGemstonesSection } from './about/AboutGemstonesSection';
 import React from 'react';
 import { CommonHeroSection } from './common/CommonHeroSection';
 import { AboutBrandStorySection } from './about/AboutBrandStorySection';
@@ -21,7 +20,6 @@ export function AboutUsContent() {
       />
       <AboutBrandStorySection />
       <AboutHeritageSection />
-      <AboutGemstonesSection />
       <AboutJuliaVoletSection />
       <AboutPowerOfScentCollectionSection />
     </div>

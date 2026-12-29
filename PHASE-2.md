@@ -1,6 +1,6 @@
 # Signature visual review
 
-Run `npm run preview:storefront` on Node 24. The default URL is http://127.0.0.1:4173. If an earlier preview is already running, set SIGNATURE_PORT to a free local port before launching. Restart the preview after changing the server templates. Use fictional form details only.
+Run `npm run preview:concept` on Node 24. The default URL is http://127.0.0.1:4173. If an earlier preview is already running, set SIGNATURE_PORT to a free local port before launching. Restart the preview after changing the server templates. Use fictional form details only.
 
 [Desktop](previews/desktop.jpg) · [Mobile](previews/mobile.jpg) · [Jade](previews/jade.jpg)
 

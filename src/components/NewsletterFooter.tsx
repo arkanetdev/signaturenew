@@ -3,10 +3,8 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
 export function NewsletterFooter() {
-  const pathname = usePathname();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -19,28 +17,12 @@ export function NewsletterFooter() {
     }
   };
 
-  if(pathname==='/') return <footer className="home-footer" id="contact">
-    <nav aria-label="House links">
-      <Link href="/collection">Collections</Link>
-      <a href="#scent-finder">Scent finder</a>
-      <Link href="/blog">Journal</Link>
-      <Link href="/careers">Careers</Link>
-      <Link href="/contact">Contact</Link>
-    </nav>
-    {subscribed ? <p role="status">Thank you for subscribing.</p> :
-      <form onSubmit={handleSubmit}>
-        <input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email for fragrance news" aria-label="Email for fragrance news"/>
-        <button type="submit">Subscribe</button>
-      </form>}
-    <div><span>© {new Date().getFullYear()} Sillage d’Orient</span><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
-  </footer>;
-
   return (
     <footer id="contact" className="bg-[#ffffff] text-[#111111]">
-      
+
       {/* Section 7: Newsletter Banner */}
       <div className="section-padding px-6 md:px-12 bg-[#f9f9f9] relative overflow-hidden border-b border-black/10">
-        
+
         {/* Background Newsletter Photography */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
@@ -53,7 +35,7 @@ export function NewsletterFooter() {
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          
+
           {/* Title (Level 2) */}
           <h2 className="heading-section uppercase mb-3">
             A WORLD OF RARE FRAGRANCES
@@ -71,7 +53,7 @@ export function NewsletterFooter() {
                 MERCI BEAUCOUP
               </p>
               <p className="small-text text-[#666666] italic">
-                Thank you for joining the Signature Private Circle.
+                Your newsletter request has been recorded.
               </p>
             </div>
           ) : (
@@ -103,7 +85,7 @@ export function NewsletterFooter() {
       {/* Section 8: Main Brand Footer */}
       <div className="pt-10 pb-6 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
-          
+
           {/* Column 1: Logo Emblem, Quote, PARIS | FRANCE & Social Links */}
           <div className="lg:col-span-4 flex flex-col items-start">
             <Link href="/" className="mb-4 flex items-center group">

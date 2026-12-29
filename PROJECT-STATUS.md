@@ -1,6 +1,6 @@
 # Signature development preview
 
-Run `npm run preview:storefront` on Node 24 and open http://127.0.0.1:4173. The preview uses the supplied store JSON and WebP assets. Use fictional test data only. The production site and domain are unchanged.
+Run `npm run preview:concept` on Node 24 and open http://127.0.0.1:4173. The preview uses the supplied store JSON and WebP assets. Use fictional test data only. The production site and domain are unchanged.
 
 ## Scope
 

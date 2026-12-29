@@ -95,7 +95,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
   if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-start">
+    <div className="fixed inset-0 z-50 lg:hidden flex justify-start">
       {/* Dimmed & Blurred Luxury Backdrop */}
       <div
         onClick={onClose}
@@ -112,7 +112,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="Site navigation"
+        aria-label="Mobile Navigation"
       >
         {/* ════════════════════════════════════════════════════════════════
             TOP SECTION
@@ -197,7 +197,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                 </svg>
               </button>
 
-              <a href="#scent-finder" onClick={onClose} className="py-4 text-[13px] tracking-[.22em] uppercase">Find your signature stone</a>
+              {/* ABOUT US (Direct link, no arrow) */}
               <Link
                 href="/about"
                 onClick={onClose}

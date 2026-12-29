@@ -1,5 +1,4 @@
 'use client';
-import {Save} from "./Favorites";
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -17,11 +16,11 @@ import { getStoredProducts } from '@/lib/productStorage';
 export function CollectionCatalog() {
   const searchParams = useSearchParams();
   const [navVisible, setNavVisible] = useState(true);
-  
+
   // Filter Tray State
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  
+
   // Sort State
   const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'name-asc' | 'name-desc'>('featured');
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
@@ -185,7 +184,7 @@ export function CollectionCatalog() {
 
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#111111]">
-      
+
       {/* 1. FULL-BLEED COLLECTION HERO SECTION (Using CommonHeroSection) */}
       <CommonHeroSection
         title={<>THE SIGNATURE<br />COLLECTIONS</>}
@@ -200,7 +199,7 @@ export function CollectionCatalog() {
 
       {/* 2. CATALOG HUB SECTION */}
       <section id="catalog" className="section-padding scroll-mt-28">
-        
+
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-12 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
           <h2 className="heading-section uppercase mb-3">
@@ -215,7 +214,7 @@ export function CollectionCatalog() {
         {/* 3. ULTRA-CLEAN MINIMAL FILTER & SORT BAR (Zero Border Lines, No Badge Count) */}
         <div className="w-full px-6 md:px-10 lg:px-[40px] py-3 mb-2">
           <div className="flex items-center justify-between">
-            
+
             {/* Left: Filter By Category Accordion Trigger */}
             <button
               onClick={() => setIsFilterOpen(!isFilterOpen)}
@@ -358,7 +357,6 @@ export function CollectionCatalog() {
           {sortedProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
               {sortedProducts.map((item) => (
-                <div className="relative" key={item.slug}>
                 <ProductCard
                   key={item.slug}
                   slug={item.slug}
@@ -368,7 +366,6 @@ export function CollectionCatalog() {
                   image={item.image}
                   hoverImage={item.hoverImage}
                 />
-                <div className="absolute top-2 right-2"><Save slug={item.slug}/></div></div>
               ))}
             </div>
           ) : (

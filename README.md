@@ -1,16 +1,14 @@
-# Signature storefront preview
-
-[Phase 2 visual report and previews](PHASE-2.md)
-
-Run `npm run preview:storefront` from the repository root with Node 24, then open http://127.0.0.1:4173. This is the development preview for the Prostack handoff. No package installation is needed for preview or `npm run check:storefront`. Run `npm ci` before `npm run lint:storefront`.
-
-See [project status](PROJECT-STATUS.md) and [integration requirements](INTEGRATION-STATUS.md). Keep the preview private. Use test data only.
-
----
-
 # Signature by Sillage d’Orient
 
 Next.js 15 and React 19. Use Node 22 or 24 with npm.
+
+## Original design baseline
+
+The active site uses the archived Signature layouts, white header, campaign slideshow, gemstone collection, product details and newsletter footer. Current catalogue storage, inbox and admin authentication remain in place. After installing dependencies, run `npm run preview:storefront` and open http://127.0.0.1:4178. Set SIGNATURE_PREVIEW=1 before building a staging copy to disable indexing.
+
+[Desktop](previews/original-desktop.jpg) · [Mobile](previews/original-mobile.jpg)
+
+The separate [Phase 2 concept](PHASE-2.md) is preserved under storefront/ for later work. Run `npm run preview:concept` to review it. Its integration notes and route inventory apply only to that concept.
 
 ## Run locally
 

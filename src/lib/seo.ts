@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+const indexable = process.env.NODE_ENV === 'production' && process.env.SIGNATURE_PREVIEW !== '1';
+
 export const SITE_CONFIG = {
   name: "SIGNATURE by Sillage d'Orient",
   title: "SIGNATURE by Sillage d'Orient | Luxury Niche Perfumes",
@@ -106,11 +108,11 @@ export function constructMetadata({
       images: [image],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: indexable,
+      follow: indexable,
       googleBot: {
-        index: true,
-        follow: true,
+        index: indexable,
+        follow: indexable,
         'max-image-preview': 'large',
       },
     },

@@ -4,7 +4,7 @@
 
 The supplied repository is a Next.js migration source. It contains no Prostack theme, SDK or confirmed template interface. The separate storefront directory uses plain HTML, CSS and browser JavaScript with Node for local rendering. It is a porting reference, not an installable Prostack package. No external writes are required to preview it.
 
-Use Node 24 and run `npm run preview:storefront`. Only loopback is bound. The preview supplies noindex headers, noindex metadata and robots exclusion. The sitemap uses the proposed production host and excludes private screens, search and pending policy pages. Do not remove staging controls without approval. The root Next.js commands still serve the old site.
+Use Node 24 and run `npm run preview:concept`. Only loopback is bound. The preview supplies noindex headers, noindex metadata and robots exclusion. The sitemap uses the proposed production host and excludes private screens, search and pending policy pages. Do not remove staging controls without approval. The root Next.js commands still serve the old site.
 
 ## Data and templates
 

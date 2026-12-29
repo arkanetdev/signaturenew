@@ -1,5 +1,4 @@
 'use client';
-import {Save} from "./Favorites";
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -10,10 +9,10 @@ import { getStoredProducts } from '@/lib/productStorage';
 
 export function ProductDetail({ product }: { product: Product }) {
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
-  
+
   // Accordions on right column
   const [openAccordion, setOpenAccordion] = useState<string | null>('notes');
-  
+
   // FAQ accordion
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -91,28 +90,28 @@ export function ProductDetail({ product }: { product: Product }) {
   const FAQ_ITEMS = [
     {
       q: 'How should I apply and store this fragrance for maximum longevity?',
-      a: 'Spray on pulse points such as the wrists, neck, and behind the ears, where natural body warmth diffuses the fragrance throughout the day. Avoid rubbing the wrists together after spraying, as this crushes the delicate top notes. Store your flacon in a cool, dark environment away from direct sunlight and heat to preserve the purity of the raw essences.',
+      a: 'Spray on pulse points—such as the wrists, neck, and behind the ears—where natural body warmth diffuses the fragrance throughout the day. Avoid rubbing the wrists together after spraying, as this crushes the delicate top notes. Store your flacon in a cool, dark environment away from direct sunlight and heat to preserve the purity of the raw essences.',
     },
     {
       q: 'What is included in the Signature presentation coffret?',
-      a: 'Each 100ml Eau de Parfum is housed in our signature weighted flacon with a precision atomizer and presented inside an individually crafted, gold embossed luxury presentation coffret bearing the royal crest of Sillage d\'Orient Paris.',
+      a: 'Each 100ml Eau de Parfum is housed in our signature weighted flacon with a precision atomizer and presented inside an individually crafted, gold-embossed luxury presentation coffret bearing the royal crest of Sillage d\'Orient Paris.',
     },
     {
       q: 'Where can I purchase authentic Signature by Sillage d\'Orient creations?',
-      a: 'Signature fragrances can be acquired online through our authorized partner Elixir via the "VISIT ELIXIR" button, as well as in authorized flagship luxury department stores, perfumery counters, and private salons worldwide.',
+      a: 'Signature fragrances can be acquired online through our authorized partner Elixir via the "BUY ON ELIXIR" button, as well as in authorized flagship luxury department stores, perfumery counters, and private salons worldwide.',
     },
     {
       q: 'How can I access private concierge services or bespoke consultations?',
-      a: 'Our Private Client Concierge is at your service for personal fragrance consultations, bespoke presentation orders, and corporate gifting. You can reach out directly to our concierge team through our Contact page or click "VISIT ELIXIR" for immediate boutique service.',
+      a: 'Our Private Client Concierge is at your service for personal fragrance consultations, bespoke presentation orders, and corporate gifting. You can reach out directly to our concierge team through our Contact page or click "BUY ON ELIXIR" for immediate boutique service.',
     },
   ];
 
   return (
     <article className="min-h-screen bg-[#ffffff] text-[#000000] pt-[100px] sm:pt-[115px] lg:pt-[125px] pb-0">
-      
+
       {/* 1. HERO SECTION: 2-COLUMN LAYOUT MATCHING REFERENCE DESIGN */}
       <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px] pt-2 md:pt-4 mb-0">
-        
+
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
@@ -127,10 +126,10 @@ export function ProductDetail({ product }: { product: Product }) {
 
         {/* 2-Column Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-start">
-          
+
           {/* LEFT COLUMN: Vertical Thumbnails Strip + Big Stage Image */}
           <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4 sm:gap-6 items-start">
-            
+
             {/* Vertical Thumbnail Strip: only shown when multiple gallery images exist */}
             {galleryImages.length > 1 && (
               <div className="flex sm:flex-col gap-2.5 sm:gap-3 flex-shrink-0 w-full sm:w-20 lg:w-24 overflow-x-auto sm:overflow-x-visible pb-2 sm:pb-0">
@@ -191,12 +190,11 @@ export function ProductDetail({ product }: { product: Product }) {
 
           {/* RIGHT COLUMN: Haute Parfumerie Details, Accordions & Concierge CTA (Sticky on scroll) */}
           <div className="lg:col-span-5 flex flex-col justify-start text-left pt-2 lg:pt-0 lg:sticky lg:top-28 self-start">
-            
+
             {/* Title */}
             <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-display font-normal tracking-[0.05em] uppercase leading-tight mb-2 text-[#000000]">
               {cleanProductName}
             </h1>
-            <div className="self-start"><Save slug={p.slug}/></div>
 
             {/* Product Tagline (e.g. THE SPIRIT OF ROYALTY) */}
             <p className="text-xs sm:text-sm font-display tracking-[0.25em] uppercase text-[#666666] mb-3 sm:mb-4">
@@ -224,7 +222,7 @@ export function ProductDetail({ product }: { product: Product }) {
               );
             })()}
 
-            {/* Primary Showcase Action Button: VISIT ELIXIR */}
+            {/* Primary Showcase Action Button: BUY ON ELIXIR */}
             <div className="mb-6">
               <a
                 href="https://www.elixirbeauty.com/"
@@ -232,18 +230,16 @@ export function ProductDetail({ product }: { product: Product }) {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 bg-[#000000] text-white button-text hover:bg-[#222222] transition-all duration-300 shadow-sm rounded-[2px] cursor-pointer inline-flex items-center justify-center gap-3"
               >
-                <span>Visit Elixir</span>
+                <span>BUY ON ELIXIR</span>
                 <span className="text-sm">&rarr;</span>
               </a>
             </div>
-
-            <a className="inline-block mb-6 text-sm underline underline-offset-4" href={'mailto:concierge@sillagedorient.com?subject='+encodeURIComponent('Where can I try '+cleanProductName+'?')}>Ask about local availability →</a>
 
             {/* Olfactory Pyramid Summary Card (Exact Match to Reference Model with Icons) */}
             {hasNotes && (
             <div className="bg-[#ffffff] border border-black/[0.1] rounded-[8px] p-4 sm:p-5 mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
               <div className="divide-y divide-black/[0.07]">
-                
+
                 {/* 1. TOP NOTES ROW */}
                 <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 py-3 sm:py-3.5 first:pt-0">
                   <div className="w-7 h-7 flex-shrink-0 flex items-center justify-center text-[#845f3e] mt-0.5 sm:mt-0">
@@ -307,7 +303,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
             {/* Accordions List (Matching The Woods Collection UI) */}
             <div className="border-t border-black/10 divide-y divide-black/10">
-              
+
               {/* Accordion 1: PRODUCT STORY & LEGEND */}
               <div className="py-4">
                 <button
@@ -319,7 +315,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     PRODUCT DESCRIPTION &amp; STORY
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'story' ? '⌃' : '⌄'}
+                    {openAccordion === 'story' ? '−' : '+'}
                   </span>
                 </button>
 
@@ -348,7 +344,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     OLFACTORY EMOTION &amp; QUADRANT
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'quadrant' ? '⌃' : '⌄'}
+                    {openAccordion === 'quadrant' ? '−' : '+'}
                   </span>
                 </button>
 
@@ -377,7 +373,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     CRAFTED IN FRANCE
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'france' ? '⌃' : '⌄'}
+                    {openAccordion === 'france' ? '−' : '+'}
                   </span>
                 </button>
 
@@ -387,7 +383,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       Born in the heart of Paris, Signature by Sillage d&apos;Orient honors French royalty traditions where bespoke essences adorned courtiers and monarchs.
                     </p>
                     <p>
-                      Formulated by master French perfumers in Grasse and Paris, our flacons undergo multistage artisanal cold maceration to preserve the nobility of raw essences.
+                      Formulated by master French perfumers in Grasse and Paris, our flacons undergo multi-stage artisanal cold-maceration to preserve the nobility of raw essences.
                     </p>
                   </div>
                 )}
@@ -404,7 +400,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     CONCIERGE &amp; BOUTIQUE SERVICES
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'concierge' ? '⌃' : '⌄'}
+                    {openAccordion === 'concierge' ? '−' : '+'}
                   </span>
                 </button>
 
@@ -436,7 +432,7 @@ export function ProductDetail({ product }: { product: Product }) {
       {hasNotes && (
       <section className="pt-[32px] sm:pt-[40px] pb-16 sm:pb-20 bg-[#ffffff]">
         <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px]">
-          
+
           {/* Section Title */}
           <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
             <h2 className="heading-section uppercase text-[#000000] text-2xl sm:text-3xl tracking-[0.2em] font-normal">
@@ -444,30 +440,66 @@ export function ProductDetail({ product }: { product: Product }) {
             </h2>
           </div>
 
-          <div className="max-w-3xl mx-auto space-y-3">
-            {(['top', 'heart', 'base'] as const).map((stage, index) => {
-              const notes = p.notes[stage];
-              if (!notes?.length) return null;
-              const explanation = [
-                'The opening you notice as soon as you spray.',
-                'The character that emerges as the opening softens.',
-                'The lingering trail left on skin as the fragrance settles.'
-              ][index];
-              return <details key={stage} open={index===0} className="group border border-black/10 bg-[#faf7f2]">
-                <summary className="flex items-center gap-5 p-5 cursor-pointer list-none">
-                  <img src={'/images/notes/'+stage+'-note.webp'} width="58" height="58" alt="" />
-                  <span className="flex-1"><strong className="block uppercase tracking-widest text-xs mb-1">{stage} notes</strong>{notes.join(', ')}</span>
-                  <span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
-                </summary>
-                <div className="px-6 pb-7">
-                  <p>{explanation}</p>
-                  <p className="text-xs uppercase tracking-widest mt-6 mb-3">Explore fragrances with</p>
-                  <div className="flex flex-wrap gap-4">{notes.map(note=>
-                    <Link key={note} className="underline underline-offset-4" href={'/collection?search='+encodeURIComponent(note)+'#catalog'}>{note} ↗</Link>
-                  )}</div>
-                </div>
-              </details>;
-            })}
+          {/* 3-Column Botanical Notes Display (100% Transparent PNGs, No background box mismatch, Creative Base Notes) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 max-w-5xl mx-auto text-center items-start">
+
+            {/* Top Notes */}
+            <div className="flex flex-col items-center">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+                <Image
+                  src="/images/notes/top-note.webp"
+                  alt="Top Notes Minimal Botanical Sprig"
+                  fill
+                  sizes="100px"
+                  className="object-contain"
+                />
+              </div>
+              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
+                Top Notes
+              </h3>
+              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
+                {p.notes?.top?.join(', ') || ''}
+              </p>
+            </div>
+
+            {/* Heart Notes (Delicate floral bouquet - no rose, 100% transparent PNG) */}
+            <div className="flex flex-col items-center">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+                <Image
+                  src="/images/notes/heart-note.webp"
+                  alt="Heart Notes Aromatic Blossom Bouquet"
+                  fill
+                  sizes="100px"
+                  className="object-contain"
+                />
+              </div>
+              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
+                Heart Notes
+              </h3>
+              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
+                {p.notes?.heart?.join(', ') || ''}
+              </p>
+            </div>
+
+            {/* Base Notes (Creative Amber Resin & Precious Spices, 100% transparent PNG) */}
+            <div className="flex flex-col items-center">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+                <Image
+                  src="/images/notes/base-note.webp"
+                  alt="Base Notes Amber Resin & Precious Spices"
+                  fill
+                  sizes="100px"
+                  className="object-contain"
+                />
+              </div>
+              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
+                Base Notes
+              </h3>
+              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
+                {p.notes?.base?.join(', ') || ''}
+              </p>
+            </div>
+
           </div>
 
         </div>
@@ -477,12 +509,12 @@ export function ProductDetail({ product }: { product: Product }) {
       {/* 3. MASTER SCENT CREATOR SHOWCASE (JULIA VOLET - COMPACT MINIMAL EDITORIAL STYLE) */}
       <section className="w-full bg-[#f6f5f3] py-12 sm:py-14 lg:py-16">
         <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px]">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-            
+
             {/* Left Column: Ultra-Minimal Quote & Name Only */}
             <div className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1">
-              
+
               {/* Subtle Minimal Eyebrow */}
               <span className="text-[11px] font-display tracking-[0.25em] uppercase text-[#888888] mb-3.5 block">
                 THE PERFUMER
@@ -526,7 +558,7 @@ export function ProductDetail({ product }: { product: Product }) {
       {/* 4. "FREQUENTLY ASKED QUESTIONS" ACCORDION SECTION */}
       <section className="py-20 sm:py-28 bg-[#ffffff] border-t border-b border-black/10">
         <div className="max-w-4xl lg:max-w-5xl mx-auto px-6 sm:px-8">
-          
+
           <div className="text-center mb-12 sm:mb-16 space-y-2.5">
             <span className="font-display text-xs sm:text-[13px] tracking-[0.3em] uppercase text-[#777777] block font-light">
               ASSISTANCE &amp; DETAILS
@@ -550,7 +582,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       {faq.q}
                     </span>
                     <span className="text-xl sm:text-2xl text-[#000000] font-light shrink-0 transition-transform duration-200">
-                      {isOpen ? '⌃' : '⌄'}
+                      {isOpen ? '−' : '+'}
                     </span>
                   </button>
 
@@ -569,7 +601,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
       {/* 5. "RELATED PRODUCTS" GRID */}
       <section className="pt-16 sm:pt-20 pb-8 sm:pb-10 w-full px-6 md:px-10 lg:px-[40px]">
-        
+
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <div>
             <h2 className="heading-section uppercase">
