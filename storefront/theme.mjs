@@ -80,12 +80,11 @@ function img(k, alt, c = "", first = false) {
   return `<img class="${c}" src="${esc(src)}" ${src.startsWith("/media/") ? `srcset="/media/${k}-640.webp 640w, ${src} 1600w" sizes="(max-width:760px) 100vw, ${c === "pack" ? "25" : "60"}vw"` : ""} alt="${esc(alt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 const icons = {
-  Search: "M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
-  Account: "M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M3 22q1-8 9-8t9 8",
+  Search: "M18.5 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M16 16l6 6",
+  Favorites: "M12 21 3.4 12.3C-3 5.5 6-1 12 5.6 18-1 27 5.5 20.6 12.3Z",
   Bag: "M4 7h16l1 15H3Z M8 10V6a4 4 0 1 1 8 0v4",
-  Menu: "M1 6h22 M1 12h22 M1 18h22",
+  Menu: "M1 8h22M1 16h22",
   Close: "M4 4l16 16 M4 20L20 4",
-  Pin: "M12 22Q4 14 4 10a8 8 0 1 1 16 0Q20 14 12 22 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
 };
 const icon = (n) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[n]}"/></svg>`;
@@ -93,7 +92,15 @@ const trigger = (id, label, content = icon(label)) =>
   `<button aria-label="${label}" data-open="${id}" aria-haspopup="dialog">${content}</button>`;
 const dialog = (id, label, html) =>
   `<dialog id="${id}" aria-label="${label}"><button class="close" aria-label="Close" data-close>${icon("Close")}</button>${html}</dialog>`;
-const logo = `<img src="/media/1-480.webp" alt="Signature by Sillage d’Orient" width="180" height="36"><img class="negative" src="/media/0-480.webp" alt="" width="180" height="36">`;
+const logo = `<img src="/images/signature-logo-horizontal.webp" alt="Signature by Sillage d’Orient" width="320" height="98">`;
+const saveButton = (p) =>
+  `<button class="save" data-save="${p.slug}" aria-pressed="false" aria-label="Favorite ${p.name}">${icon("Favorites")}</button>`;
+const savedDrawer = () =>
+  dialog(
+    "favorites",
+    "Favorites",
+    `<h2>Favorites</h2><div class="empty"><p>Your favorites list is empty.</p>${cta(shop, "Explore fragrances")}</div>${each(products, (p) => `<div class="saved-row" hidden data-saved="${p.slug}">${link(p.url, img(p.image, p.name) + p.name)}${saveButton(p)}</div>`)}<output role="status"></output>`,
+  );
 const ranges = each(families, (f) => link(f.url, f.name));
 const maison = link("/about", "The Maison"),
   journal = link("/blog", "Journal"),
@@ -110,15 +117,17 @@ const familyMenu = (f) =>
 const search = (q) =>
   `<form action="/search" class="inline"><input name="q" aria-label="Search fragrances" placeholder="Name, collection or note" value="${esc(q)}"><button>Search</button></form>`;
 function header(cart) {
-  return `<aside>${contact}${link("/boutiques", icon("Pin") + " Find a Boutique")}</aside>
-<header><nav class="desktop">${all}${trigger("mega", "Collections", "Collections")}${maison}</nav>
-<div class="mobile">${trigger("menu", "Menu")}</div>${link("/", logo, "logo")}
-<nav><div class="desktop">${stores + journal}<a href="/account" aria-label="Account">${icon("Account")}</a></div>${trigger("lookup", "Search")}${trigger("bag", "Bag", icon("Bag") + "<sup>" + (cart?.items.reduce((sum, i) => sum + i.quantity, 0) || 0) + "</sup>")}</nav></header>
+  return `<header>
+<nav aria-label="Collections and menu">${trigger("menu", "Menu", icon("Menu") + "<span>Menu</span>")}<div class="desktop">${link("/", "Home")}${trigger("mega", "Collections", "Collections")}${link("/about", "About us")}</div></nav>
+${link("/", logo, "logo")}
+<nav aria-label="Contact and discovery"><div class="desktop">${link("/careers", "Careers") + link("/blog", "Blog") + link(care, "Contact us")}</div>${trigger("lookup", "Search")}${trigger("favorites", "Favorites")}</nav></header>
+${savedDrawer()}
 ${dialog("mega", "Collections", `<div class="four">${each(families, (f) => "<div>" + familyMenu(f) + "</div>")}${link(families[0].url, img(42, "Jade at sunset") + "Discover Gemstone →")}</div>` + link(shop, "Shop All Fragrances →", "label"))}
 ${dialog(
   "menu",
   "Menu",
   link("/", logo, "logo") +
+    link("/", "Home") +
     all +
     accordion(
       "Collections",
@@ -128,7 +137,16 @@ ${dialog(
     link("/behind-the-scenes", "Behind the Scenes") +
     stores +
     journal +
+    link("/careers", "Careers") +
     account +
+    trigger(
+      "bag",
+      "Bag",
+      icon("Bag") +
+        " Shopping bag (" +
+        (cart?.items.reduce((sum, i) => sum + i.quantity, 0) || 0) +
+        ")",
+    ) +
     contact,
 )}
 ${dialog("lookup", "Search", "<h2>Find a fragrance</h2>" + search("") + ranges)}
@@ -137,7 +155,7 @@ ${dialog("bag", "Shopping bag", "<h2>Shopping Bag</h2>" + bag(cart) + link("/car
 const footer = `<footer><div class="four"><div>${link("/", logo, "logo")}<p>French perfumery inspired by precious stones and the scents of the Orient.</p>${link("https://www.instagram.com/sillagedorient", "Instagram")}</div>
 ${accordion("Shop", link(shop, "All Fragrances") + ranges)}
 ${accordion("The Maison", link("/about", "Our Story") + link("/behind-the-scenes", "Behind the Scenes") + journal + link("/careers", "Careers"))}
-${accordion("Client Care", contact + stores + policies + faq + account + link("/#letters", "Newsletter"))}</div><div class="legal">© ${new Date().getFullYear()} Signature by Sillage d’Orient ${link("/privacy", "Privacy Policy") + link("/terms", "Terms and Conditions")}</div></footer>`;
+${accordion("Client Care", contact + stores + policies + faq + account + link("/cart", "Shopping bag") + link("/#letters", "Newsletter"))}</div><div class="legal">© ${new Date().getFullYear()} Signature by Sillage d’Orient ${link("/privacy", "Privacy Policy") + link("/terms", "Terms and Conditions")}</div></footer>`;
 const heading = (title, body = "", tag = "h1") =>
   `<div class="center"><${tag}>${title}</${tag}>${body}</div>`;
 const wrap = (body) => `<section class="wrap">${body}</section>`;
@@ -161,45 +179,19 @@ const assist = () =>
       "h2",
     ),
   );
-const campaigns = [
-  [
-    27,
-    27,
-    "Muse and travel spray on sunlit stone",
-    "Power of Scent",
-    "Signature Muse",
-    "Soft blossom meets warm cashmere.",
-    "/collection/muse",
-    "Discover Muse",
-    "50% 64%",
-  ],
-  [
-    41,
-    41,
-    "Jade held in a beam of light",
-    "Gemstone Collection",
-    "Signature Jade",
-    "Citrus, amber and a trace of white musk.",
-    "/collection/jade",
-    "Discover Jade",
-  ],
-  [
-    31,
-    31,
-    "Aura with travel spray in green light",
-    "Power of Scent",
-    "Signature Aura",
-    "Ocean mist and pristine blooms.",
-    "/collection/aura",
-    "Discover Aura",
-    "50% 48%",
-  ],
-];
+const campaigns = ["muse", "jade", "aura"].map((slug) =>
+  products.find((p) => p.slug === slug),
+);
 const arrows = (id) =>
   `<div class="arrows"><button data-${id}="-1" aria-label="Previous ${id}">←</button><button data-${id}="1" aria-label="Next ${id}">→</button></div>`;
 function hero() {
-  return `<section class="hero" aria-label="Campaigns">${each(campaigns, ([wide, phone, alt, label, title, intro, url, action, focus = "50% 50%"], i) => `<div class="slide" ${i ? "inert" : ""}><picture style="--focus:${focus}"><source media="(max-width:760px)" srcset="/media/${phone}-640.webp">${img(wide, alt, "", !i)}</picture><div class="copy"><small>${label}</small><${i ? "h2" : "h1"}>${title}</${i ? "h2" : "h1"}><p>${intro}</p>${cta(url, action)}</div></div>`)}
-<div class="controls"><div aria-live="polite"><span id="index">01</span><progress max="3" value="1"></progress>03</div>${arrows("campaign")}</div></section>`;
+  return `<section class="hero" aria-label="Campaigns"><div class="caption">Eau de parfum</div>${each(
+    campaigns,
+    (p, i) => `<div class="slide" ${i ? "inert" : ""}>
+<a class="flacon" href="${p.url}">${img(p.image, p.name, "", !i)}</a>
+<div class="copy"><${i ? "h2" : "h1"}>${p.name}</${i ? "h2" : "h1"}><p>${esc(p.subline.split(/Funnel\. /i).at(-1))}</p>${link(p.url, "Discover " + p.name + " →", "more")}</div></div>`,
+  )}
+<div class="controls"><div aria-live="polite"><span id="index">01</span><progress max="${campaigns.length}" value="1"></progress>0${campaigns.length}</div>${arrows("campaign")}</div></section>`;
 }
 const format = (p) =>
   p.type +
@@ -211,11 +203,14 @@ const price = (p) =>
     ? "AED " + p.aed + (p.stock ? "" : " · Out of stock")
     : "";
 const card = (p) =>
+  '<div class="product-tile">' +
+  saveButton(p) +
   link(
     p.url,
     `<div class="stage">${img(p.image, p.name, "bottle")}${img(p.pack, p.name + " presentation", "pack")}<span>View fragrance</span></div><h3>${p.name}</h3><div>${format(p)}</div>${price(p)}`,
     "card",
-  );
+  ) +
+  "</div>";
 const grid = (ps) => '<div class="grid">' + each(ps, card) + "</div>";
 const related = (ps) => wrap(heading("Explore further", "", "h2") + grid(ps));
 const tiles = () =>
@@ -415,7 +410,7 @@ function purchase(p, offer) {
   return offer.purchaseSlot;
 }
 function panel(p, offer) {
-  return `<div class="panel">${link(p.family.url, p.category, "label")}<h1>${p.name}</h1><h3>${p.tagline}</h3><p>${format(p)}</p><p>${esc(p.subline.split(/(?:Funnel|spray)\. /i).at(-1))}</p>${price(p)}<div class="purchase">${purchase(p, offer)}</div>${delivery()}${accordion("Product details", format(p) + " · " + p.sku)}${accordion("Packaging", esc(p.size === "EAU DE PARFUM" ? p.subline : p.subline.split(". ")[0]))}</div>`;
+  return `<div class="panel">${link(p.family.url, p.category, "label")}<div class="product-title"><h1>${p.name}</h1>${saveButton(p)}</div><h3>${p.tagline}</h3><p>${format(p)}</p><p>${esc(p.subline.split(/(?:Funnel|spray)\. /i).at(-1))}</p>${price(p)}<div class="purchase">${purchase(p, offer)}</div>${delivery()}${accordion("Product details", format(p) + " · " + p.sku)}${accordion("Packaging", esc(p.size === "EAU DE PARFUM" ? p.subline : p.subline.split(". ")[0]))}</div>`;
 }
 function pyramid(p) {
   if (p.type === "Diffuser")
@@ -909,5 +904,5 @@ export function render(url, platform = {}) {
         : names[path]
           ? page(path, params, platform)
           : simple("Page not found", cta("/", "Return home"));
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} | Signature by Sillage d’Orient</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(image)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:type" content="${a ? "article" : "website"}">${schema}<link rel="preload" href="/media/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><script defer src="/ui.js"></script></head><body class="${path === "/" ? "home" : ""}">${header(platform.cart)}<main data-page="${esc(path.split("/")[1])}">${content}</main>${footer}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} | Signature by Sillage d’Orient</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(image)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:type" content="${a ? "article" : "website"}">${schema}<link rel="icon" href="/images/logo.webp"><link rel="preload" href="/media/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><script defer src="/ui.js"></script></head><body class="${path === "/" ? "home" : ""}">${header(platform.cart)}<main data-page="${esc(path.split("/")[1])}">${content}</main>${footer}</body></html>`;
 }

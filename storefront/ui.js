@@ -11,6 +11,7 @@ all("[data-open]").forEach(
   (btn) =>
     (btn.onclick = () => {
       const dialog = document.getElementById(btn.dataset.open);
+      btn.closest("dialog")?.close();
       dialog.showModal();
       dialog.querySelector("input:not([type=hidden])")?.focus();
     }),
@@ -43,7 +44,7 @@ all("[data-campaign]").forEach(
       index =
         (index + Number(btn.dataset.campaign) + slides.length) % slides.length;
       slides.forEach((el, i) => (el.inert = i !== index));
-      document.body.classList.toggle("dark", index === 1);
+
       find("#index").textContent = String(index + 1).padStart(2, "0");
       find("progress").value = index + 1;
     }),
@@ -184,4 +185,72 @@ if ("IntersectionObserver" in window) {
     });
     visibility.observe(purchase);
   }
+}
+
+// Keep saved fragrances compatible with the original Signature site.
+function favorites() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem("signature") || "[]");
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return new Set();
+  }
+}
+function syncFavorites() {
+  const saved = favorites();
+  let count = 0;
+  all("[data-save]").forEach((button) =>
+    button.setAttribute("aria-pressed", String(saved.has(button.dataset.save))),
+  );
+  all("[data-saved]").forEach((row) => {
+    row.hidden = !saved.has(row.dataset.saved);
+    if (!row.hidden) count++;
+  });
+  find("#favorites .empty").hidden = count > 0;
+  find("[data-open=favorites]").classList.toggle("has-items", count > 0);
+}
+all("[data-save]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      const saved = favorites(),
+        slug = button.dataset.save;
+      if (saved.has(slug)) saved.delete(slug);
+      else saved.add(slug);
+      const drawer = find("#favorites");
+      try {
+        window.localStorage.setItem("signature", JSON.stringify([...saved]));
+        syncFavorites();
+        drawer.querySelector("output").textContent = "";
+        if (drawer.open) drawer.querySelector(".close").focus();
+      } catch {
+        if (!drawer.open) drawer.showModal();
+        drawer.querySelector("output").textContent =
+          "Allow browser storage to save fragrances.";
+      }
+    }),
+);
+syncFavorites();
+addEventListener("storage", syncFavorites);
+const hero = find(".hero");
+if (hero) {
+  let start;
+  hero.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches[0];
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX,
+        dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy)))
+        find('[data-campaign="' + (dx < 0 ? 1 : -1) + '"]').click();
+      start = null;
+    },
+    { passive: true },
+  );
 }
