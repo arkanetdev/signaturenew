@@ -11,7 +11,7 @@ export function LifestyleGallery() {
         <div className="relative w-full max-w-[1000px] h-[340px] sm:h-[420px] md:h-[500px] max-h-[500px] overflow-hidden rounded-[2px] shadow-sm">
           <Image
             src="/lifecycles.webp"
-            alt="Inspired by Precious Stones - Sillage d'Orient Fragrance Collection"
+            alt="Inspired by Precious Stones by Sillage d'Orient Fragrance Collection"
             fill
             sizes="(max-width: 1000px) 100vw, 1000px"
             className="object-cover object-center"

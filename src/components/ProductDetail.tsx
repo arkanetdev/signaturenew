@@ -91,11 +91,11 @@ export function ProductDetail({ product }: { product: Product }) {
   const FAQ_ITEMS = [
     {
       q: 'How should I apply and store this fragrance for maximum longevity?',
-      a: 'Spray on pulse points—such as the wrists, neck, and behind the ears—where natural body warmth diffuses the fragrance throughout the day. Avoid rubbing the wrists together after spraying, as this crushes the delicate top notes. Store your flacon in a cool, dark environment away from direct sunlight and heat to preserve the purity of the raw essences.',
+      a: 'Spray on pulse points such as the wrists, neck, and behind the ears, where natural body warmth diffuses the fragrance throughout the day. Avoid rubbing the wrists together after spraying, as this crushes the delicate top notes. Store your flacon in a cool, dark environment away from direct sunlight and heat to preserve the purity of the raw essences.',
     },
     {
       q: 'What is included in the Signature presentation coffret?',
-      a: 'Each 100ml Eau de Parfum is housed in our signature weighted flacon with a precision atomizer and presented inside an individually crafted, gold-embossed luxury presentation coffret bearing the royal crest of Sillage d\'Orient Paris.',
+      a: 'Each 100ml Eau de Parfum is housed in our signature weighted flacon with a precision atomizer and presented inside an individually crafted, gold embossed luxury presentation coffret bearing the royal crest of Sillage d\'Orient Paris.',
     },
     {
       q: 'Where can I purchase authentic Signature by Sillage d\'Orient creations?',
@@ -319,7 +319,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     PRODUCT DESCRIPTION &amp; STORY
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'story' ? '−' : '+'}
+                    {openAccordion === 'story' ? '⌃' : '⌄'}
                   </span>
                 </button>
 
@@ -348,7 +348,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     OLFACTORY EMOTION &amp; QUADRANT
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'quadrant' ? '−' : '+'}
+                    {openAccordion === 'quadrant' ? '⌃' : '⌄'}
                   </span>
                 </button>
 
@@ -377,7 +377,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     CRAFTED IN FRANCE
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'france' ? '−' : '+'}
+                    {openAccordion === 'france' ? '⌃' : '⌄'}
                   </span>
                 </button>
 
@@ -387,7 +387,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       Born in the heart of Paris, Signature by Sillage d&apos;Orient honors French royalty traditions where bespoke essences adorned courtiers and monarchs.
                     </p>
                     <p>
-                      Formulated by master French perfumers in Grasse and Paris, our flacons undergo multi-stage artisanal cold-maceration to preserve the nobility of raw essences.
+                      Formulated by master French perfumers in Grasse and Paris, our flacons undergo multistage artisanal cold maceration to preserve the nobility of raw essences.
                     </p>
                   </div>
                 )}
@@ -404,7 +404,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     CONCIERGE &amp; BOUTIQUE SERVICES
                   </span>
                   <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'concierge' ? '−' : '+'}
+                    {openAccordion === 'concierge' ? '⌃' : '⌄'}
                   </span>
                 </button>
 
@@ -550,7 +550,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       {faq.q}
                     </span>
                     <span className="text-xl sm:text-2xl text-[#000000] font-light shrink-0 transition-transform duration-200">
-                      {isOpen ? '−' : '+'}
+                      {isOpen ? '⌃' : '⌄'}
                     </span>
                   </button>
 

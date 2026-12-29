@@ -223,7 +223,7 @@ export function BlogArticleDetailContent({ slug }: BlogArticleDetailContentProps
                       &ldquo;{article.quote}&rdquo;
                     </p>
                     <footer className="text-xs uppercase tracking-wider text-[#777777] font-medium">
-                      &mdash; {article.author}
+                      By {article.author}
                     </footer>
                   </blockquote>
                 )}

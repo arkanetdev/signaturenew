@@ -11,7 +11,7 @@ export function AboutGondolaSection() {
             BOUTIQUE GONDOLA & PLANOGRAM
           </h2>
           <p className="body-text font-light">
-            Designed for luxury flagship boutiques and high-end department store bays, Sillage d&apos;Orient retail units utilize warm architectural lighting, lacquered podiums, and gold accents.
+            Designed for luxury flagship boutiques and luxury department store bays, Sillage d&apos;Orient retail units utilize warm architectural lighting, lacquered podiums, and gold accents.
           </p>
         </div>
 

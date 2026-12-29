@@ -11,7 +11,7 @@ import { PowerOfScentSection } from '@/components/PowerOfScentSection';
 
 export const metadata: Metadata = constructMetadata({
   title: "SIGNATURE by Sillage d'Orient | French Haute Parfumerie & Precious Gemstones",
-  description: "Experience Signature by Sillage d'Orient — French niche perfumery inspired by sacred gemstone identity, oriental heritage, and master nose Julia Volet.",
+  description: "Experience Signature by Sillage d'Orient, French niche perfumery inspired by sacred gemstone identity, oriental heritage, and master nose Julia Volet.",
   canonical: "https://www.sillagedorient.com",
 });
 

@@ -5,7 +5,7 @@ import { AboutUsContent } from '@/components/AboutUsContent';
 
 export const metadata: Metadata = constructMetadata({
   title: "About Us | Signature by Sillage d'Orient | French Haute Parfumerie",
-  description: "Learn about Signature by Sillage d'Orient — French Haute Parfumerie born in Paris, inspired by sacred gemstone identity, oriental majesty, and master nose Julia Volet.",
+  description: "Learn about Signature by Sillage d'Orient, French Haute Parfumerie born in Paris, inspired by sacred gemstone identity, oriental majesty, and master nose Julia Volet.",
   canonical: "https://www.sillagedorient.com/about",
 });
 

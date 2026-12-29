@@ -28,9 +28,9 @@ export const PRODUCTS: Product[] = [
   // ── 1. Gemstone Collection (6 Sacred Gemstone Coffrets) ──
   {
     slug: 'jade',
-    name: 'Jade 100 Ml + 15Ml + Funnel - Signature',
+    name: 'Jade 100 Ml + 15Ml + Funnel by Signature',
     tagline: 'Enduring Purity',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Bergamot, lemon, orange & amber.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Bergamot, lemon, orange & amber.',
     image: '/images/products/jade-duo-transparent.webp',
     hoverImage: '/images/products/jade-duo-main.webp',
     story: `Discover the timeless elegance of Jade with this luxurious set featuring the 100ml Eau de Parfum, a refillable 15ml travel spray, and a refill funnel.
@@ -50,9 +50,9 @@ Bright citrus notes blend effortlessly with warm amber, vanilla and musk, creati
   },
   {
     slug: 'diamond',
-    name: 'Diamond 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Diamond 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Unparalleled Purity',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Lemon, incense, oud and patchouli.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Lemon, incense, oud and patchouli.',
     image: '/images/products/diamond-duo-transparent.webp',
     hoverImage: '/images/products/diamond-duo-main.webp',
     story: `Inspired by the brilliance of the world's most treasured gemstone, Diamond combines luminous incense, rich oud and sensual amber with soft musk.
@@ -72,9 +72,9 @@ Complete with a refillable travel spray, this refined set captures timeless eleg
   },
   {
     slug: 'ambre',
-    name: 'Ambre 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Ambre 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'A Most Precious Prize',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Saffron, Labdanum and Amber.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Saffron, Labdanum and Amber.',
     image: '/images/products/ambre-duo-transparent.webp',
     hoverImage: '/images/products/ambre-duo-main.webp',
     story: `A tribute to one of history's most precious treasures, Ambre blends warm ambergris with balsamic accords and creamy vanilla to create a luxurious fragrance of depth and refinement.
@@ -94,14 +94,14 @@ The refillable travel spray ensures your signature scent is always within reach.
   },
   {
     slug: 'opal',
-    name: 'Opal 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Opal 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Distinctly Individual',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Rose, jasmine, sandalwood and heliotrope.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Rose, jasmine, sandalwood and heliotrope.',
     image: '/images/products/opal-duo-transparent.webp',
     hoverImage: '/images/products/opal-duo-main.webp',
     story: `Elegant and radiant, Opal reveals a luminous composition inspired by the enchanting beauty of its namesake gemstone.
 
-This luxurious set pairs the full-size fragrance with a refillable travel spray, allowing you to enjoy its refined character wherever your journey takes you.`,
+This luxurious set pairs the full size fragrance with a refillable travel spray, allowing you to enjoy its refined character wherever your journey takes you.`,
     closingLine: 'In Signature Opal, find originality.',
     notes: {
       top: ['Rose', 'Jasmine'],
@@ -116,9 +116,9 @@ This luxurious set pairs the full-size fragrance with a refillable travel spray,
   },
   {
     slug: 'sapphire',
-    name: 'Sapphire 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Sapphire 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'The Spirit of Royalty',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Juniper berries, sage and leather.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Juniper berries, sage and leather.',
     image: '/images/products/sapphire-duo-transparent.webp',
     hoverImage: '/images/products/sapphire-duo-main.webp',
     story: `Inspired by the noble beauty of sapphire, this sophisticated fragrance blends freshness with elegant depth.
@@ -138,9 +138,9 @@ The luxurious gift set includes a refillable travel spray, making it the perfect
   },
   {
     slug: 'onyx',
-    name: 'Onyx 100Ml + 15 Ml + Funnel - Signature',
+    name: 'Onyx 100Ml + 15 Ml + Funnel by Signature',
     tagline: 'Energize and Empower',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — A vitalizing blend of citrus, floral and wood.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. A vitalizing blend of citrus, floral and wood.',
     image: '/images/products/onyx-duo-transparent.webp',
     hoverImage: '/images/products/onyx-duo-main.webp',
     story: `Inspired by the mysterious beauty of onyx, this captivating fragrance reveals confidence, elegance and depth.
@@ -162,9 +162,9 @@ Paired with a refillable travel spray, it is designed for those who appreciate t
   // ── 2. The Power of Scent (8 Imperial Scent Coffrets + 1 Celebration Edition) ──
   {
     slug: 'rose',
-    name: 'Rose 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Rose 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'A Royal Scent',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Bulgarian Rose, Turkish Rose & Patchouli.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Bulgarian Rose, Turkish Rose & Patchouli.',
     image: '/images/products/rose-duo-transparent.webp',
     hoverImage: '/images/products/rose-duo-main.webp',
     story: `Rose celebrates timeless femininity with an elegant floral composition enriched by soft, sensual undertones.
@@ -184,14 +184,14 @@ The refillable travel spray allows you to carry its graceful beauty wherever you
   },
   {
     slug: 'oud',
-    name: 'Oud 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Oud 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Union of Opposites',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Saffron, Agarwood (Oud) and Rose.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Saffron, Agarwood (Oud) and Rose.',
     image: '/images/products/oud-duo-transparent.webp',
     hoverImage: '/images/products/oud-duo-main.webp',
     story: `Rich, powerful and unmistakably luxurious, Oud showcases one of perfumery's most treasured ingredients.
 
-This elegant set combines the full-size fragrance with a refillable travel spray for a refined fragrance experience at home and away.`,
+This elegant set combines the full size fragrance with a refillable travel spray for a refined fragrance experience at home and away.`,
     closingLine: 'Surrender to the majestic depth of Signature Oud.',
     notes: {
       top: ['Saffron', 'Nutmeg'],
@@ -206,9 +206,9 @@ This elegant set combines the full-size fragrance with a refillable travel spray
   },
   {
     slug: 'musk',
-    name: 'Musk 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Musk 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Intense Simplicity',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — A sensual delicacy of white musk and iris.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. A sensual delicacy of white musk and iris.',
     image: '/images/products/musk-duo-transparent.webp',
     hoverImage: '/images/products/musk-duo-main.webp',
     story: `Soft, comforting and irresistibly elegant, Musk wraps the skin in delicate sensuality and lasting warmth.
@@ -228,9 +228,9 @@ Complete with a refillable travel spray, it is the perfect companion for every d
   },
   {
     slug: 'santal',
-    name: 'Santal 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Santal 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Power & Sensual',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — Australian sandalwood blended with leathery papyrus and cardamom.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. Australian sandalwood blended with leathery papyrus and cardamom.',
     image: '/images/products/santal-duo-transparent.webp',
     hoverImage: '/images/products/santal-duo-main.webp',
     story: `Centered around the creamy richness of sandalwood, Santal offers warmth, serenity and timeless elegance.
@@ -250,9 +250,9 @@ Complete with a refillable travel spray, this sophisticated set is perfect for e
   },
   {
     slug: 'charm',
-    name: 'Charm 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Charm 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Enchanting Allure',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — A captivating symphony of delicate florals and warm woods.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. A captivating symphony of delicate florals and warm woods.',
     image: '/images/products/charm-duo-transparent.webp',
     hoverImage: '/images/products/charm-duo-main.webp',
     story: `Bold, mysterious and unforgettable, Charm captures confidence and individuality through a rich and captivating composition.
@@ -272,9 +272,9 @@ The refillable travel spray lets you enjoy its magnetic character wherever life 
   },
   {
     slug: 'muse',
-    name: 'Muse 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Muse 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Fruity Floral Elegance',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — An artistic harmony of soft blossom and warm cashmere.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. An artistic harmony of soft blossom and warm cashmere.',
     image: '/images/products/muse-duo-transparent.webp',
     hoverImage: '/images/products/muse-duo-main.webp',
     story: `Inspired by creativity and beauty, Muse is a graceful fragrance that combines elegance with modern sophistication.
@@ -294,9 +294,9 @@ The refillable travel spray ensures your inspiration is never far away.`,
   },
   {
     slug: 'paradiso',
-    name: 'Paradisio 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Paradisio 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Tropical Eden',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — An intoxicating escape to sun-drenched coastal flora.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. An intoxicating escape to sunlit coastal flora.',
     image: '/images/products/paradiso-duo-transparent.webp',
     hoverImage: '/images/products/paradiso-duo-main.webp',
     story: `Escape into an exotic world with Paradisio, a vibrant fragrance inspired by warmth, sunshine and endless elegance.
@@ -316,9 +316,9 @@ Complete with a refillable travel spray, this luxurious set is designed for thos
   },
   {
     slug: 'aura',
-    name: 'Aura 100 Ml + 15 Ml + Funnel - Signature',
+    name: 'Aura 100 Ml + 15 Ml + Funnel by Signature',
     tagline: 'Luminous Radiance',
-    subline: '100 ML EDP + 15 ML Travel Spray + Funnel — A shimmering breeze of turquoise ocean mist and pristine blooms.',
+    subline: '100 ML EDP + 15 ML Travel Spray + Funnel. A shimmering breeze of turquoise ocean mist and pristine blooms.',
     image: '/images/products/aura-duo-transparent.webp',
     hoverImage: '/images/products/aura-duo-main.webp',
     story: `Fresh, vibrant and effortlessly elegant, Aura surrounds you with a luminous fragrance that leaves a memorable impression.
@@ -365,7 +365,7 @@ The royal bouquet captures the intense richness and the enchanting luminosity of
     slug: 'jade-set',
     name: 'Jade Set 100Ml EDP+30ml Hm+10ml EDP- Signature',
     tagline: 'The Complete Jade Ritual',
-    subline: 'EDP 100 ML + HAIR MIST 30 ML + EDP 10 ML — Sacred Jade ritual set coffret.',
+    subline: 'EDP 100 ML + HAIR MIST 30 ML + EDP 10 ML. Sacred Jade ritual set coffret.',
     image: '/images/products/gift-set-jade.webp',
     story: `Experience the complete Jade ritual with an Eau de Parfum, a delicately scented Hair Mist and a convenient travel spray.
 
@@ -387,7 +387,7 @@ Designed to surround you with freshness and warmth from morning until night, thi
     slug: 'amber-set',
     name: 'Amber Set 100Ml EDP+30ml Hm+10ml EDP- Signature',
     tagline: 'The Complete Amber Ritual',
-    subline: 'EDP 100 ML + HAIR MIST 30 ML + EDP 10 ML — Luxury Amber coffret ritual.',
+    subline: 'EDP 100 ML + HAIR MIST 30 ML + EDP 10 ML. Luxury Amber coffret ritual.',
     image: '/images/products/gift-set-ambre.webp',
     story: `Indulge in the complete Ambre fragrance ritual with a luxurious Eau de Parfum, Hair Mist and travel spray.
 

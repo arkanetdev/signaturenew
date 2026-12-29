@@ -31,7 +31,7 @@ export function BrandStorySection() {
 
             {/* Story Narrative */}
             <p className="font-body text-xs sm:text-[14px] leading-relaxed text-[#666666] mb-10 font-light max-w-sm">
-              Sillage d&apos;Orient is born from the meeting of French savoir-faire and the richness of Oriental inspiration. Each fragrance is a jewel, crafted with the finest ingredients by masters of perfumery in France.
+              Sillage d&apos;Orient is born from the meeting of French expertise and the richness of Oriental inspiration. Each fragrance is a jewel, crafted with the finest ingredients by masters of perfumery in France.
             </p>
 
             {/* Editorial CTA Link with Underline */}

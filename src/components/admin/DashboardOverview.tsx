@@ -413,7 +413,7 @@ export function DashboardOverview({
                 {/* Column 1: Contract Type (matching CareerStudio) */}
                 <div className="sm:w-24 shrink-0">
                   <span className="text-xs text-neutral-500 font-light px-2 py-0.5 sm:px-0 sm:py-0 bg-neutral-100 sm:bg-transparent rounded sm:rounded-none inline-block sm:block">
-                    {job.type || 'Full-time'}
+                    {job.type || 'Full time'}
                   </span>
                 </div>
 

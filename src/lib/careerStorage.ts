@@ -123,7 +123,7 @@ export function deleteStoredLocation(locName: string): string[] {
 
 
 export const DEFAULT_CONTRACT_TYPES = [
-  'Full-time',
+  'Full time',
   'Part-time',
   'Contract',
   'Internship',

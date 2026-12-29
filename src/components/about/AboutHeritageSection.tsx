@@ -26,7 +26,7 @@ export function AboutHeritageSection() {
           </p>
 
           <p className="body-text leading-relaxed">
-            France is to this day known as the heart of the perfume industry. It is no wonder that the most well-known perfume companies in the world have French roots. The French art of perfume breeds sophistication, class, luxury, and beautiful scents. Sillage d&apos;Orient fragrances are produced in France at the hands of masters of the perfuming craft.
+            France is to this day known as the heart of the perfume industry. It is no wonder that the most well known perfume companies in the world have French roots. The French art of perfume breeds sophistication, class, luxury, and beautiful scents. Sillage d&apos;Orient fragrances are produced in France at the hands of masters of the perfuming craft.
           </p>
 
           <div className="grid grid-cols-3 gap-4 pt-4 border-t border-black/10">

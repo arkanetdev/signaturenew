@@ -40,7 +40,7 @@ Signature Rose is an evocative dance between desire and control, tenderness and 
     subname: 'Signature Oud',
     tagline: 'Union of Opposites',
     perfumer: 'Julia Volet',
-    story: `As a snake charmer hypnotizes his cobra into the basket, as the magical wisp of the genie disappears into the lamp, Oud—this uniquely prestigious scent—is charmed into a bottle fit for Arabian Sultans with lacquered glass and gold brogues.
+    story: `As a snake charmer hypnotizes his cobra into the basket, as the magical wisp of the genie disappears into the lamp, Oud, this uniquely prestigious scent, is charmed into a bottle fit for Arabian Sultans with lacquered glass and gold brogues.
 
 Patchouli and saffron blend together to form an intense woody fragrance that captures the earthy, sensual, and brooding elements in a perfumer's collection.`,
     notes: {

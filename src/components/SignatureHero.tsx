@@ -28,7 +28,7 @@ export function SignatureHero(){
     <div className="controls">
       <button id="prev" aria-label="Previous slide" onClick={()=>move(-1)}/>
       <button id="next" aria-label="Next slide" onClick={()=>move(1)}/>
-      <div className="progress"><b>0{index+1}</b><span style={{'--offset':index*100+'%'} as React.CSSProperties}/>04</div>
+      <div className="progress"><b>0{index+1}</b><span>/</span>04</div>
     </div>
     <Link className="scroll" href="#editions">Explore collections ↓</Link>
   </section>

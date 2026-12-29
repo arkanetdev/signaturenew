@@ -213,7 +213,6 @@ export function CatalogGrid() {
             <span className="button-text-lg text-[#000000] group-hover:text-neutral-600 transition-colors mb-1.5 font-medium tracking-[0.24em] uppercase text-xs sm:text-[13px]">
               EXPLORE COLLECTION
             </span>
-            <div className="w-8 h-[1px] bg-black group-hover:w-16 transition-all duration-300" />
           </Link>
         </div>
       </div>

@@ -43,12 +43,12 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
       {
         number: '01',
         heading: 'Understand Your Olfactory Preferences',
-        body: 'Budgeting your fragrance profile starts with understanding the main scent families — floral, oriental, woody, fresh, and citrus. Each has a distinct character that evokes a different mood, setting, and emotion.',
+        body: 'Budgeting your fragrance profile starts with understanding the main scent families: floral, oriental, woody, fresh, and citrus. Each has a distinct character that evokes a different mood, setting, and emotion.',
       },
       {
         number: '02',
         heading: 'Test and Take Your Time',
-        body: 'Always test a fragrance on your skin and give it time to evolve throughout the day. What you smell in the initial top notes is not always what you’ll experience as the warm heart and dry-down base notes mature.',
+        body: 'Always test a fragrance on your skin and give it time to evolve throughout the day. What you smell in the initial top notes is not always what you’ll experience as the warm heart and drydown base notes mature.',
       },
       {
         number: '03',
@@ -63,7 +63,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
       },
       {
         title: 'Steps to Building a Realistic Fragrance Wardrobe:',
-        description: 'Learn the step-by-step process for creating a balanced scent collection for work, leisure, and formal evenings.',
+        description: 'Learn the detailed process for creating a balanced scent collection for work, leisure, and formal evenings.',
       },
       {
         title: 'Tracking Longevity and Sillage Performance:',
@@ -113,7 +113,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
 </ul>
 
 <h2>Artisanal Extraction Techniques</h2>
-<p>From wild Assam Oud harvested deep in Asian forests to cold-pressed Calabrian Bergamot and hand-picked Bulgarian Rose petals, natural raw ingredients impart living depth.</p>
+<p>From wild Assam Oud harvested deep in Asian forests to cold pressed Calabrian Bergamot and handpicked Bulgarian Rose petals, natural raw ingredients impart living depth.</p>
 
 <h2>French Parfumerie Mastery</h2>
 <p>Our master perfumers in Grasse and Paris balance these precious raw materials with centuries of French artisanal expertise.</p>`,
@@ -126,7 +126,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
       {
         number: '02',
         heading: 'Artisanal Extraction Techniques',
-        body: 'From wild Assam Oud harvested deep in Asian forests to cold-pressed Calabrian Bergamot and hand-picked Bulgarian Rose petals, natural raw ingredients impart living depth.',
+        body: 'From wild Assam Oud harvested deep in Asian forests to cold pressed Calabrian Bergamot and handpicked Bulgarian Rose petals, natural raw ingredients impart living depth.',
       },
       {
         number: '03',
@@ -176,7 +176,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
       {
         number: '01',
         heading: 'Focus on Warmth Pulse Points',
-        body: 'Always apply your fragrance to key pulse points — behind ears, base of neck, inside elbows, and wrists — where body heat naturally projects scent.',
+        body: 'Always apply your fragrance to key pulse points (behind ears, base of neck, inside elbows, and wrists) where body heat naturally projects scent.',
       },
       {
         number: '02',
@@ -192,11 +192,11 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
     whatYouWillLearn: [
       {
         title: 'Optimizing Application Points:',
-        description: 'Discover the exact high-heat points on the body that maximize projection without over-application.',
+        description: 'Discover the exact high heat points on the body that maximize projection without overapplication.',
       },
       {
         title: 'Hydration & Scent Fixation:',
-        description: 'Learn how well-hydrated skin binds perfume molecules for up to twice the standard wear time.',
+        description: 'Learn how well hydrated skin binds perfume molecules for up to twice the standard wear time.',
       },
       {
         title: 'Proper Storage Standards:',
@@ -222,7 +222,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
     readTime: '6 min read',
     title: 'Behind the Craft: Our Perfume Making Process',
     excerpt:
-      'A rare glimpse into the meticulous process of crafting exceptional Signature flacons with passion, precision, and hand-finished artistry.',
+      'A rare glimpse into the meticulous process of crafting exceptional Signature flacons with passion, precision, and hand finished artistry.',
     image: '/Signature/santal-black-bottle-main.webp',
     heroImage: '/Signature/santal-black-bottle-main.webp',
     quote: 'Craftsmanship is patience transformed into liquid gold.',
@@ -236,7 +236,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
       {
         number: '02',
         heading: 'Artisanal French Glassmaking',
-        body: 'Each lacquered glass bottle is hand-inspected in France, ensuring flawless symmetry, crystal clarity, and gold-embellished caps.',
+        body: 'Each lacquered glass bottle is hand inspected in France, ensuring flawless symmetry, crystal clarity, and gilded caps.',
       },
       {
         number: '03',
@@ -291,7 +291,7 @@ export const ALL_ARTICLES_DATA: Record<string, ArticleData> = {
       {
         number: '02',
         heading: 'Combine Complementary Olfactory Notes',
-        body: 'Pair contrasting yet harmonious accords — such as a warm vanilla amber base with a bright Calabrian bergamot top note — to unlock custom sillage.',
+        body: 'Pair contrasting yet harmonious accords (such as a warm vanilla amber base with a bright Calabrian bergamot top note) to unlock custom sillage.',
       },
       {
         number: '03',
