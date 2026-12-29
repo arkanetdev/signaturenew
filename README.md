@@ -2,11 +2,11 @@
 
 Next.js 15 and React 19. Use Node 22 or 24 with npm.
 
-## Original design baseline
+## Storefront preview
 
-The active site uses the archived Signature layouts, white header, campaign slideshow, gemstone collection, product details and newsletter footer. Current catalogue storage, inbox and admin authentication remain in place. After installing dependencies, run `npm run preview:storefront` and open http://127.0.0.1:4178. Set SIGNATURE_PREVIEW=1 before building a staging copy to disable indexing.
+The homepage retains the original campaign slideshow. The five-fragrance showcase is available at /showcase through The Maison or the mobile menu. The header retains the original Signature logo, Jost type and black and white palette. Collections and The Maison open full-width menus on desktop and use the same links inside the mobile drawer. Current catalogue storage, inbox and admin authentication remain in place. After installing dependencies, run `npm run preview:storefront` and open http://127.0.0.1:4178. Set SIGNATURE_PREVIEW=1 before building a staging copy to disable indexing.
 
-[Desktop](previews/original-desktop.jpg) · [Mobile](previews/original-mobile.jpg)
+[Desktop](previews/showcase-desktop.jpg) · [Mobile](previews/showcase-mobile.jpg) · [Collections menu](previews/collections-menu.jpg) · [Mobile navigation](previews/navigation-mobile.jpg)
 
 The separate [Phase 2 concept](PHASE-2.md) is preserved under storefront/ for later work. Run `npm run preview:concept` to review it. Its integration notes and route inventory apply only to that concept.
 

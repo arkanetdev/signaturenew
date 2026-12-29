@@ -23,7 +23,10 @@ function useFavorites(){
   },[]);
   return items;
 }
-export function Save({slug}:{slug:string}){
+export function Heart(){
+ return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3.4 12.3C-3 5.5 6-1 12 5.6 18-1 27 5.5 20.6 12.3Z"/></svg>
+}
+export function Save({slug,navigation=false}:{slug:string;navigation?:boolean}){
   const items=useFavorites();
   const active=items.includes(slug);
   function toggle(){
@@ -33,7 +36,7 @@ export function Save({slug}:{slug:string}){
     } catch { alert('Allow browser storage to save fragrances.'); }
   }
   return <button type="button" aria-label={'Favorite '+slug} aria-pressed={active} onClick={toggle}
-    className="inline-flex items-center justify-center rounded-full w-10 h-10 bg-white/90 text-2xl hover:text-amber-800">{active?'♥':'♡'}</button>
+    className={navigation?'nav-save':"inline-flex items-center justify-center rounded-full w-10 h-10 bg-white/90 text-2xl hover:text-amber-800"}>{navigation?<Heart/>:active?'♥':'♡'}</button>
 }
 export function Saved(){
   const items=useFavorites();

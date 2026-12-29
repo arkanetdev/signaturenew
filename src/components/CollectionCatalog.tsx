@@ -82,7 +82,10 @@ export function CollectionCatalog() {
   // Read URL query tab parameter if provided
   useEffect(() => {
     const tabParam = searchParams.get('tab');
-    if (tabParam) {
+    if (!tabParam) {
+      setSelectedCategories([]);
+      setIsFilterOpen(false);
+    } else {
       if (['gemstones', 'power-of-scent', 'femme-homme', 'oriental-oud', 'floral-rose', 'fresh-citrus'].includes(tabParam)) {
         setSelectedCategories([tabParam]);
         setIsFilterOpen(true);

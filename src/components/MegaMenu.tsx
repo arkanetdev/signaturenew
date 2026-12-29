@@ -1,227 +1,202 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import {
+  PRODUCTS,
+  GEMSTONE_SLUGS,
+  POWER_OF_SCENT_SLUGS,
+  FEMME_HOMME_SLUGS,
+  PRODUCT_OLFACTORY_MAP,
+  type OlfactoryFamily,
+} from '@/data/products';
+import { getStoredProducts } from '@/lib/productStorage';
+import { Save } from './Favorites';
 
-interface MegaMenuProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onMouseEnter?: () => void;
-  onMouseLeave?: () => void;
+const collections = [
+  { id: 'gemstones', title: 'Gemstone Collection', slugs: GEMSTONE_SLUGS },
+  {
+    id: 'power-of-scent',
+    title: 'Power of Scent',
+    slugs: POWER_OF_SCENT_SLUGS,
+  },
+  { id: 'femme-homme', title: 'Femme & Homme', slugs: FEMME_HOMME_SLUGS },
+];
+const families: { id: OlfactoryFamily; title: string }[] = [
+  { id: 'fresh-citrus', title: 'Fresh & Citrus' },
+  { id: 'floral-rose', title: 'Floral & Rose' },
+  { id: 'oriental-oud', title: 'Oriental & Oud' },
+];
+export const maisonLinks = [
+  ['/about', 'The Maison'],
+  ['/about#story', 'Our Story'],
+  ['/about#heritage', 'French Heritage'],
+  ['/about#julia-volet', 'The Perfumer'],
+  ['/about#power-of-scent-collection', 'The Power of Scent'],
+];
+export const shopAll = '/collection#catalog';
+type Group = { id: string; title: string; slugs: readonly string[] };
+export function useMenuGroups() {
+  const [products, setProducts] = useState(PRODUCTS);
+  useEffect(() => {
+    const update = () => setProducts(getStoredProducts());
+    update();
+    window.addEventListener('sillage_products_updated', update);
+    return () => window.removeEventListener('sillage_products_updated', update);
+  }, []);
+  const active = new Set(
+    products
+      .filter((p) => !p.status || p.status === 'Active')
+      .map((p) => p.slug),
+  );
+  const groups = collections
+    .map((g) => ({ ...g, slugs: g.slugs.filter((s) => active.has(s)) }))
+    .filter((g) => g.slugs.length);
+  const scents = families
+    .map((f) => ({
+      ...f,
+      slugs: groups
+        .flatMap((g) => g.slugs)
+        .filter((s) => PRODUCT_OLFACTORY_MAP[s]?.includes(f.id)),
+    }))
+    .filter((g) => g.slugs.length);
+  return { groups, scents };
 }
-
-export function MegaMenu({ isOpen, onClose, onMouseEnter, onMouseLeave }: MegaMenuProps) {
-  if (!isOpen) return null;
-
+export function Fragrances({
+  group,
+  close,
+}: {
+  group: Group;
+  close: () => void;
+}) {
+  return (
+    <div className="nav-range">
+      <Link
+        className="nav-range-title"
+        href={'/collection?tab=' + group.id + '#catalog'}
+        onClick={close}
+      >
+        {group.title}
+      </Link>
+      <ul>
+        {group.slugs.map((slug) => (
+          <li key={slug}>
+            <Link href={'/collection/' + slug} onClick={close}>
+              {slug
+                .replaceAll('-', ' ')
+                .replace(/\b\w/g, (letter) => letter.toUpperCase())}
+            </Link>
+            <Save slug={slug} navigation />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+export function Campaign({
+  close,
+  house = false,
+}: {
+  close: () => void;
+  house?: boolean;
+}) {
+  return (
+    <Link
+      onClick={close}
+      className="nav-feature"
+      href={
+        house ? '/about#heritage' : '/collection?tab=power-of-scent#catalog'
+      }
+    >
+      <span>
+        <Image
+          src={
+            house
+              ? '/heritage.webp'
+              : '/Signature/signature-trio-colored-rays.webp'
+          }
+          alt={house ? 'Parisian interior' : 'Power of Scent fragrances'}
+          width={600}
+          height={430}
+          sizes="(max-width: 999px) 90vw, 26vw"
+        />
+      </span>
+      <strong>
+        {house ? 'French Heritage' : 'Discover Power of Scent'}{' '}
+        <span aria-hidden="true">→</span>
+      </strong>
+    </Link>
+  );
+}
+export type MenuName = 'collections' | 'maison';
+export function MegaMenu({
+  name,
+  close,
+}: {
+  name: MenuName;
+  close: () => void;
+}) {
+  const { groups, scents } = useMenuGroups();
+  const [byScent, setByScent] = useState(false);
   return (
     <div
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave || onClose}
-      className="absolute top-full left-0 right-0 w-full bg-[#ffffff] text-[#000000] border-b border-black/10 shadow-2xl z-40 animate-fade-in"
+      id={'nav-' + name}
+      className="nav-mega"
+      role="region"
+      aria-label={
+        name === 'collections' ? 'Explore collections' : 'Explore the Maison'
+      }
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-12 py-10 md:py-12">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-
-          {/* Column 1: Sacred Gemstones */}
-          <div className="col-span-4 lg:col-span-3 flex flex-col items-start">
-            <h4 className="font-display text-[11px] tracking-[0.24em] uppercase font-medium text-[#000000] mb-5">
-              Gemstone Collection
-            </h4>
-            <ul className="flex flex-col gap-3">
-              <li>
-                <Link
-                  href="/collection/sapphire"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Sapphire
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/jade"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Jade
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/ambre"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Ambre
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/diamond"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Diamond
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/onyx"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Onyx
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/opal"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Opal
-                </Link>
-              </li>
-            </ul>
-            <Link
-              href="/collection?tab=gemstones#catalog"
-              onClick={onClose}
-              className="mt-6 font-display text-[10.5px] tracking-[0.22em] text-[#000000] uppercase font-medium underline underline-offset-4 hover:opacity-60 transition-opacity"
-            >
-              Explore Gemstones &rarr;
-            </Link>
-          </div>
-
-          {/* Column 2: The Power of Scent */}
-          <div className="col-span-4 lg:col-span-3 flex flex-col items-start">
-            <h4 className="font-display text-[11px] tracking-[0.24em] uppercase font-medium text-[#000000] mb-5">
-              The Power of Scent
-            </h4>
-            <ul className="flex flex-col gap-3">
-              <li>
-                <Link
-                  href="/collection/rose"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Rose
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/oud"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Oud
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/musk"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Musk
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/santal"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Santal
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/charm"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Charm
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collection/muse"
-                  onClick={onClose}
-                  className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                >
-                  Muse
-                </Link>
-              </li>
-            </ul>
-            <Link
-              href="/collection?tab=power-of-scent#catalog"
-              onClick={onClose}
-              className="mt-6 font-display text-[10.5px] tracking-[0.22em] text-[#000000] uppercase font-medium underline underline-offset-4 hover:opacity-60 transition-opacity"
-            >
-              Explore Power of Scent &rarr;
-            </Link>
-          </div>
-
-          {/* Column 3: Femme & Homme */}
-          <div className="col-span-4 lg:col-span-2 flex flex-col items-start">
-            <h4 className="font-display text-[11px] tracking-[0.24em] uppercase font-medium text-[#000000] mb-5">
-              Femme &amp; Homme
-            </h4>
-            <ul className="flex flex-col gap-3">
-              {[
-                { slug: 'femme-ivory', label: 'Femme Ivory' },
-                { slug: 'femme-blush', label: 'Femme Blush' },
-                { slug: 'homme-silver', label: 'Homme Silver' },
-                { slug: 'homme-noir', label: 'Homme Noir' },
-                { slug: 'homme-limited-edition', label: 'Homme Limited Edition' },
-                { slug: 'signature-rouge', label: 'Rouge' },
-              ].map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    href={`/collection/${item.slug}`}
-                    onClick={onClose}
-                    className="font-body text-xs sm:text-[13px] text-neutral-700 hover:text-black transition-colors font-light"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
+      <div className="nav-sheet">
+        {name === 'collections' ? (
+          <>
+            <div className="nav-choices">
+              <button aria-pressed={!byScent} onClick={() => setByScent(false)}>
+                By collection
+              </button>
+              <button aria-pressed={byScent} onClick={() => setByScent(true)}>
+                By scent family
+              </button>
+            </div>
+            <div className="nav-columns">
+              {(byScent ? scents : groups).map((group) => (
+                <Fragrances key={group.id} group={group} close={close} />
               ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Featured Editorial Visual Card */}
-          <div className="col-span-12 lg:col-span-4 flex flex-col items-center text-center pl-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-black/10 pt-6 lg:pt-0">
-            <Link
-              href="/collection"
-              onClick={onClose}
-              className="group w-full flex flex-col items-center"
-            >
-              <div className="relative w-full aspect-[16/10] bg-[#f9f9f9] rounded-[2px] overflow-hidden mb-4">
-                <Image
-                  src="/Signature/signature-trio-colored-rays.webp"
-                  alt="Signature Sillage d'Orient gemstone fragrances"
-                  fill
-                  sizes="35vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              <h4 className="font-display text-sm sm:text-base tracking-[0.2em] uppercase font-medium text-[#000000] mb-1.5 group-hover:text-neutral-600 transition-colors">
-                The Sacred Gemstones
-              </h4>
-
-              <p className="font-body text-xs text-[#666666] max-w-xs leading-relaxed mb-4 font-light">
-                &ldquo;To wear it, is to wield its power.&rdquo; Sacred gemstone identity crafted with rare French essences.
-              </p>
-
-              <span className="font-display text-[11px] tracking-[0.24em] uppercase font-medium text-[#000000] underline underline-offset-4 group-hover:opacity-60 transition-opacity">
-                Discover the Collection &rarr;
-              </span>
+            </div>
+            <Link className="nav-all" href={shopAll} onClick={close}>
+              Shop all fragrances <span aria-hidden="true">→</span>
             </Link>
+          </>
+        ) : (
+          <div className="nav-house">
+            <div>
+              <p className="nav-range-title">Sillage d’Orient</p>
+              {maisonLinks.map(([url, title]) => (
+                <Link key={url} href={url} onClick={close}>
+                  {title}
+                </Link>
+              ))}
+            </div>
+            <div>
+              <p className="nav-range-title">Explore</p>
+              <Link href="/showcase" onClick={close}>Fragrance showcase</Link>
+              <Link href="/blog" onClick={close}>
+                Journal
+              </Link>
+              <Link href="/careers" onClick={close}>
+                Careers
+              </Link>
+              <Link href="/contact" onClick={close}>
+                Contact us
+              </Link>
+            </div>
           </div>
-
-        </div>
+        )}
+        <Campaign house={name === 'maison'} close={close} />
+        <button className="nav-dismiss" aria-label="Close menu" onClick={close}>
+          ×
+        </button>
       </div>
     </div>
   );
