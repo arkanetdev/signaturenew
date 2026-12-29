@@ -42,7 +42,8 @@ all("[data-campaign]").forEach(
     (btn.onclick = () => {
       index =
         (index + Number(btn.dataset.campaign) + slides.length) % slides.length;
-      slides.forEach((el, i) => (el.hidden = i !== index));
+      slides.forEach((el, i) => (el.inert = i !== index));
+      document.body.classList.toggle("dark", index === 1);
       find("#index").textContent = String(index + 1).padStart(2, "0");
       find("progress").value = index + 1;
     }),
@@ -123,3 +124,64 @@ all("[data-request]").forEach(
       }
     }),
 );
+
+const narrow = window.matchMedia("(max-width:760px)");
+function footerGroups() {
+  all("footer details").forEach((group) => {
+    group.open = !narrow.matches;
+    group.querySelector("summary").tabIndex = narrow.matches ? 0 : -1;
+  });
+}
+footerGroups();
+narrow.addEventListener("change", footerGroups);
+if (track) {
+  const thumbs = all("[data-photo]");
+  const mark = () =>
+    thumbs.forEach((button, i) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(i === Math.round(track.scrollLeft / track.clientWidth)),
+      ),
+    );
+  track.addEventListener("scroll", mark, { passive: true });
+  mark();
+}
+if ("IntersectionObserver" in window) {
+  const observer = new window.IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal");
+          observer.unobserve(entry.target);
+        }
+    },
+    { rootMargin: "0px 0px 40px" },
+  );
+  all("main>section:not(:first-child)")
+    .filter(
+      (section) => section.getBoundingClientRect().top > window.innerHeight,
+    )
+    .forEach((section) => observer.observe(section));
+  const purchase = find(".purchase");
+  if (purchase) {
+    const sticky = document.createElement("button");
+    sticky.className = "sticky-action";
+    sticky.textContent =
+      purchase.querySelector("a")?.textContent || "View purchase options";
+    sticky.hidden = true;
+    sticky.onclick = () => {
+      const enquiry = purchase.querySelector("a");
+      if (enquiry) {
+        enquiry.click();
+        return;
+      }
+      purchase.scrollIntoView({ block: "center" });
+      purchase.querySelector("a,button,select")?.focus({ preventScroll: true });
+    };
+    document.body.append(sticky);
+    const visibility = new window.IntersectionObserver(([entry]) => {
+      sticky.hidden = entry.boundingClientRect.bottom > 0;
+    });
+    visibility.observe(purchase);
+  }
+}

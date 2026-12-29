@@ -4,7 +4,7 @@ export default [
     languageOptions: {
       ecmaVersion: "latest",
       globals: Object.fromEntries(
-        "document location scrollY addEventListener fetch FormData URL URLSearchParams process console"
+        "window document location scrollY addEventListener fetch FormData URL URLSearchParams process console"
           .split(" ")
           .map((k) => [k, "readonly"]),
       ),

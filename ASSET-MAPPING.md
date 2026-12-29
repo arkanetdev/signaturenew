@@ -19,7 +19,7 @@ Source masters remain in signature_2027.zip. Numbers follow archive order. Unuse
 |celi + mini + box.png|Held for approval|
 |ambre + mini + box.png|ambre|
 |muse + mini + box.png|muse|
-|discovery set.png|Held for approval|
+|discovery set.png|discovery, editorial gifting only|
 |St Tropez Diffuser.jpg|Held for approval|
 |diamond + mini + box.png|diamond|
 |musk + mini + box.png|musk|
