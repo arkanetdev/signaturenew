@@ -38,7 +38,7 @@ export function ProductCard({
       href={`/collection/${slug}`}
       onClick={onClick}
       draggable={false}
-      className={`group flex flex-col block transition-all select-none cursor-pointer ${className}`}
+      className={`studio-card group flex flex-col block transition-all select-none cursor-pointer ${className}`}
     >
       {/* Product Image Container (Maison Francis Kurkdjian Soft Luxury Studio Surface) */}
       <div

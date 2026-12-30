@@ -1,5 +1,6 @@
 'use client';
 
+import {Viewer,Notes,Retail,Consultation} from '@/components/Atelier';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -37,7 +38,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
   const isSet = p.slug.endsWith('-set');
   const isDiffuser = p.slug.endsWith('-diffuser');
   const bottleImage = p.image;
-  const boxImage = p.hoverImage !== p.image ? p.hoverImage : null;
+  const boxImage = url ? '/assets/'+p.slug+'-mini-box.webp' : p.hoverImage !== p.image ? p.hoverImage : null;
   const campaigns: Record<string,string> = {jade:'jade-sunset.png',muse:'muse-duo.webp',paradiso:'paradiso-duo.webp',charm:'charm-shadow.webp',aura:'aura-duo.webp'};
   const [recent,setRecent] = useState<string[]>([]);
   useEffect(()=>{
@@ -52,6 +53,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
   const galleryImages = [
     { label: isSet ? 'Coffret' : 'Flacon', src: bottleImage },
     ...(campaigns[p.slug] ? [{label:'Campaign',src:'/assets/'+campaigns[p.slug]}] : []),
+    ...(url && p.hoverImage && p.hoverImage!==p.image ? [{label:'Presentation',src:p.hoverImage}] : []),
     ...(boxImage ? [{ label: 'Coffret', src: boxImage }] : []),
   ];
 
@@ -82,7 +84,10 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
     ...(p.size ? [{q:'What is included?', a:p.size}] : []),
     {q:'Where can I experience this collection?', a:'Please contact an Elixir boutique before travelling to confirm availability and testers.'},
   ];
-  const action = <a className="house-action" href={url || enquiry(p.name)} target={url?'_blank':undefined} rel="noopener noreferrer">
+  const action = <a className="house-action" href={url || "#consultation"} onClick={url?undefined:()=>{
+ const panel=document.querySelector<HTMLDetailsElement>('#consultation');
+ if(panel) panel.open=true;
+}} target={url?'_blank':undefined} rel="noopener noreferrer">
     {url?'Buy on Elixir ↗':'Enquire about availability ↗'}
   </a>;
 
@@ -145,7 +150,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
             )}
 
             {/* Big Main Stage Image (No padding so image fills the card) */}
-            <div className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center">
+            <div className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center"><Viewer src={activeMainImage} label={p.name}/>
 
               {/* Main Image */}
               <div
@@ -206,7 +211,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
               );
             })()}
 
-            <div className="house-buy">
+            {url&&<Retail key={p.slug} slug={p.slug}/>}<div className="house-buy">
               {action}
               <button aria-pressed={saved.includes(name)} onClick={()=>save(name)}>
                 {saved.includes(name)?'♥ Saved':'♡ Save to wishlist'}
@@ -217,73 +222,9 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
               <a href={enquiry(p.name)}>Ask the concierge</a>
             </div>
 
-            {/* Olfactory Pyramid Summary Card (Exact Match to Reference Model with Icons) */}
-            {hasNotes && (
-            <div className="bg-[#ffffff] border border-black/[0.1] rounded-[8px] p-4 sm:p-5 mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-              <div className="divide-y divide-black/[0.07]">
-
-                {/* 1. TOP NOTES ROW */}
-                <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 py-3 sm:py-3.5 first:pt-0">
-                  <div className="w-7 h-7 flex-shrink-0 flex items-center justify-center text-[#845f3e] mt-0.5 sm:mt-0">
-                    {/* Exact 8-Petal Blossom from Reference Image */}
-                    <svg className="w-6 h-6 stroke-[1.3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="1.8" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(45 12 12)" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(90 12 12)" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(135 12 12)" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(180 12 12)" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(225 12 12)" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(270 12 12)" />
-                      <path d="M11 10.3C9.7 7.6 10.2 4.4 12 3.3C13.8 4.4 14.3 7.6 13 10.3" transform="rotate(315 12 12)" />
-                    </svg>
-                  </div>
-                  <span className="font-body font-semibold text-[11.5px] sm:text-xs text-[#000000] tracking-[0.16em] uppercase w-14 sm:w-16 flex-shrink-0">
-                    TOP:
-                  </span>
-                  <span className="font-body text-xs sm:text-[13px] text-[#555555] font-light leading-relaxed flex-1">
-                    {p.notes?.top?.join(', ') || ''}
-                  </span>
-                </div>
-
-                {/* 2. HEART NOTES ROW */}
-                <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 py-3 sm:py-3.5">
-                  <div className="w-7 h-7 flex-shrink-0 flex items-center justify-center text-[#845f3e] mt-0.5 sm:mt-0">
-                    {/* Exact Proportional Heart from Reference Image */}
-                    <svg className="w-6 h-6 stroke-[1.3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 7.6C10.5 4.8 6.5 4.5 4.2 7.2C1.8 10.2 3.2 14.8 12 20C20.8 14.8 22.2 10.2 19.8 7.2C17.5 4.5 13.5 4.8 12 7.6Z" />
-                    </svg>
-                  </div>
-                  <span className="font-body font-semibold text-[11.5px] sm:text-xs text-[#000000] tracking-[0.16em] uppercase w-14 sm:w-16 flex-shrink-0">
-                    HEART:
-                  </span>
-                  <span className="font-body text-xs sm:text-[13px] text-[#555555] font-light leading-relaxed flex-1">
-                    {p.notes?.heart?.join(', ') || ''}
-                  </span>
-                </div>
-
-                {/* 3. BASE NOTES ROW */}
-                <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 py-3 sm:py-3.5 last:pb-0">
-                  <div className="w-7 h-7 flex-shrink-0 flex items-center justify-center text-[#845f3e] mt-0.5 sm:mt-0">
-                    {/* Exact Teardrop with Bottom-Left Reflection Curve from Reference Image */}
-                    <svg className="w-6 h-6 stroke-[1.3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 3.5C12 3.5 6.5 11.2 6.5 15.2C6.5 18.2 8.9 20.5 12 20.5C15.1 20.5 17.5 18.2 17.5 15.2C17.5 11.2 12 3.5 12 3.5Z" />
-                      <path d="M9.2 16.2C9.2 17.6 10.3 18.6 11.6 18.6" />
-                    </svg>
-                  </div>
-                  <span className="font-body font-semibold text-[11.5px] sm:text-xs text-[#000000] tracking-[0.16em] uppercase w-14 sm:w-16 flex-shrink-0">
-                    BASE:
-                  </span>
-                  <span className="font-body text-xs sm:text-[13px] text-[#555555] font-light leading-relaxed flex-1">
-                    {p.notes?.base?.join(', ') || ''}
-                  </span>
-                </div>
-
-              </div>
-            </div>
-            )}
-
-            {/* Accordions List (Matching The Woods Collection UI) */}
+            <Consultation key={p.slug} name={p.name}/>
+{hasNotes&&<Notes key={p.slug} p={p}/>}
+{/* Accordions List (Matching The Woods Collection UI) */}
             <div className="border-t border-black/10 divide-y divide-black/10">
 
               {/* Accordion 1: PRODUCT STORY & LEGEND */}
@@ -329,88 +270,8 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
 
       {/* Without the notes section below, the stage would meet the next band
           with no breathing room, so it keeps that section's own bottom gap. */}
-      {!hasNotes && <div className="bg-[#ffffff] h-16 sm:h-20" />}
-
-      {/* 2. "PERFUME NOTES" SECTION (Clean, Minimalist Botanical Engraving Style Matching Reference) */}
-      {hasNotes && (
-      <section className="pt-[32px] sm:pt-[40px] pb-16 sm:pb-20 bg-[#ffffff]">
-        <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px]">
-
-          {/* Section Title */}
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-            <h2 className="heading-section uppercase text-[#000000] text-2xl sm:text-3xl tracking-[0.2em] font-normal">
-              PERFUME NOTES
-            </h2>
-          </div>
-
-          {/* 3-Column Botanical Notes Display (100% Transparent PNGs, No background box mismatch, Creative Base Notes) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 max-w-5xl mx-auto text-center items-start">
-
-            {/* Top Notes */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
-                <Image
-                  src="/images/notes/top-note.webp"
-                  alt="Top Notes Minimal Botanical Sprig"
-                  fill
-                  sizes="100px"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
-                Top Notes
-              </h3>
-              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
-                {p.notes?.top?.join(', ') || ''}
-              </p>
-            </div>
-
-            {/* Heart Notes (Delicate floral bouquet - no rose, 100% transparent PNG) */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
-                <Image
-                  src="/images/notes/heart-note.webp"
-                  alt="Heart Notes Aromatic Blossom Bouquet"
-                  fill
-                  sizes="100px"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
-                Heart Notes
-              </h3>
-              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
-                {p.notes?.heart?.join(', ') || ''}
-              </p>
-            </div>
-
-            {/* Base Notes (Creative Amber Resin & Precious Spices, 100% transparent PNG) */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
-                <Image
-                  src="/images/notes/base-note.webp"
-                  alt="Base Notes Amber Resin & Precious Spices"
-                  fill
-                  sizes="100px"
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-display text-sm sm:text-base tracking-[0.08em] uppercase text-[#111111] font-medium mb-2">
-                Base Notes
-              </h3>
-              <p className="body-text text-xs sm:text-sm font-light text-[#666666] leading-relaxed max-w-[260px]">
-                {p.notes?.base?.join(', ') || ''}
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-      )}
-
-      {/* 4. "FREQUENTLY ASKED QUESTIONS" ACCORDION SECTION */}
-      <section className="py-20 sm:py-28 bg-[#ffffff] border-t border-b border-black/10">
+      {boxImage&&<section className="studio-box"><Image src={boxImage} width={560} height={520} alt={p.name+' presentation'}/><div><small>Signature · Presentation</small><h2>{cleanProductName}</h2><p>{p.size}</p><Viewer label={p.name+' presentation'} src={boxImage}/></div></section>}
+<section className="py-20 sm:py-28 bg-[#ffffff] border-t border-b border-black/10">
         <div className="max-w-4xl lg:max-w-5xl mx-auto px-6 sm:px-8">
 
           <div className="text-center mb-12 sm:mb-16 space-y-2.5">

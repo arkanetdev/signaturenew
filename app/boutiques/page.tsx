@@ -1,5 +1,6 @@
 'use client';
 
+import {Consultation} from '@/components/Atelier';
 import { useState } from 'react';
 import { boutiqueUrl } from '@/data/elixir';
 
@@ -19,7 +20,7 @@ export default function Boutiques() {
       <small>Signature · Elixir Beauty</small>
       <h1>Find a boutique</h1>
       <p>Contact the boutique before your visit to confirm Signature stock and testers.</p>
-      <select aria-label="City and country" value={place} onChange={(e) => setPlace(e.target.value)}>
+      <a href="tel:+971567117700">Call Elixir · +971 56 711 7700</a><Consultation/><select aria-label="City and country" value={place} onChange={(e) => setPlace(e.target.value)}>
         <option value="">All locations</option>
         {cities.map((city) => (
           <option key={city}>{city}</option>

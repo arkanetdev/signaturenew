@@ -36,11 +36,11 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
 
   const descriptions:Record<string,string> = {
     gemstone:'Six precious stones, interpreted through scent. Discover Jade, Diamond, Ambre, Opal, Sapphire and Onyx.',
-    lights:'Explore the colours of Celi, Muse, Aura, Charm and Paradiso.',
-    pos:'Four fragrances built around rose, oud, musk and sandalwood.',
-    'femme-homme':'Explore the flacons and presentation coffrets of the Femme & Homme collection.',
-    'home-fragrances':'Discover reed diffusers for the spaces you live in.',
-    'discovery-set':'Explore a selection of Signature fragrances in one presentation box.',
+    lights:'Five colours in glass. Follow the light from the cool blue of Muse to the golden glow of Paradiso.',
+    pos:'Choose a favourite material and follow it through the composition. Rose, oud, musk and sandalwood each take the lead in turn.',
+    'femme-homme':'A study in contrasts, from soft ivory and blush to polished silver and deep noir.',
+    'home-fragrances':'Bring a favourite place into the room. Travel from Chamonix to the Riviera through a collection of reed diffusers.',
+    'discovery-set':'Wear a different scent each day. Return to the one you still remember at dusk.',
   };
   const param = searchParams.get('category') || searchParams.get('tab') || '';
   const selected = categories.find(c => c.slug === param || c.id === param || c.id === legacyCategories[param]);
@@ -138,7 +138,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
 
         {/* Section Header */}
         <div className="text-center mb-3 sm:mb-6 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
-          {selected ? <div className="house-editorial">
+          {selected ? <div key={selected.id} className="house-editorial"><span aria-hidden="true" className="studio-mark">{({gemstone:'◇',lights:'✧',pos:'◯','femme-homme':'◐','home-fragrances':'≋','discovery-set':'✳'} as Record<string,string>)[selected.id]}</span>
             <div>
               <div className="house-intro">{selected.tagline}</div>
               <h1 className="heading-section uppercase mb-3">{selected.name}</h1>

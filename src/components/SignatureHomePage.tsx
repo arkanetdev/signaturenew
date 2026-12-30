@@ -1,5 +1,6 @@
 'use client';
 
+import {Viewer,Stones} from '@/components/Atelier';
 import React, { useEffect, useRef, useState } from 'react';
 import { getImageProps } from 'next/image';
 import { CollectionCards } from './CollectionCards';
@@ -309,7 +310,7 @@ export function SignatureHomePage({
               <p>{currentCampaign.copy}</p>
               <button className="cta solid" onClick={() => openDetail(currentCampaign.name)}>
                 Discover {currentCampaign.name}
-              </button>
+              </button><Viewer label="Signature campaign" onPlay={()=>setPaused(true)}/>
             </div>
             <div className="switches" role="group" aria-label="Choose a fragrance">
               <button
@@ -376,17 +377,7 @@ export function SignatureHomePage({
         </section>
 
         {enabled('gemstone') && (
-          <section className="band house-stone">
-            <article>
-              <small>Gemstone collection</small>
-              <h2>From stone to scent</h2>
-              <p>Explore six fragrances through the stones that inspired them.</p>
-              <Link className="cta" href="/collection?category=gemstone-collection">
-                Discover the gemstones
-              </Link>
-            </article>
-            <img loading="lazy" src="/assets/jade-sunset.png" alt="Jade at sunset" />
-          </section>
+          <Stones products={products.filter(p=>p.categoryId==='gemstone')}/>
         )}
         {enabled('lights') && (
           <section className="band">

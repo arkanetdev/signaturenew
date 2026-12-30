@@ -10,6 +10,7 @@ import { CollectionCards } from './CollectionCards';
 import { HouseFooter } from './HouseFooter';
 import './signature-home.css';
 import './house.css';
+import './atelier.css';
 
 type Entry = {
   slug: string;
@@ -374,7 +375,7 @@ export function House({
           </div>
         </div>
       </header>
-      {children}
+      <div key={path} className="studio-page">{children}</div>
       <HouseFooter />
       <dialog
         ref={dialog}

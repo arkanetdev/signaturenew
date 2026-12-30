@@ -155,14 +155,16 @@ export function AboutUsContent() {
               Signature—balancing luminous Mediterranean citrus and airy florals against deep
               oriental amber, oud, Bourbon vanilla, and white musk.
             </p>
+            <details className="studio-ask"><summary>Inside the composition</summary>
+            <p className="my-4">Compare two interpretations of amber. In <Link className="underline" href="/collection/jade">Jade</Link>, bergamot, lemon and orange give way to amber and Bourbon vanilla. In <Link className="underline" href="/collection/ambre">Ambre</Link>, saffron and labdanum draw out a warmer, woody side of the same accord.</p></details>
             <Link href="/collection?tab=gemstones" className="cta">
               Discover Gemstone Creations →
             </Link>
           </div>
           <div style={{ width: '100%', aspectRatio: '4 / 3', overflow: 'hidden', background: '#f4f0e8' }}>
             <img
-              src="/assets/paradiso-duo.webp"
-              alt="Paradiso Eau de Parfum in warm sunlight"
+              src="/assets/atelier.png"
+              alt="A drop of perfume at the blending table"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 60%', display: 'block' }}
             />
           </div>
