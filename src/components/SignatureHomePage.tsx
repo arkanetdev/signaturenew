@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import './signature-home.css';
 
 const IMAGES: Record<string, string> = {
@@ -189,7 +190,46 @@ type ModalMode =
   | { type: 'menu' }
   | null;
 
+function getProductSlug(name: string): string {
+  const n = name.toLowerCase().replace('côte d’azur', 'cote-d-azur').trim();
+  const map: Record<string, string> = {
+    'jade': 'jade',
+    'diamond': 'diamond',
+    'ambre': 'ambre',
+    'opal': 'opal',
+    'sapphire': 'sapphire',
+    'onyx': 'onyx',
+    'rose': 'rose',
+    'oud': 'oud',
+    'musk': 'musk',
+    'santal': 'santal',
+    'charm': 'charm',
+    'muse': 'muse',
+    'paradiso': 'paradiso',
+    'aura': 'aura',
+    'celi': 'celi',
+    'signature gold': 'gold',
+    'gold': 'gold',
+    'jade set': 'jade-set',
+    'amber set': 'amber-set',
+    'femme ivory': 'femme-ivory',
+    'femme blush': 'femme-blush',
+    'homme silver': 'homme-silver',
+    'homme noir': 'homme-noir',
+    'homme limited edition': 'homme-limited-edition',
+    'signature rouge': 'signature-rouge',
+    'jade diffuser': 'jade-diffuser',
+    'diamond diffuser': 'diamond-diffuser',
+    'chamonix diffuser': 'chamonix-diffuser',
+    'st tropez diffuser': 'st-tropez-diffuser',
+    'cote-d-azur diffuser': 'cote-d-azur-diffuser',
+    'discovery set': 'discovery-set',
+  };
+  return map[n] ?? n.replaceAll(' ', '-');
+}
+
 export function SignatureHomePage() {
+  const router = useRouter();
   const [activeGroup, setActiveGroup] = useState(0);
   const [isPreview, setIsPreview] = useState(true);
   const [finderIdx, setFinderIdx] = useState(0);
@@ -288,26 +328,15 @@ export function SignatureHomePage() {
   };
 
   const openDetail = (name: string) => {
-    if (name === 'Jade') {
-      closeModal();
-      window.location.hash = 'jade';
-      setIsJadeView(true);
-      setJadeIdx(0);
-      window.scrollTo(0, 0);
-      return;
-    }
-    openModal({ type: 'detail', name });
+    closeModal();
+    router.push(`/collection/${getProductSlug(name)}`);
   };
 
   const goToCollection = (index: number) => {
     closeModal();
-    setIsJadeView(false);
-    setActiveGroup(index);
-    setIsPreview(false);
-    window.location.hash = 'collection';
-    requestAnimationFrame(() => {
-      collectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-    });
+    const tabMap = ['', 'gemstones', 'lights', 'femme-homme', 'diffusers', 'discovery-set'];
+    const tab = tabMap[index];
+    router.push(tab ? `/collection?tab=${tab}` : '/collection');
   };
 
   const goToSection = (ref: React.RefObject<HTMLElement | null>, hash: string) => {
@@ -958,9 +987,7 @@ export function SignatureHomePage() {
               >
                 Our inspiration
               </a>
-              <a href="https://sillagedorient.com/" target="_blank" rel="noopener noreferrer">
-                Official website ↗
-              </a>
+              <Link href="/collection">Collection</Link>
             </div>
           </div>
         </div>
@@ -1011,20 +1038,31 @@ export function SignatureHomePage() {
                   <dt>Base</dt>
                   <dd>{NOTES[modal.name][2]}</dd>
                 </dl>
-                <a
+                <Link
                   className="cta"
-                  href={`https://sillagedorient.com/collection/${modal.name.toLowerCase()}`}
+                  href={`/collection/${getProductSlug(modal.name)}`}
+                  onClick={closeModal}
                 >
-                  View {modal.name} on Signature ↗
-                </a>
+                  View {modal.name} Details →
+                </Link>
                 <br />
                 <br />
               </>
             )}
+            <a
+              className="cta"
+              style={{ marginBottom: '12px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              href={`https://www.elixirbeauty.com/search?q=${encodeURIComponent(modal.name)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Buy on Elixir →</span>
+            </a>
+            <br />
             <button
               type="button"
               className="cta"
-              style={{ marginBottom: '16px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              style={{ marginBottom: '14px', background: 'transparent', color: '#292721', border: '1px solid #292721', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               onClick={() => toggleWishlist(modal.name)}
             >
               <span>{wishlist.includes(modal.name) ? '♥ Saved in Wishlist' : '♡ Save to Wishlist'}</span>

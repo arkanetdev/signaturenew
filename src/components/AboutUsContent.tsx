@@ -242,9 +242,7 @@ export function AboutUsContent() {
               <small>Maison</small>
               <Link href="/">Home</Link>
               <Link href="/about">About Us</Link>
-              <a href="https://sillagedorient.com/" target="_blank" rel="noopener noreferrer">
-                Official website ↗
-              </a>
+              <Link href="/collection">Collection</Link>
             </div>
           </div>
         </div>

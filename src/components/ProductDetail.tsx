@@ -107,10 +107,42 @@ export function ProductDetail({ product }: { product: Product }) {
   ];
 
   return (
-    <article className="min-h-screen bg-[#ffffff] text-[#000000] pt-[100px] sm:pt-[115px] lg:pt-[125px] pb-0">
+    <article className="min-h-screen bg-[#ffffff] text-[#000000] pt-0 pb-0">
+
+      {/* Sticky Top Navigation Bar */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#ebe8e1]">
+        <div className="w-full px-6 md:px-10 h-[76px] flex items-center justify-between">
+          <nav className="flex items-center gap-6 text-[11px] font-medium tracking-[1.8px] uppercase text-[#292721]">
+            <Link href="/" className="hover:text-[#7b6037] transition-colors">
+              Home
+            </Link>
+            <Link href="/collection" className="hover:text-[#7b6037] transition-colors">
+              Collection
+            </Link>
+            <Link href="/about" className="hover:text-[#7b6037] transition-colors hidden sm:inline">
+              About Us
+            </Link>
+          </nav>
+
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2 leading-none">
+            <img
+              src="/assets/signature-logo-black.webp"
+              alt="Signature Sillage d’Orient"
+              className="w-[148px] sm:w-[164px] h-auto"
+            />
+          </Link>
+
+          <Link
+            href="/collection"
+            className="text-[11px] font-medium tracking-[1.8px] uppercase text-[#292721] hover:text-[#7b6037] transition-colors hidden sm:inline"
+          >
+            ← All Fragrances
+          </Link>
+        </div>
+      </header>
 
       {/* 1. HERO SECTION: 2-COLUMN LAYOUT MATCHING REFERENCE DESIGN */}
-      <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px] pt-2 md:pt-4 mb-0">
+      <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px] pt-6 md:pt-8 mb-0">
 
         {/* Breadcrumb Navigation */}
         <nav
@@ -225,7 +257,9 @@ export function ProductDetail({ product }: { product: Product }) {
             {/* Primary Showcase Action Button: BUY ON ELIXIR */}
             <div className="mb-6">
               <a
-                href="https://www.elixirbeauty.com/"
+                href={`https://www.elixirbeauty.com/search?q=${encodeURIComponent(
+                  product.name.split(/\s+100\s*ml/i)[0].trim()
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 bg-[#000000] text-white button-text hover:bg-[#222222] transition-all duration-300 shadow-sm rounded-[2px] cursor-pointer inline-flex items-center justify-center gap-3"
@@ -233,6 +267,9 @@ export function ProductDetail({ product }: { product: Product }) {
                 <span>BUY ON ELIXIR</span>
                 <span className="text-sm">&rarr;</span>
               </a>
+              <p className="mt-2.5 text-[11px] tracking-[0.14em] uppercase text-[#776d60]">
+                Authorized Online Partner &middot; Elixir Beauty
+              </p>
             </div>
 
             {/* Olfactory Pyramid Summary Card (Exact Match to Reference Model with Icons) */}
@@ -505,55 +542,6 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
       </section>
       )}
-
-      {/* 3. MASTER SCENT CREATOR SHOWCASE (JULIA VOLET - COMPACT MINIMAL EDITORIAL STYLE) */}
-      <section className="w-full bg-[#f6f5f3] py-12 sm:py-14 lg:py-16">
-        <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px]">
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-
-            {/* Left Column: Ultra-Minimal Quote & Name Only */}
-            <div className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1">
-
-              {/* Subtle Minimal Eyebrow */}
-              <span className="text-[11px] font-display tracking-[0.25em] uppercase text-[#888888] mb-3.5 block">
-                THE PERFUMER
-              </span>
-
-              {/* The Quote */}
-              <blockquote className="font-display text-lg sm:text-xl lg:text-[23px] font-normal italic leading-relaxed text-[#111111] mb-6 tracking-tight">
-                &ldquo;When creating for Sillage d&apos;Orient, I was inspired by the scents of the Old World, recreating the timeless essences of rose, amber, oud, and santal with a touch of elegance and sophistication while staying true to their essence.&rdquo;
-              </blockquote>
-
-              {/* Name & Title Only */}
-              <div>
-                <h3 className="font-display text-sm sm:text-base uppercase tracking-[0.18em] text-[#111111] font-medium">
-                  JULIA VOLET
-                </h3>
-                <p className="text-[11px] font-display tracking-[0.18em] uppercase text-[#888888] mt-0.5">
-                  Perfumer
-                </p>
-              </div>
-
-            </div>
-
-            {/* Right Column: Julia Volet Portrait with increased height & width, no border radius, no hover effect */}
-            <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="relative w-full aspect-[7/6] min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] overflow-hidden bg-white shadow-xs">
-                <Image
-                  src="/images/pdf-extracted-named/power-of-scent-julia-volet-signature.webp"
-                  alt="Julia Volet Perfumer for Sillage d'Orient"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
 
       {/* 4. "FREQUENTLY ASKED QUESTIONS" ACCORDION SECTION */}
       <section className="py-20 sm:py-28 bg-[#ffffff] border-t border-b border-black/10">

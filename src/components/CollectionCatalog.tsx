@@ -26,6 +26,31 @@ export function CollectionCatalog() {
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
 
+  // Wishlist State (synced with Home Page via localStorage)
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [showWishlistOnly, setShowWishlistOnly] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('sig-wishlist');
+      if (saved) setWishlist(JSON.parse(saved));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleWishlist = (name: string) => {
+    setWishlist((prev) => {
+      const next = prev.includes(name) ? prev.filter((x) => x !== name) : [...prev, name];
+      try {
+        window.localStorage.setItem('sig-wishlist', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
   // Live reactive products synchronized with Admin Panel (admin storage is single source of truth)
   const [liveProducts, setLiveProducts] = useState<ProductCardItem[]>(() => {
     if (typeof window !== 'undefined') {
@@ -37,9 +62,22 @@ export function CollectionCatalog() {
   });
 
   useEffect(() => {
-    const syncCatalog = () => {
+    const syncCatalog = async () => {
+      try {
+        const res = await fetch('/api/products', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.products ?? []);
+          if (list.length > 0) {
+            const activeOnly = list.filter((p: any) => (p.status || 'Active') === 'Active');
+            setLiveProducts(activeOnly.map(getProductCardItem));
+            return;
+          }
+        }
+      } catch {
+        // fallback to local store
+      }
       const stored = getStoredProducts();
-      // Only display active products on public storefront
       const activeOnly = stored.filter((p) => (p.status || 'Active') === 'Active');
       setLiveProducts(activeOnly.map(getProductCardItem));
     };
@@ -86,7 +124,7 @@ export function CollectionCatalog() {
       setSelectedCategories([]);
       setIsFilterOpen(false);
     } else {
-      if (['gemstones', 'power-of-scent', 'femme-homme', 'oriental-oud', 'floral-rose', 'fresh-citrus'].includes(tabParam)) {
+      if (['gemstones', 'lights', 'power-of-scent', 'femme-homme', 'diffusers', 'discovery-set', 'oriental-oud', 'floral-rose', 'fresh-citrus'].includes(tabParam)) {
         setSelectedCategories([tabParam]);
         setIsFilterOpen(true);
       }
@@ -100,8 +138,11 @@ export function CollectionCatalog() {
   // Minimal Clean Sub-Category Options (Matching Luxury Brand Taxonomy)
   const SUB_CATEGORIES = [
     { id: 'gemstones', label: 'Gemstone Parfums' },
+    { id: 'lights', label: 'Lights Collection' },
     { id: 'power-of-scent', label: 'The Power of Scent' },
     { id: 'femme-homme', label: 'Femme & Homme' },
+    { id: 'diffusers', label: 'Reed Diffusers' },
+    { id: 'discovery-set', label: 'Discovery & Gift Sets' },
     { id: 'oriental-oud', label: 'Oriental & Oud' },
     { id: 'floral-rose', label: 'Floral & Rose' },
     { id: 'fresh-citrus', label: 'Fresh & Citrus' },
@@ -111,6 +152,9 @@ export function CollectionCatalog() {
 
   // Filtering calculation
   const filteredProducts = allCatalogProducts.filter((item) => {
+    // 0. Wishlist filter
+    if (showWishlistOnly && !wishlist.includes(item.name)) return false;
+
     // 1. Text Search Filter
     if (cleanSearch) {
       const corpus = `${item.name} ${item.tagline} ${item.sub} ${item.notes}`.toLowerCase();
@@ -122,21 +166,28 @@ export function CollectionCatalog() {
     // 2. Sub-Category Filter (Precise Luxury Taxonomy Matching)
     if (selectedCategories.length > 0) {
       const collectionFilters = selectedCategories.filter((c) =>
-        ['gemstones', 'power-of-scent', 'femme-homme'].includes(c)
+        ['gemstones', 'lights', 'power-of-scent', 'femme-homme', 'diffusers', 'discovery-set'].includes(c)
       );
       const olfactoryFilters = selectedCategories.filter((c) =>
         ['oriental-oud', 'floral-rose', 'fresh-citrus'].includes(c)
       );
 
+      const matchesSingleCollection = (c: string) => {
+        if (c === 'lights') return ['celi', 'muse', 'aura', 'charm', 'paradiso'].includes(item.slug);
+        if (c === 'diffusers') return item.slug.includes('diffuser');
+        if (c === 'discovery-set') return item.slug === 'discovery-set' || item.slug.includes('-set');
+        return item.category === c;
+      };
+
       // If user selected both a collection type AND an olfactory family, match both dimensions
       if (collectionFilters.length > 0 && olfactoryFilters.length > 0) {
-        const matchesCollection = collectionFilters.includes(item.category);
+        const matchesCollection = collectionFilters.some(matchesSingleCollection);
         const matchesOlfactory = olfactoryFilters.some((catId) =>
           item.olfactoryFamilies?.includes(catId as any)
         );
         if (!matchesCollection || !matchesOlfactory) return false;
       } else if (collectionFilters.length > 0) {
-        if (!collectionFilters.includes(item.category)) return false;
+        if (!collectionFilters.some(matchesSingleCollection)) return false;
       } else if (olfactoryFilters.length > 0) {
         const matchesOlfactory = olfactoryFilters.some((catId) =>
           item.olfactoryFamilies?.includes(catId as any)
@@ -208,16 +259,19 @@ export function CollectionCatalog() {
             />
           </Link>
 
-          <div className="flex items-center gap-4 text-[11px] font-semibold tracking-[1.4px] uppercase text-[#292721]">
-            <Link href="/#home" className="hover:text-[#7b6037] transition-colors hidden md:inline">
-              Diffusers
-            </Link>
-            <Link href="/#editions" className="hover:text-[#7b6037] transition-colors hidden sm:inline">
-              Portraits
-            </Link>
-            <Link href="/#maison" className="hover:text-[#7b6037] transition-colors">
-              Maison
-            </Link>
+          <div className="flex items-center gap-5 text-[11px] font-medium tracking-[1.6px] uppercase text-[#292721]">
+            <button
+              type="button"
+              onClick={() => setShowWishlistOnly((v) => !v)}
+              className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                showWishlistOnly ? 'text-[#7b6037] underline underline-offset-4' : 'hover:text-[#7b6037]'
+              }`}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill={wishlist.length > 0 ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9z" />
+              </svg>
+              <span>Wishlist{wishlist.length > 0 ? ` (${wishlist.length})` : ''}</span>
+            </button>
           </div>
         </div>
       </header>
@@ -398,17 +452,39 @@ export function CollectionCatalog() {
         <div className="w-full px-6 md:px-10 lg:px-[40px]">
           {sortedProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
-              {sortedProducts.map((item) => (
-                <ProductCard
-                  key={item.slug}
-                  slug={item.slug}
-                  name={item.name}
-                  sub={item.sub}
-                  tagline={item.tagline}
-                  image={item.image}
-                  hoverImage={item.hoverImage}
-                />
-              ))}
+              {sortedProducts.map((item) => {
+                const isSaved = wishlist.includes(item.name);
+                return (
+                  <div key={item.slug} className="relative group/wish">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleWishlist(item.name);
+                      }}
+                      aria-label={isSaved ? `Remove ${item.name} from wishlist` : `Add ${item.name} to wishlist`}
+                      className={`absolute top-3 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+                        isSaved
+                          ? 'bg-[#292721] border-[#292721] text-white'
+                          : 'bg-white/90 border-black/10 text-[#292721] hover:bg-[#292721] hover:text-white'
+                      }`}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill={isSaved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                        <path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9z" />
+                      </svg>
+                    </button>
+                    <ProductCard
+                      slug={item.slug}
+                      name={item.name}
+                      sub={item.sub}
+                      tagline={item.tagline}
+                      image={item.image}
+                      hoverImage={item.hoverImage}
+                    />
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <div className="py-20 text-center flex flex-col items-center justify-center">
