@@ -18,10 +18,10 @@ export function NewsletterFooter() {
   };
 
   return (
-    <footer id="contact" className="bg-[#ffffff] text-[#111111]">
+    <footer id="contact" className="w-full bg-[#f3ede4] text-[#292721]">
 
       {/* Section 7: Newsletter Banner */}
-      <div className="section-padding px-6 md:px-12 bg-[#f9f9f9] relative overflow-hidden border-b border-black/10">
+      <div className="w-full section-padding px-6 md:px-12 lg:px-16 bg-[#ebe3d7] relative overflow-hidden border-b border-[#292721]/10">
 
         {/* Background Newsletter Photography */}
         <div className="absolute inset-0 z-0 overflow-hidden">
@@ -83,8 +83,8 @@ export function NewsletterFooter() {
       </div>
 
       {/* Section 8: Main Brand Footer */}
-      <div className="pt-10 pb-6 px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
+      <div className="w-full pt-12 pb-8 px-6 md:px-12 lg:px-16 bg-[#f3ede4]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
           {/* Column 1: Logo Emblem, Quote, PARIS | FRANCE & Social Links */}
           <div className="lg:col-span-4 flex flex-col items-start">

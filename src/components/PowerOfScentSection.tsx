@@ -19,7 +19,7 @@ const INGREDIENT_CARDS = [
     slug: 'rose',
     name: 'ROSE',
     subtitle: 'Eternal Romance',
-    image: '/rose.webp',
+    image: '/images/new/rose-lifestyle.jpg',
   },
 ];
 

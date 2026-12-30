@@ -132,18 +132,6 @@ export function Navbar() {
             close();
         }}
       >
-        <div className="nav-services" inert={compact}>
-          <a href="#scent-finder" onClick={close}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 8l4-5h10l4 5-9 13zM3 8h18M9 8l3-5 3 5-3 13z" />
-            </svg>
-            Scent Finder
-          </a>
-          <span>French Haute Parfumerie</span>
-          <Link href="/contact" onClick={close}>
-            Client Concierge
-          </Link>
-        </div>
         <div className="nav-main">
           <button
             className="nav-hamburger"
@@ -159,11 +147,15 @@ export function Navbar() {
             </svg>
           </button>
           <nav className="nav-left" aria-label="Fragrances">
-            <Link href={shopAll} onClick={close}>
-              Shop All
+            <Link href="/collection" onClick={close}>
+              Perfumes
             </Link>
-            {disclosure('collections', 'Collections')}
-            {disclosure('maison', 'The Maison')}
+            <Link href="/collection?tab=home-fragrance" onClick={close}>
+              Home Fragrance
+            </Link>
+            <Link href="/collection?tab=discovery-set" onClick={close}>
+              Discovery Set
+            </Link>
           </nav>
           <Link href="/" className="nav-logo" onClick={close}>
             <Image
@@ -174,12 +166,12 @@ export function Navbar() {
               priority
             />
           </Link>
-          <nav className="nav-right" aria-label="Journal and services">
-            <Link className="nav-text" href="/blog" onClick={close}>
-              Journal
+          <nav className="nav-right" aria-label="Maison and services">
+            <Link className="nav-text" href="/about" onClick={close}>
+              Our Story
             </Link>
-            <Link className="nav-text" href="/careers" onClick={close}>
-              Careers
+            <Link className="nav-text" href="/contact" onClick={close}>
+              Contact
             </Link>
             <button
               aria-label="Search"
@@ -203,6 +195,19 @@ export function Navbar() {
             >
               <Heart />
             </a>
+            <button
+              className="nav-icon"
+              aria-label="Open Menu"
+              aria-haspopup="dialog"
+              onClick={(e) => {
+                opener.current = e.currentTarget;
+                setPanel('mobile');
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
           </nav>
         </div>
       </header>

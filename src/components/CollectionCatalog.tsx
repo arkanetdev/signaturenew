@@ -188,20 +188,59 @@ export function CollectionCatalog() {
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#111111]">
 
-      {/* 1. FULL-BLEED COLLECTION HERO SECTION (Using CommonHeroSection) */}
-      <CommonHeroSection
-        title={<>THE SIGNATURE<br />COLLECTIONS</>}
-        description={<>Sacred gemstone creations and exceptional scents<br className="hidden sm:inline" /> born from French haute parfumerie.</>}
-        descriptionClassName="max-w-[20rem] sm:max-w-[480px]"
-        buttonText="EXPLORE ALL COLLECTIONS"
-        buttonHref="#catalog"
-        bgImage="/hero-collection.webp"
-        bgAlt="Signature Gemstone Collection Luxury Hero"
-        hideSubFooter={true}
-      />
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#ebe8e1]">
+        <div className="w-full px-6 md:px-10 h-[72px] flex items-center justify-between">
+          <nav className="flex items-center gap-6 text-[11px] font-semibold tracking-[1.4px] uppercase text-[#292721]">
+            <Link href="/" className="hover:text-[#7b6037] transition-colors">
+              Home
+            </Link>
+            <Link href="/about" className="hover:text-[#7b6037] transition-colors hidden sm:inline">
+              About Us
+            </Link>
+          </nav>
 
-      {/* 2. CATALOG HUB SECTION */}
-      <section id="catalog" className="section-padding scroll-mt-28">
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2 leading-none">
+            <img
+              src="/assets/signature-logo-black.webp"
+              alt="Signature Sillage d’Orient"
+              className="w-[148px] sm:w-[164px] h-auto"
+            />
+          </Link>
+
+          <div className="flex items-center gap-4 text-[11px] font-semibold tracking-[1.4px] uppercase text-[#292721]">
+            <Link href="/#home" className="hover:text-[#7b6037] transition-colors hidden md:inline">
+              Diffusers
+            </Link>
+            <Link href="/#editions" className="hover:text-[#7b6037] transition-colors hidden sm:inline">
+              Portraits
+            </Link>
+            <Link href="/#maison" className="hover:text-[#7b6037] transition-colors">
+              Maison
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Breadcrumb Path */}
+      <div className="w-full px-6 md:px-10 pt-5 text-[11px] tracking-[1.6px] uppercase text-[#776d60] flex items-center gap-2">
+        <Link href="/" className="hover:text-[#111111] transition-colors">
+          Home
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span className="text-[#111111]">Collection</span>
+        {selectedCategories.length > 0 && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#7b6037]">
+              {selectedCategories.join(', ').replace(/-/g, ' ')}
+            </span>
+          </>
+        )}
+      </div>
+
+      {/* CATALOG HUB SECTION */}
+      <section id="catalog" className="section-padding pt-8 scroll-mt-28">
 
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-12 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">

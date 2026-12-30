@@ -1,0 +1,3321 @@
+@font-face {
+  font-family: Jost;
+  src: url(/fonts/Jost.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.sig-home {
+  margin: 0;
+  background: #fff;
+  color: #292721;
+  font: 16px Jost, sans-serif;
+}
+
+.sig-home * {
+  box-sizing: border-box;
+  font-family: Jost, sans-serif;
+}
+
+.sig-home button,
+.sig-home a,
+.sig-home input {
+  color: inherit;
+  font: inherit;
+}
+
+.sig-home button,
+.sig-home a {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  padding: 0;
+}
+
+.sig-home p,
+.sig-home h1,
+.sig-home h2,
+.sig-home h3,
+.sig-home .portraits button,
+.sig-home .homegrid button,
+.sig-home .buy summary {
+  font-weight: 300;
+}
+
+.sig-home h1,
+.sig-home h2 {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sig-home header,
+.sig-home nav,
+.sig-home .controls,
+.sig-home footer,
+.sig-home .tabs {
+  display: flex;
+  align-items: center;
+  gap: 2.4vw;
+}
+
+.sig-home header,
+.sig-home footer {
+  justify-content: space-between;
+  padding: 0 4%;
+}
+
+.sig-home header {
+  background: white;
+  height: 88px;
+  position: relative;
+  border-bottom: 1px solid #ebe8e1;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  padding: 0 4vw;
+}
+
+.sig-home .brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+}
+
+.sig-home header .brand img {
+  width: 172px;
+  position: static;
+  transform: none;
+}
+
+.sig-home header nav+.brand+nav {
+  margin-left: auto;
+}
+
+.sig-home header>button {
+  display: flex;
+  align-items: center;
+}
+
+.sig-home header nav a,
+.sig-home header nav button,
+.sig-home #menu {
+  font-weight: 600;
+}
+
+.sig-home .nav-dropdown {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  height: 88px;
+}
+
+.sig-home .nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sig-home .nav-caret {
+  transition: transform 0.25s ease;
+  opacity: 0.7;
+}
+
+.sig-home .nav-dropdown:hover .nav-caret,
+.sig-home .nav-dropdown:focus-within .nav-caret {
+  transform: rotate(180deg);
+}
+
+.sig-home .nav-merit-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fcfbf9;
+  border-top: 1px solid #ebe7e0;
+  border-bottom: 1px solid #e4dfd6;
+  box-shadow: 0 24px 48px rgba(28, 25, 21, 0.08);
+  padding: 36px 4vw 28px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s ease;
+  z-index: 60;
+}
+
+.sig-home .nav-dropdown:hover .nav-merit-menu,
+.sig-home .nav-dropdown:focus-within .nav-merit-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sig-home .nav-merit-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.sig-home .nav-merit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  padding: 8px 6px;
+  cursor: pointer;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.sig-home .nav-merit-item:hover {
+  transform: translateY(-4px);
+}
+
+.sig-home .nav-merit-thumb {
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.sig-home .nav-merit-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  position: static;
+  transform: none;
+  transition: transform 0.35s ease;
+}
+
+.sig-home .nav-merit-item:hover .nav-merit-thumb img {
+  transform: scale(1.06);
+}
+
+.sig-home .nav-merit-title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  color: #292721;
+  margin-bottom: 5px;
+}
+
+.sig-home .nav-merit-sub {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6b6256;
+  line-height: 1.4;
+}
+
+.sig-home .nav-merit-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.sig-home .nav-merit-all {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #292721;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #292721;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sig-home .nav-merit-all:hover {
+  color: #7b6037;
+  border-bottom-color: #7b6037;
+  text-decoration: none;
+}
+
+.sig-home small,
+.sig-home .cta,
+.sig-home .tabs {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sig-home small,
+.sig-home main small,
+.sig-home dialog small {
+  color: #655c50;
+  letter-spacing: 2.5px;
+  font-size: 10px;
+}
+
+.sig-home button {
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.sig-home nav>*:hover,
+.sig-home footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+/* Campaign Hero */
+.sig-home #campaign {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  height: calc(100dvh - 88px);
+  min-height: max(410px, 42.857vw);
+  color: white;
+  background: #090b09;
+}
+
+.sig-home .frames,
+.sig-home .frames img,
+.sig-home #campaign:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sig-home .frames img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.sig-home .frames>div {
+  position: absolute;
+  inset: 0;
+  background: #090b09;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.sig-home .frames .live {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 0.85s ease;
+}
+
+.sig-home .frames .past {
+  opacity: 1;
+  z-index: 1;
+  transition: none;
+}
+
+.sig-home .frames .live img,
+.sig-home .frames .past img {
+  animation: sig-drift 6s linear forwards;
+}
+
+@keyframes sig-drift {
+  to {
+    transform: scale(1.032);
+  }
+}
+
+.sig-home #campaign.still img {
+  animation-play-state: paused;
+}
+
+.sig-home #campaign:after {
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(90deg, #1d0f0780, transparent 48%);
+  z-index: 2;
+}
+
+.sig-home #campaign.day {
+  color: #191611;
+}
+
+.sig-home #campaign.day:after {
+  background: linear-gradient(90deg, #fff7, transparent 47%);
+}
+
+@media (min-width: 761px) {
+  .sig-home .frames>div:first-child img {
+    width: min(68%, 130vh);
+    left: 30%;
+    object-position: 50% 42%;
+    mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
+  }
+}
+
+.sig-home .caption,
+.sig-home .switches {
+  position: absolute;
+  z-index: 3;
+}
+
+.sig-home .caption {
+  left: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42%;
+}
+
+.sig-home .caption h1 {
+  font-size: clamp(40px, 4.6vw, 98px);
+  line-height: 1;
+  margin: 14px 0 16px;
+}
+
+.sig-home .caption p {
+  margin: 0 0 28px;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.5;
+  min-height: 3em;
+}
+
+.sig-home .caption small {
+  color: inherit;
+}
+
+.sig-home .cta {
+  display: inline-block;
+  padding: 10px 0;
+  border-bottom: 1px solid;
+  letter-spacing: 1.8px;
+}
+
+.sig-home .cta:hover {
+  color: #7b6037;
+}
+
+.sig-home .solid {
+  background: #28241e;
+  border: 0;
+  color: white;
+  padding: 17px 26px;
+  border-radius: 32px;
+}
+
+.sig-home .solid:hover {
+  background: #514334;
+  color: white;
+}
+
+.sig-home #campaign:not(.day) .cta {
+  background: white;
+  color: #211b15;
+}
+
+.sig-home #campaign .switches {
+  bottom: 10px;
+  right: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.sig-home .switches button {
+  height: 32px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+}
+
+.sig-home .switches button:after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 4px;
+  background: currentColor;
+  opacity: 0.32;
+  border-radius: 10px;
+  transition: width 0.5s, opacity 0.5s;
+}
+
+.sig-home .switches button:hover:after {
+  opacity: 0.65;
+}
+
+.sig-home .switches button[aria-current='true']:after {
+  width: 24px;
+  opacity: 1;
+}
+
+/* Sections */
+.sig-home main {
+  text-align: center;
+  padding: 90px 5vw;
+}
+
+.sig-home h2 {
+  font-size: clamp(28px, 3vw, 52px);
+  line-height: 1.24;
+  margin: 16px 0 32px;
+}
+
+.sig-home article p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #554f45;
+  margin: 0 auto 38px;
+  max-width: 355px;
+  text-wrap: balance;
+}
+
+.sig-home #editions {
+  text-align: center;
+  padding: 6vw 5vw 7vw;
+}
+
+.sig-home .portraits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6vw;
+}
+
+.sig-home .portraits img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 22px;
+}
+
+.sig-home .portraits button {
+  font-size: 33px;
+  letter-spacing: 0.03em;
+}
+
+.sig-home .portraits button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+.sig-home .band {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f4f2ef;
+  align-items: center;
+  text-align: center;
+}
+
+.sig-home .band img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+}
+
+.sig-home .band article {
+  padding: 40px 6%;
+}
+
+.sig-home .band h2 {
+  font-size: clamp(32px, 3.4vw, 52px);
+  margin: 20px auto;
+}
+
+.sig-home .tabs {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.sig-home .tabs button {
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.sig-home .tabs .active {
+  border-color: currentColor;
+}
+
+.sig-home .grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 16px;
+}
+
+.sig-home .grid img,
+.sig-home dialog img {
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.sig-home .grid button {
+  background: #f9f8f5;
+  padding: 0 0 26px;
+}
+
+.sig-home .grid button:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.sig-home h3 {
+  font-size: 26px;
+  margin: 14px 0 7px;
+  letter-spacing: 0.03em;
+}
+
+.sig-home .grid span {
+  font-size: 13px;
+  color: #695e51;
+  display: block;
+  padding: 0 10px;
+  line-height: 1.6;
+}
+
+.sig-home #more {
+  margin-top: 34px;
+}
+
+/* Finder */
+.sig-home #finder {
+  background: #f5f1eb;
+  text-align: center;
+  padding: 6vw 4%;
+}
+
+.sig-home #finder p,
+.sig-home .maison p {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 570px;
+  margin: 0 auto 25px;
+  text-wrap: balance;
+}
+
+.sig-home #choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sig-home #choices button {
+  border: 1px solid #b8ad9f;
+  border-radius: 26px;
+  padding: 13px 22px;
+}
+
+.sig-home #choices button[aria-pressed='true'],
+.sig-home #choices button:hover {
+  background: #28241e;
+  color: white;
+}
+
+.sig-home #matches {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.sig-home #matches button {
+  margin-top: 26px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+}
+
+.sig-home #matches img {
+  width: 105px;
+  mix-blend-mode: multiply;
+}
+
+.sig-home #matches span {
+  display: block;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* Chapters */
+.sig-home .chapter {
+  text-align: center;
+  padding: 7vw 6vw;
+}
+
+.sig-home .duet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  max-width: 1380px;
+  margin: auto;
+}
+
+.sig-home .duet img {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  object-fit: cover;
+  display: block;
+}
+
+.sig-home .duet h3 {
+  font-size: 36px;
+  margin-top: 24px;
+}
+
+.sig-home .gift {
+  background: #f8f6f1;
+  margin-bottom: 4px;
+}
+
+.sig-home .gift img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  height: min(38vw, 550px);
+}
+
+.sig-home .homegrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 auto 25px;
+  max-width: 1150px;
+}
+
+.sig-home .homegrid img {
+  width: 100%;
+  display: block;
+}
+
+.sig-home .homegrid button {
+  font-size: 25px;
+}
+
+.sig-home .homegrid button:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.sig-home .maison {
+  text-align: center;
+  padding: 7vw 6%;
+  background: #efe9df;
+}
+
+/* Newsletter & Full Footer */
+.sig-home .sig-newsletter {
+  position: relative;
+  overflow: hidden;
+  background: #e5eae6;
+  padding: 40px 5vw;
+  text-align: center;
+  border-top: 1px solid #2927211a;
+  border-bottom: 1px solid #2927211a;
+}
+
+.sig-home .sig-newsletter-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  filter: grayscale(100%);
+  pointer-events: none;
+}
+
+.sig-home .sig-newsletter-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: auto;
+}
+
+.sig-home .sig-newsletter-inner h2 {
+  font-size: clamp(22px, 2.2vw, 32px);
+  margin: 8px 0 10px;
+}
+
+.sig-home .sig-newsletter-inner p {
+  font-size: 14px;
+  color: #554f45;
+  margin: 0 auto 18px;
+}
+
+.sig-home .sig-newsletter-form {
+  display: flex;
+  max-width: 460px;
+  margin: auto;
+  border: 1px solid #29272133;
+  background: #fff;
+}
+
+.sig-home .sig-newsletter-form input {
+  flex: 1;
+  margin: 0;
+  border: 0;
+  padding: 13px 16px;
+  font-size: 14px;
+}
+
+.sig-home .sig-newsletter-form button {
+  background: #28241e;
+  color: #fff;
+  padding: 13px 22px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sig-home .sig-newsletter-form button:hover {
+  background: #514334;
+}
+
+.sig-home .sig-footer-full {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  color: #292721;
+  padding: 36px 5vw 20px;
+}
+
+.sig-home .sig-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
+  width: 100%;
+}
+
+.sig-home .sig-footer-quote {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #554f45;
+  max-width: 300px;
+  margin: 14px 0 16px;
+  font-style: italic;
+}
+
+.sig-home .sig-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #2927211a;
+  font-size: 12px;
+  color: #655c50;
+}
+
+.sig-home .sig-footer-bottom a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .sig-home .sig-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sig-home .sig-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sig-home .sig-newsletter-form {
+    flex-direction: column;
+  }
+}
+
+.sig-home footer {
+  background: #f6f3ed;
+  color: #292721;
+  padding-block: 45px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  font-size: 14px;
+  line-height: 2;
+  gap: 35px;
+}
+
+.sig-home footer div,
+.sig-home footer a,
+.sig-home footer button {
+  display: block;
+  text-align: left;
+}
+
+.sig-home footer small {
+  display: block;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.sig-home footer img {
+  width: 165px;
+}
+
+/* Dialog */
+.sig-home dialog {
+  width: min(540px, 94vw);
+  border: none;
+  background: #faf8f4;
+  color: inherit;
+  padding: 28px 32px;
+  text-align: center;
+  margin: auto;
+}
+
+.sig-home dialog::backdrop {
+  background: #000a;
+}
+
+.sig-home dialog img {
+  max-width: 235px;
+  display: block;
+  margin: auto;
+}
+
+.sig-home dialog h3 {
+  font-size: 34px;
+}
+
+.sig-home dialog p {
+  line-height: 1.6;
+}
+
+.sig-home dialog .cta {
+  padding: 16px 24px;
+  background: #211b15;
+  color: white;
+}
+
+.sig-home dialog dl {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.sig-home dt {
+  float: left;
+  width: 65px;
+  color: #695d4d;
+}
+
+.sig-home dd {
+  margin-left: 70px;
+  margin-bottom: 8px;
+}
+
+.sig-home .close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: #faf8f4;
+  width: 36px;
+  font-size: 30px;
+}
+
+.sig-home input {
+  width: 100%;
+  padding: 12px;
+  margin: 22px 0;
+  border: 1px solid #d5cfc5;
+  background: #fff;
+}
+
+.sig-home .results button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+}
+
+.sig-home .results button:hover {
+  background: #eae5dd;
+}
+
+.sig-home #menu {
+  display: none;
+}
+
+/* Jade PDP */
+.sig-home #jade {
+  color: #29251f;
+  background: #fff;
+}
+
+.sig-home .pdp {
+  max-width: 1660px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  padding: 0 5% 70px;
+  align-items: center;
+}
+
+.sig-home .trail {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: #645e54;
+  display: flex;
+  gap: 14px;
+  padding: 23px 0;
+}
+
+.sig-home .trail a:hover,
+.sig-home .assist:hover {
+  text-decoration: underline;
+}
+
+.sig-home .scene {
+  position: relative;
+  overflow: hidden;
+  background: #f8f6f1;
+  height: clamp(560px, 72svh, 820px);
+  max-height: 60vw;
+}
+
+.sig-home .scene>button:first-child {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  display: block;
+}
+
+.sig-home #shot {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 98%;
+}
+
+.sig-home .scene .expand {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  background: #fff;
+  color: #29251f;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.sig-home .strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.sig-home .strip button {
+  padding: 3px;
+  border: 1px solid transparent;
+}
+
+.sig-home .strip button[aria-pressed='true'] {
+  border-color: #756244;
+}
+
+.sig-home .strip img {
+  width: 54px;
+  height: 60px;
+  object-fit: cover;
+  display: block;
+}
+
+.sig-home .strip span {
+  margin-left: auto;
+  color: #61594f;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.sig-home .buy {
+  margin: 0 auto;
+  width: 76%;
+  max-width: 480px;
+  padding: 18px 0;
+}
+
+.sig-home .buy small,
+.sig-home .composition small {
+  font-size: 11px;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
+  color: #76634c;
+}
+
+.sig-home .buy h1 {
+  font-size: clamp(48px, 5vw, 85px);
+  line-height: 1;
+  margin: 14px 0 12px;
+}
+
+.sig-home .buy .concentration {
+  font-style: italic;
+  font-size: 22px;
+  color: #62584b;
+}
+
+.sig-home .buy p,
+.sig-home .composition p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #544d43;
+  margin: 23px 0;
+  text-wrap: pretty;
+}
+
+.sig-home .boxline {
+  border-top: 1px solid #ded9d1;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.sig-home .boxline button {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sig-home .shop {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+  background: #27231f;
+  color: white;
+  padding: 19px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+
+.sig-home .shop:hover {
+  background: #494034;
+}
+
+.sig-home .assist {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  margin: 20px auto 28px;
+}
+
+.sig-home .buy details {
+  border-top: 1px solid #ddd7cf;
+  padding: 18px 0;
+}
+
+.sig-home .buy details:last-child {
+  border-bottom: 1px solid #ddd7cf;
+}
+
+.sig-home .buy summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+}
+
+.sig-home .buy summary:after {
+  content: '+';
+  float: right;
+  font-size: 18px;
+}
+
+.sig-home .buy details[open] summary:after {
+  content: '−';
+}
+
+.sig-home .buy details p {
+  font-size: 16px;
+  margin: 14px 0 0;
+}
+
+.sig-home .composition {
+  background: #f6f2ea;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.sig-home .composition>div {
+  width: 72%;
+  margin: auto;
+  padding: 55px 0;
+}
+
+.sig-home .composition img {
+  width: 100%;
+  height: clamp(580px, 52vw, 860px);
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.sig-home .composition dt,
+.sig-home .composition dd {
+  float: none;
+  width: auto;
+  margin: 0;
+}
+
+.sig-home .composition dt {
+  border-top: 1px solid #d3cbbf;
+  padding: 19px 0 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sig-home .composition dd {
+  font-size: 20px;
+  line-height: 1.4;
+  padding-bottom: 18px;
+}
+
+.sig-home .related {
+  text-align: center;
+  padding: 80px 6%;
+}
+
+.sig-home .related .grid {
+  max-width: 1150px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 auto 38px;
+}
+
+.sig-home #zoom {
+  padding: 0;
+  max-height: none;
+  max-width: none;
+  width: 100%;
+  height: 100dvh;
+  background: #161513;
+}
+
+.sig-home #zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: none;
+  mix-blend-mode: normal;
+}
+
+.sig-home #zoom button {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  font-size: 23px;
+}
+
+.sig-home #zoom .exit {
+  top: 15px;
+  right: 15px;
+}
+
+@media (max-width: 1000px) {
+  .sig-home header {
+    height: 72px;
+  }
+
+  .sig-home header .brand img {
+    width: 149px;
+  }
+
+  .sig-home #campaign {
+    height: calc(100dvh - 72px);
+  }
+
+  .sig-home nav {
+    display: none;
+  }
+
+  .sig-home #menu {
+    display: block;
+    font-size: 22px;
+  }
+
+  .sig-home .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sig-home .tabs {
+    gap: 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .sig-home article p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sig-home header .brand img {
+    width: 145px;
+  }
+
+  .sig-home #campaign {
+    height: max(145vw, 100dvh - 72px);
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: auto;
+    color: white;
+  }
+
+  .sig-home #campaign.day {
+    color: white;
+  }
+
+  .sig-home #campaign.day:after,
+  .sig-home #campaign:after {
+    background: linear-gradient(transparent 65%, #100a04bc);
+  }
+
+  .sig-home #campaign.day .cta {
+    background: white;
+    color: #211b15;
+  }
+
+  .sig-home .frames img {
+    object-position: center;
+  }
+
+  .sig-home .caption {
+    bottom: 4%;
+    width: 90%;
+    left: 5%;
+  }
+
+  .sig-home .caption h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    margin: 6px 0 12px;
+  }
+
+  .sig-home .caption p {
+    display: none;
+  }
+
+  .sig-home .caption small {
+    font-size: 9px;
+  }
+
+  .sig-home .caption .cta {
+    font-size: 10px;
+    padding: 13px 17px;
+  }
+
+  .sig-home #campaign .switches {
+    right: 20px;
+  }
+
+  .sig-home main {
+    padding: 60px 4%;
+  }
+
+  .sig-home .grid {
+    gap: 14px 8px;
+    align-items: start;
+  }
+
+  .sig-home .grid h3 {
+    font-size: 21px;
+  }
+
+  .sig-home .grid span {
+    font-size: 12px;
+  }
+
+  .sig-home #editions {
+    padding: 56px 0 48px;
+  }
+
+  .sig-home .portraits {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 6vw;
+    padding: 0 6vw 15px;
+    gap: 4vw;
+  }
+
+  .sig-home .portraits button {
+    flex: 0 0 76vw;
+    scroll-snap-align: start;
+    font-size: 28px;
+  }
+
+  .sig-home .portraits img {
+    margin-bottom: 16px;
+  }
+
+  .sig-home .band {
+    grid-template-columns: 1fr;
+  }
+
+  .sig-home .band img {
+    grid-row: 1;
+    aspect-ratio: 1.12;
+  }
+
+  .sig-home .gift img {
+    height: 70vw;
+  }
+
+  .sig-home .gift article {
+    padding-top: 0;
+  }
+
+  .sig-home .chapter {
+    padding: 58px 5%;
+  }
+
+  .sig-home .duet h3 {
+    font-size: 27px;
+    margin: 14px 0 0;
+  }
+
+  .sig-home .duet .cta {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .sig-home .duet img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .sig-home .homegrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sig-home .homegrid button {
+    font-size: 20px;
+  }
+
+  .sig-home .homegrid button:last-child {
+    display: none;
+  }
+
+  .sig-home .maison,
+  .sig-home #finder {
+    padding: 55px 5%;
+  }
+
+  .sig-home #choices button {
+    padding: 12px 15px;
+  }
+
+  .sig-home footer {
+    gap: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 42px 7%;
+  }
+
+  .sig-home .pdp {
+    display: block;
+    padding: 0 0 48px;
+  }
+
+  .sig-home .composition {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .sig-home .composition img {
+    height: 105vw;
+    max-height: 600px;
+  }
+
+  .sig-home .composition>div {
+    width: 90%;
+    padding: 42px 0 24px;
+  }
+}
+
+/* House Pillars (Minimal) */
+.sig-home .sig-pillars {
+  background: #f5f1eb;
+  text-align: center;
+}
+
+.sig-home .sig-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 26px 0 28px;
+}
+
+.sig-home .sig-pillar {
+  padding: 6px 16px;
+  text-align: center;
+}
+
+.sig-home .sig-pillar h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  color: #292721;
+}
+
+.sig-home .sig-pillar p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b6256;
+  margin: 0;
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  .sig-home .sig-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* House Pillars (Minimal) */
+.sig-home .sig-pillars {
+  background: #f5f1eb;
+  text-align: center;
+}
+
+.sig-home .sig-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 26px 0 28px;
+}
+
+.sig-home .sig-pillar {
+  padding: 6px 16px;
+  text-align: center;
+}
+
+.sig-home .sig-pillar h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  color: #292721;
+}
+
+.sig-home .sig-pillar p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b6256;
+  margin: 0;
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  .sig-home .sig-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* Homme Limited Edition Spotlight */
+.sig-home #start > section.sig-spotlight {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 460px;
+  padding: 48px max(5vw, calc((100% - 1280px) / 2)) 36px;
+  background: #f3ede4;
+  color: #292721;
+}
+
+.sig-home .sig-spotlight-word {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(72px, 15vw, 220px);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: rgba(41, 39, 33, 0.07);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sig-home .sig-spotlight-bottle {
+  position: relative;
+  z-index: 2;
+  height: clamp(250px, 30vw, 350px);
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transform: none;
+  filter: drop-shadow(0 18px 28px rgba(41, 39, 33, 0.14));
+  margin: auto 0 24px;
+}
+
+.sig-home .sig-spotlight:hover .sig-spotlight-bottle {
+  transform: none;
+}
+
+.sig-home .sig-spotlight-meta {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.sig-home .sig-spotlight-copy {
+  max-width: 340px;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #655c50;
+}
+
+.sig-home .sig-spotlight-copy strong {
+  color: #292721;
+  font-weight: 500;
+}
+
+.sig-home .sig-spotlight-cta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #292721;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #292721;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sig-home .sig-spotlight-cta:hover {
+  color: #7b6037;
+  border-bottom-color: #7b6037;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .sig-home #start > section.sig-spotlight {
+    min-height: 400px;
+    padding: 40px 6% 28px;
+  }
+  .sig-home .sig-spotlight-meta {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .sig-home .sig-spotlight-copy {
+    text-align: center;
+  }
+}
+
+/* Spotlight Page Transition & Controls */
+.sig-home #start > section.sig-spotlight {
+  transition: background-color 0.7s ease;
+}
+
+@keyframes sigSpotFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sigSpotWord {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sigSpotBottle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sig-home .sig-spot-anim {
+  animation: sigSpotFade 0.45s ease both;
+}
+
+.sig-home .sig-spotlight-word.sig-spot-anim {
+  animation: sigSpotWord 0.55s ease both;
+}
+
+.sig-home .sig-spot-bottle-anim {
+  animation: sigSpotBottle 0.45s ease both;
+}
+
+.sig-home .sig-spot-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 300;
+  color: #292721;
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+.sig-home .sig-spot-side:hover {
+  opacity: 1;
+}
+
+.sig-home .sig-spot-prev {
+  left: 24px;
+}
+
+.sig-home .sig-spot-next {
+  right: 24px;
+}
+
+.sig-home .sig-spotlight-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sig-home .sig-spotlight-dots button {
+  width: 7px;
+  height: 4px;
+  border-radius: 10px;
+  background: #292721;
+  opacity: 0.24;
+  transition: width 0.35s ease, opacity 0.35s ease;
+}
+
+.sig-home .sig-spotlight-dots button[aria-current='true'] {
+  width: 22px;
+  opacity: 0.9;
+}
+
+/* Compact Two Studies in Colour */
+.sig-home #start > section#colour.sig-colour {
+  padding: 48px max(5vw, calc((100% - 1280px) / 2));
+  background: #ffffff;
+  text-align: center;
+}
+
+.sig-home .sig-colour-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.sig-home .sig-colour-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f6f3ed;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 340px;
+}
+
+.sig-home .sig-colour-card img {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.sig-home .sig-colour-card:last-child img {
+  object-position: center 62%;
+}
+
+.sig-home .sig-colour-copy {
+  padding: 28px 32px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.sig-home .sig-colour-copy small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #7b6037;
+  margin-bottom: 6px;
+}
+
+.sig-home .sig-colour-copy h3 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: #292721;
+}
+
+.sig-home .sig-colour-copy p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #554f45;
+  margin: 0 0 20px;
+  max-width: 240px;
+}
+
+.sig-home .sig-colour-copy .cta {
+  padding: 8px 0;
+  font-size: 11px;
+}
+
+@media (max-width: 860px) {
+  .sig-home .sig-colour-grid {
+    grid-template-columns: 1fr;
+  }
+  .sig-home .sig-colour-card {
+    height: 240px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sig-home .sig-colour-card {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .sig-home .sig-colour-card img {
+    height: 220px;
+  }
+}
+
+/* Editorial Fragrance Portraits */
+.sig-home .sig-portraits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.sig-home .sig-portrait-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #f4f0e8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sig-home .sig-portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sig-home .sig-portrait-card:hover img {
+  transform: scale(1.05);
+}
+
+.sig-home .sig-portrait-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px 24px 22px;
+  background: linear-gradient(transparent, rgba(20, 17, 13, 0.72));
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sig-home .sig-portrait-overlay small {
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sig-home .sig-portrait-overlay strong {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sig-home .sig-portrait-overlay span {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.6px;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 720px) {
+  .sig-home .sig-portraits {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 10px;
+  }
+  .sig-home .sig-portrait-card {
+    flex: 0 0 78vw;
+    height: 340px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Signature at Home Split Showcase */
+.sig-home #start > section#home.sig-home-diff {
+  padding: 52px max(5vw, calc((100% - 1280px) / 2));
+  background: #ffffff;
+  text-align: left;
+}
+
+.sig-home .sig-diff-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.sig-home .sig-diff-copy small {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sig-home .sig-diff-copy h2 {
+  margin: 0 0 12px;
+}
+
+.sig-home .sig-diff-copy p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #655c50;
+  margin: 0 0 22px;
+  max-width: 380px;
+}
+
+.sig-home .sig-diff-tabs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e9e3d8;
+  margin-bottom: 24px;
+}
+
+.sig-home .sig-diff-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid #e9e3d8;
+  text-align: left;
+  cursor: pointer;
+  transition: padding-left 0.2s ease, color 0.2s ease;
+}
+
+.sig-home .sig-diff-tabs button span {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #655c50;
+}
+
+.sig-home .sig-diff-tabs button small {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: #8c8273;
+}
+
+.sig-home .sig-diff-tabs button.active,
+.sig-home .sig-diff-tabs button:hover {
+  padding-left: 10px;
+}
+
+.sig-home .sig-diff-tabs button.active span,
+.sig-home .sig-diff-tabs button:hover span {
+  color: #292721;
+  font-weight: 500;
+}
+
+.sig-home .sig-diff-tabs button.active small {
+  color: #7b6037;
+}
+
+.sig-home .sig-diff-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f4f0e8;
+  padding: 36px 24px 24px;
+  min-height: 410px;
+  border: 0;
+  cursor: pointer;
+}
+
+.sig-home .sig-diff-stage img {
+  height: 320px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 14px;
+}
+
+.sig-home .sig-diff-caption {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b6256;
+}
+
+@media (max-width: 820px) {
+  .sig-home .sig-diff-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .sig-home .sig-diff-stage {
+    min-height: 320px;
+  }
+  .sig-home .sig-diff-stage img {
+    height: 240px;
+  }
+}
+
+/* Spotlight Meta Alignment & Fixed Text Height */
+.sig-home .sig-spotlight-meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 24px;
+  width: 100%;
+}
+
+.sig-home .sig-spotlight-copy {
+  justify-self: start;
+  text-align: left;
+  max-width: 440px;
+  min-height: 3.2em;
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sig-home .sig-spotlight-dots {
+  justify-self: center;
+  padding-bottom: 6px;
+}
+
+.sig-home .sig-spotlight-cta {
+  justify-self: end;
+}
+
+@media (max-width: 820px) {
+  .sig-home .sig-spotlight-meta {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
+  .sig-home .sig-spotlight-copy {
+    justify-self: center;
+    text-align: center;
+    align-items: center;
+    min-height: 3.2em;
+  }
+  .sig-home .sig-spotlight-cta {
+    justify-self: center;
+  }
+}
+
+/* Unified Luxury Footer with Integrated Newsletter */
+.sig-home footer.sig-unified-footer {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  background: #f4efe7;
+  color: #292721;
+  padding: 52px 5vw 24px;
+  border-top: 1px solid #e2dad0;
+}
+
+.sig-home .sig-footer-watermark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.06;
+  filter: grayscale(100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sig-home .sig-footer-main,
+.sig-home .sig-footer-bar {
+  position: relative;
+  z-index: 1;
+}
+
+.sig-home .sig-footer-main {
+  display: grid;
+  grid-template-columns: 1.25fr 1.6fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.sig-home .sig-footer-brand img {
+  width: 162px;
+  height: auto;
+  margin-bottom: 14px;
+}
+
+.sig-home .sig-footer-lead {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #655c50;
+  max-width: 340px;
+  margin: 0 0 24px;
+}
+
+.sig-home .sig-footer-news-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #292721;
+  margin-bottom: 10px;
+}
+
+.sig-home .sig-footer-news-form {
+  display: flex;
+  align-items: center;
+  max-width: 360px;
+  border-bottom: 1px solid #292721;
+  padding-bottom: 4px;
+}
+
+.sig-home .sig-footer-news-form input {
+  flex: 1;
+  margin: 0;
+  padding: 8px 8px 8px 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: #292721;
+}
+
+.sig-home .sig-footer-news-form input:focus {
+  outline: none;
+}
+
+.sig-home .sig-footer-news-form button {
+  padding: 8px 0 8px 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #292721;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.sig-home .sig-footer-news-form button:hover {
+  color: #7b6037;
+}
+
+.sig-home .sig-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.sig-home .sig-footer-cols small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #292721;
+  margin-bottom: 14px;
+}
+
+.sig-home .sig-footer-cols a,
+.sig-home .sig-footer-cols button {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 2.1;
+  color: #655c50;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.sig-home .sig-footer-cols a:hover,
+.sig-home .sig-footer-cols button:hover {
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sig-home .sig-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(41, 39, 33, 0.12);
+  font-size: 12px;
+  color: #6b6256;
+}
+
+.sig-home .sig-footer-bar a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .sig-home .sig-footer-main {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sig-home .sig-footer-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .sig-home .sig-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Spotlight Footer Single-Line Fix */
+.sig-home .sig-spotlight-meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 0;
+}
+
+.sig-home .sig-spotlight-copy {
+  display: block;
+  justify-self: start;
+  text-align: left;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.sig-home .sig-spotlight-dots {
+  justify-self: center;
+  padding-bottom: 0;
+}
+
+.sig-home .sig-spotlight-cta {
+  justify-self: end;
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .sig-home .sig-spotlight-meta {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+  .sig-home .sig-spotlight-copy {
+    justify-self: center;
+    text-align: center;
+    white-space: normal;
+  }
+  .sig-home .sig-spotlight-cta {
+    justify-self: center;
+  }
+}
+
+/* Deep Maroon Luxury Footer Override */
+.sig-home footer.sig-unified-footer {
+  background: linear-gradient(160deg, #2e1216 0%, #210d10 100%);
+  color: #f4eee6;
+  padding: 84px 5vw 36px;
+  border-top: 1px solid rgba(214, 190, 150, 0.22);
+}
+
+.sig-home .sig-footer-watermark {
+  opacity: 0.08;
+  filter: grayscale(100%) brightness(1.4);
+  mix-blend-mode: screen;
+}
+
+.sig-home .sig-footer-brand img {
+  width: 185px;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+  margin-bottom: 18px;
+}
+
+.sig-home .sig-footer-lead {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(244, 238, 230, 0.72);
+  margin-bottom: 30px;
+}
+
+.sig-home .sig-footer-news-label,
+.sig-home .sig-footer-cols small {
+  color: #d6be96;
+  letter-spacing: 2.4px;
+}
+
+.sig-home .sig-footer-news-form {
+  border-bottom-color: rgba(244, 238, 230, 0.45);
+  max-width: 390px;
+  padding-bottom: 6px;
+}
+
+.sig-home .sig-footer-news-form input {
+  color: #f4eee6;
+  font-size: 14px;
+}
+
+.sig-home .sig-footer-news-form input::placeholder {
+  color: rgba(244, 238, 230, 0.48);
+}
+
+.sig-home .sig-footer-news-form button {
+  color: #f4eee6;
+}
+
+.sig-home .sig-footer-news-form button:hover {
+  color: #d6be96;
+}
+
+.sig-home .sig-footer-cols a,
+.sig-home .sig-footer-cols button {
+  font-size: 14px;
+  line-height: 2.3;
+  color: rgba(244, 238, 230, 0.78);
+}
+
+.sig-home .sig-footer-cols a:hover,
+.sig-home .sig-footer-cols button:hover {
+  color: #d6be96;
+}
+
+.sig-home .sig-footer-bar {
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(244, 238, 230, 0.14);
+  color: rgba(244, 238, 230, 0.62);
+}
+
+.sig-home .sig-footer-bar a {
+  color: rgba(244, 238, 230, 0.85);
+}
+
+.sig-home .sig-footer-bar a:hover {
+  color: #d6be96;
+}
+
+/* Header Menu Font Matching Page */
+.sig-home header nav a,
+.sig-home header nav button,
+.sig-home header .nav-dropdown-trigger,
+.sig-home #menu {
+  font-family: Jost, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* Premium Editorial House Section */
+.sig-home #start > section#editions.sig-house {
+  padding: 60px max(5vw, calc((100% - 1280px) / 2));
+  background: #ffffff;
+  text-align: left;
+}
+
+.sig-home .sig-house-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.sig-home .sig-house-copy small {
+  display: block;
+  margin-bottom: 10px;
+  color: #7b6037;
+}
+
+.sig-home .sig-house-copy h2 {
+  margin: 0 0 18px;
+}
+
+.sig-home .sig-house-copy p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #554f45;
+  margin: 0 0 28px;
+  max-width: 460px;
+}
+
+.sig-home .sig-house-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  margin-bottom: 28px;
+  border-top: 1px solid #e9e3d8;
+  border-bottom: 1px solid #e9e3d8;
+}
+
+.sig-home .sig-house-stats strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  color: #292721;
+  margin-bottom: 3px;
+}
+
+.sig-home .sig-house-stats span {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #8c8273;
+}
+
+.sig-home .sig-house-collage {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 18px;
+  align-items: end;
+}
+
+.sig-home .sig-house-img-main {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  background: #f4f0e8;
+}
+
+.sig-home .sig-house-img-sub {
+  width: 100%;
+  height: 290px;
+  overflow: hidden;
+  background: #f4f0e8;
+  margin-bottom: 24px;
+}
+
+.sig-home .sig-house-img-main img,
+.sig-home .sig-house-img-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sig-home .sig-house-img-main:hover img,
+.sig-home .sig-house-img-sub:hover img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 860px) {
+  .sig-home .sig-house-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .sig-home .sig-house-img-main {
+    height: 280px;
+  }
+  .sig-home .sig-house-img-sub {
+    height: 210px;
+    margin-bottom: 0;
+  }
+}
+
+/* Minimal House of Signature Spread */
+.sig-home #start > section#editions.sig-house-minimal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 56px max(5vw, calc((100% - 1280px) / 2));
+  background: #ffffff;
+  text-align: left;
+}
+
+.sig-home .sig-house-min-img {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: #f6f3ed;
+}
+
+.sig-home .sig-house-min-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+
+.sig-home .sig-house-min-copy {
+  max-width: 420px;
+}
+
+.sig-home .sig-house-min-copy small {
+  display: block;
+  margin-bottom: 10px;
+  color: #7b6037;
+}
+
+.sig-home .sig-house-min-copy h2 {
+  margin: 0 0 14px;
+}
+
+.sig-home .sig-house-min-copy p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #655c50;
+  margin: 0 0 24px;
+}
+
+@media (max-width: 820px) {
+  .sig-home #start > section#editions.sig-house-minimal {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+  }
+  .sig-home .sig-house-min-img {
+    height: 280px;
+  }
+  .sig-home .sig-house-min-copy {
+    margin: 0 auto;
+  }
+}
+
+
+
+/* Full-Width Edge-to-Edge Sections (Zero Empty Side Margins) */
+.sig-home #start > section:not(#campaign):not(#editions):not(.sig-spotlight),
+.sig-home #start > main,
+.sig-home #start > section#colour.sig-colour,
+.sig-home #start > section#home.sig-home-diff {
+  padding-left: 4vw;
+  padding-right: 4vw;
+  max-width: none;
+}
+
+.sig-home #start > section.band {
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: 0;
+}
+
+.sig-home #start > section.band img {
+  max-height: 460px;
+}
+
+.sig-home #start > section.band.gift {
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+.sig-home #start > section.sig-spotlight {
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+.sig-home footer.sig-unified-footer {
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+.sig-home .nav-merit-row {
+  max-width: none;
+}
+
+/* Typographic House of Signature Band (No Image) */
+.sig-home #start > section#editions.sig-house-type {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 56px;
+  align-items: center;
+  padding: 64px 4vw;
+  background: #fcfbf9;
+  border-bottom: 1px solid #ebe5db;
+  text-align: left;
+}
+
+.sig-home .sig-ht-left small {
+  display: block;
+  margin-bottom: 10px;
+  color: #7b6037;
+}
+
+.sig-home .sig-ht-left h2 {
+  font-size: clamp(28px, 3vw, 46px);
+  margin: 0 0 22px;
+  line-height: 1.15;
+}
+
+.sig-home .sig-ht-right {
+  border-left: 1px solid #e4ddd2;
+  padding-left: 52px;
+}
+
+.sig-home .sig-ht-quote {
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 300;
+  line-height: 1.65;
+  color: #3a352e;
+  margin: 0 0 20px;
+  max-width: 680px;
+}
+
+.sig-home .sig-ht-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #8c8273;
+}
+
+@media (max-width: 820px) {
+  .sig-home #start > section#editions.sig-house-type {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 48px 5%;
+  }
+  .sig-home .sig-ht-right {
+    border-left: 0;
+    border-top: 1px solid #e4ddd2;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+}
+
+/* Clean White Gemstone Strip (Replaces beige Maison band) */
+.sig-home #start > section#maison.sig-gem-strip {
+  background: #ffffff;
+  padding: 56px 4vw 60px;
+  border-top: 1px solid #ebe5db;
+  text-align: left;
+}
+
+.sig-home .sig-gem-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.sig-home .sig-gem-head small {
+  display: block;
+  margin-bottom: 8px;
+  color: #7b6037;
+}
+
+.sig-home .sig-gem-head h2 {
+  margin: 0;
+}
+
+.sig-home .sig-gem-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  border-top: 1px solid #e9e3d8;
+  padding-top: 24px;
+}
+
+.sig-home .sig-gem-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px;
+  background: #faf8f4;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.sig-home .sig-gem-item:hover {
+  background: #ffffff;
+  border-color: #d9cfc0;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.sig-home .sig-gem-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+
+.sig-home .sig-gem-item strong {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #292721;
+}
+
+.sig-home .sig-gem-item span {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #6b6256;
+}
+
+@media (max-width: 1020px) {
+  .sig-home .sig-gem-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sig-home .sig-gem-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sig-home .sig-gem-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Atmospheric Background-Image Gemstone Section */
+.sig-home #start > section#maison.sig-gem-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 4vw 88px;
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  background: #1b1112;
+  color: #ffffff;
+  text-align: center;
+}
+
+.sig-home .sig-gem-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  z-index: 0;
+}
+
+.sig-home #start > section#maison.sig-gem-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 14, 12, 0.72) 0%, rgba(30, 13, 16, 0.84) 100%);
+  z-index: 1;
+}
+
+.sig-home .sig-gem-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.sig-home .sig-gem-hero-head {
+  max-width: 620px;
+  margin: 0 auto 44px;
+}
+
+.sig-home .sig-gem-hero-head small {
+  display: block;
+  color: #d6be96;
+  margin-bottom: 10px;
+}
+
+.sig-home .sig-gem-hero-head h2 {
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.sig-home .sig-gem-hero-head p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.sig-home .sig-gem-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.sig-home .sig-gem-glass {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 22px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.sig-home .sig-gem-glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(214, 190, 150, 0.65);
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+.sig-home .sig-gem-glass strong {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sig-home .sig-gem-glass span {
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sig-home .sig-gem-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sig-home .sig-gem-hero-cta:hover {
+  color: #d6be96;
+  border-bottom-color: #d6be96;
+  text-decoration: none;
+}
+
+@media (max-width: 1080px) {
+  .sig-home .sig-gem-hero-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sig-home #start > section#maison.sig-gem-hero {
+    padding: 64px 5%;
+  }
+  .sig-home .sig-gem-hero-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Dark Luxury Override for The House of Signature */
+.sig-home #start > section#editions.sig-house-type {
+  background: linear-gradient(135deg, #1b1113 0%, #241417 100%);
+  color: #f5efe6;
+  border-bottom: 1px solid rgba(214, 190, 150, 0.2);
+}
+
+.sig-home .sig-ht-left small {
+  color: #d6be96;
+}
+
+.sig-home .sig-ht-left h2 {
+  color: #f5efe6;
+}
+
+.sig-home .sig-ht-left .cta {
+  color: #f5efe6;
+  border-bottom-color: rgba(245, 239, 230, 0.6);
+}
+
+.sig-home .sig-ht-left .cta:hover {
+  color: #d6be96;
+  border-bottom-color: #d6be96;
+}
+
+.sig-home .sig-ht-right {
+  border-left-color: rgba(214, 190, 150, 0.25);
+}
+
+.sig-home .sig-ht-quote {
+  color: rgba(245, 239, 230, 0.88);
+}
+
+.sig-home .sig-ht-tags {
+  color: #d6be96;
+}
+
+@media (max-width: 820px) {
+  .sig-home .sig-ht-right {
+    border-top-color: rgba(214, 190, 150, 0.25);
+  }
+}
+
+/* Light House of Signature + Master Product */
+.sig-home #start > section#editions.sig-house-master {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 56px 4vw;
+  background: #fcfbf9;
+  border-bottom: 1px solid #ebe5db;
+  text-align: left;
+}
+
+.sig-home .sig-hm-copy small {
+  display: block;
+  color: #7b6037;
+  margin-bottom: 10px;
+}
+
+.sig-home .sig-hm-copy h2 {
+  color: #292721;
+  margin: 0 0 16px;
+}
+
+.sig-home .sig-hm-copy p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #554f45;
+  max-width: 500px;
+  margin: 0 0 26px;
+}
+
+.sig-home .sig-hm-product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 12px;
+}
+
+.sig-home .sig-hm-product img {
+  height: 290px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 12px;
+  transition: transform 0.35s ease;
+}
+
+.sig-home .sig-hm-product:hover img {
+  transform: scale(1.03);
+}
+
+.sig-home .sig-hm-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.sig-home .sig-hm-label small {
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  color: #7b6037;
+  text-transform: uppercase;
+}
+
+.sig-home .sig-hm-label strong {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #292721;
+}
+
+.sig-home .sig-hm-label span {
+  font-size: 12px;
+  color: #6b6256;
+}
+
+@media (max-width: 820px) {
+  .sig-home #start > section#editions.sig-house-master {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+    padding: 44px 5%;
+  }
+  .sig-home .sig-hm-copy p {
+    margin: 0 auto 24px;
+  }
+  .sig-home .sig-hm-product img {
+    height: 220px;
+  }
+}
+
+/* Larger Typographic Scale for The House of Signature */
+.sig-home .sig-hm-copy h2 {
+  font-size: clamp(34px, 3.6vw, 54px);
+  line-height: 1.12;
+  margin: 0 0 20px;
+}
+
+.sig-home .sig-hm-copy p {
+  font-size: 18px;
+  line-height: 1.75;
+  max-width: 680px;
+  margin: 0 0 30px;
+}
+
+.sig-home .sig-hm-copy .cta {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* Spotlight Section Heading */
+.sig-home .sig-spotlight-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.sig-home .sig-spotlight-header small {
+  display: block;
+  margin-bottom: 6px;
+  color: #655c50;
+}
+
+.sig-home .sig-spotlight-header h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 38px);
+  color: #292721;
+}
+
+/* Minimal Hairline Index Design Element (No Image) */
+.sig-home .sig-hm-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #e4ddd2;
+  border-left: 1px solid #e4ddd2;
+  width: 100%;
+}
+
+.sig-home .sig-hm-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 34px 32px;
+  border-right: 1px solid #e4ddd2;
+  border-bottom: 1px solid #e4ddd2;
+  background: transparent;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 0.25s ease;
+}
+
+.sig-home .sig-hm-tile:hover {
+  background: #f4f0e8;
+  text-decoration: none;
+}
+
+.sig-home .sig-hm-num {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  color: #a18254;
+  margin-bottom: 14px;
+}
+
+.sig-home .sig-hm-tile strong {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #292721;
+  margin-bottom: 6px;
+}
+
+.sig-home .sig-hm-sub {
+  font-size: 12px;
+  font-weight: 300;
+  color: #6b6256;
+  letter-spacing: 0.3px;
+}
+
+.sig-home .sig-hm-go {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  font-size: 14px;
+  color: #a18254;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sig-home .sig-hm-tile:hover .sig-hm-go {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 560px) {
+  .sig-home .sig-hm-index {
+    grid-template-columns: 1fr;
+  }
+  .sig-home .sig-hm-tile {
+    padding: 24px 20px;
+  }
+}
+
+/* Centered Wide House of Signature Band */
+.sig-home #start > section#editions.sig-house-centered {
+  display: block;
+  width: 100%;
+  padding: 76px 5vw;
+  background: #fcfbf9;
+  border-bottom: 1px solid #ebe5db;
+  text-align: center;
+}
+
+.sig-home .sig-hc-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sig-home .sig-hc-inner small {
+  display: block;
+  color: #7b6037;
+  margin-bottom: 12px;
+}
+
+.sig-home .sig-hc-inner h2 {
+  font-size: clamp(32px, 3.8vw, 56px);
+  letter-spacing: 0.1em;
+  color: #292721;
+  margin: 0 0 22px;
+}
+
+.sig-home .sig-hc-inner p {
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: #554f45;
+  margin: 0 auto 30px;
+  text-wrap: balance;
+}
+
+/* Flat-baseline J for Hero Display Headings */
+.sig-home .caption h1,
+.sig-home .buy h1 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+/* Signature Brand Footer Color (Obsidian Black & Antique Gold) */
+.sig-home footer.sig-unified-footer {
+  background: #141311;
+  color: #f4efe7;
+  border-top: 1px solid rgba(201, 169, 110, 0.28);
+}
+
+.sig-home .sig-footer-news-label,
+.sig-home .sig-footer-cols small {
+  color: #c9a96e;
+}
+
+.sig-home .sig-footer-news-form button:hover,
+.sig-home .sig-footer-cols a:hover,
+.sig-home .sig-footer-cols button:hover,
+.sig-home .sig-footer-bar a:hover {
+  color: #c9a96e;
+}
+
+/* Exact Brand Logo Colors Footer (Champagne Gold & Refined Slate Grey) */
+.sig-home footer.sig-unified-footer {
+  background: linear-gradient(160deg, #f2ece0 0%, #e5dcc6 100%);
+  color: #4f5052;
+  border-top: 0;
+}
+
+.sig-home .sig-footer-brand img {
+  width: 195px;
+  filter: none;
+  opacity: 1;
+}
+
+.sig-home .sig-footer-lead {
+  color: #5d5e60;
+}
+
+.sig-home .sig-footer-news-label,
+.sig-home .sig-footer-cols small {
+  color: #8f7942;
+}
+
+.sig-home .sig-footer-news-form {
+  border-bottom-color: #6e7072;
+}
+
+.sig-home .sig-footer-news-form input {
+  color: #3f4042;
+}
+
+.sig-home .sig-footer-news-form input::placeholder {
+  color: #7c7d7f;
+}
+
+.sig-home .sig-footer-news-form button {
+  color: #4f5052;
+}
+
+.sig-home .sig-footer-news-form button:hover {
+  color: #8f7942;
+}
+
+.sig-home .sig-footer-cols a,
+.sig-home .sig-footer-cols button {
+  color: #555658;
+}
+
+.sig-home .sig-footer-cols a:hover,
+.sig-home .sig-footer-cols button:hover {
+  color: #8f7942;
+}
+
+.sig-home .sig-footer-bar {
+  border-top-color: rgba(110, 112, 114, 0.28);
+  color: #5f6062;
+}
+
+.sig-home .sig-footer-bar a {
+  color: #4f5052;
+}
+
+.sig-home .sig-footer-bar a:hover {
+  color: #8f7942;
+}
+
+/* Equal Vertical Spacing Across All Non-Hero Sections */
+.sig-home #start > section:not(#campaign),
+.sig-home #start > main,
+.sig-home #start > section#editions.sig-house-centered,
+.sig-home #start > section#colour.sig-colour,
+.sig-home #start > section#home.sig-home-diff,
+.sig-home #start > section.sig-spotlight,
+.sig-home #start > section.band.gift {
+  padding-top: 64px;
+  padding-bottom: 64px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.sig-home #start > section.band:not(.gift) {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .sig-home #start > section:not(#campaign):not(.band),
+  .sig-home #start > main,
+  .sig-home #start > section.band.gift {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+}
