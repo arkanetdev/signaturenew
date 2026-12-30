@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useHouse } from './House';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
 import { getProductCardItem, wishlistName, type Product } from '@/data/products';
@@ -11,7 +12,7 @@ import { categoryHref, legacyCategories, type CategoryItem } from '@/data/catego
 export function CollectionCatalog({ categories, products }: {categories: CategoryItem[]; products: Product[]}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [navVisible, setNavVisible] = useState(true);
+  const {saved:wishlist, save:toggleWishlist, compare, pick, showComparison} = useHouse();
 
   // Filter Tray State
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -21,36 +22,6 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
   const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'name-asc' | 'name-desc'>('featured');
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
-
-  // Wishlist State (synced with Home Page via localStorage)
-  const [wishlist, setWishlist] = useState<string[]>([]);
-  const [showWishlistOnly, setShowWishlistOnly] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('sig-wishlist');
-      if (saved) setWishlist(JSON.parse(saved).map((name: string) => {
-        const match = products.find(p => getProductCardItem(p).name === name ||
-          p.slug.toUpperCase() + ' 100ML + 15ML' === name ||
-          wishlistName(p).toUpperCase() === name);
-        return match ? wishlistName(match) : name;
-      }));
-    } catch {
-      // ignore storage errors
-    }
-  }, [products]);
-
-  const toggleWishlist = (name: string) => {
-    setWishlist((prev) => {
-      const next = prev.includes(name) ? prev.filter((x) => x !== name) : [...prev, name];
-      try {
-        window.localStorage.setItem('sig-wishlist', JSON.stringify(next));
-      } catch {
-        // ignore storage errors
-      }
-      return next;
-    });
-  };
 
   // Close sort dropdown when clicking outside
   useEffect(() => {
@@ -63,33 +34,27 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Navbar visibility on scroll
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY <= 80) {
-        setNavVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 5) {
-        setNavVisible(false);
-      } else if (currentScrollY < lastScrollY && lastScrollY - currentScrollY > 5) {
-        setNavVisible(true);
-      }
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
+  const descriptions:Record<string,string> = {
+    gemstone:'Six precious stones, interpreted through scent. Discover Jade, Diamond, Ambre, Opal, Sapphire and Onyx.',
+    lights:'Explore the colours of Celi, Muse, Aura, Charm and Paradiso.',
+    pos:'Four fragrances built around rose, oud, musk and sandalwood.',
+    'femme-homme':'Explore the flacons and presentation coffrets of the Femme & Homme collection.',
+    'home-fragrances':'Discover reed diffusers for the spaces you live in.',
+    'discovery-set':'Explore a selection of Signature fragrances in one presentation box.',
+  };
   const param = searchParams.get('category') || searchParams.get('tab') || '';
   const selected = categories.find(c => c.slug === param || c.id === param || c.id === legacyCategories[param]);
+  const strip = useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const nav = strip.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (nav && active) nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth-active.clientWidth)/2;
+  },[param]);
   const family = ['oriental-oud', 'floral-rose', 'fresh-citrus'].includes(param);
   useEffect(() => {
     setSelectedCategories(family ? [param] : []);
     setIsFilterOpen(family);
-    setShowWishlistOnly(false);
+
   }, [param, family]);
 
   const searchQuery = searchParams.get('search')?.trim() || '';
@@ -108,7 +73,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
   // Filtering calculation
   const filteredProducts = allCatalogProducts.filter((item) => {
     // 0. Wishlist filter
-    if (showWishlistOnly && !wishlist.includes(item.wishlistName)) return false;
+
 
     // 1. Text Search Filter
     if (cleanSearch) {
@@ -151,7 +116,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
 
   const handleClearAll = () => {
     router.push("/collection");
-    setShowWishlistOnly(false);
+
     setSelectedCategories([]);
   };
 
@@ -168,67 +133,20 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#111111]">
 
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#ebe8e1]">
-        <div className="w-full px-6 md:px-10 h-[72px] flex items-center justify-between">
-          <nav className="flex items-center gap-6 text-[11px] font-semibold tracking-[1.4px] uppercase text-[#292721]">
-            <Link href="/" className="hover:text-[#7b6037] transition-colors">
-              Home
-            </Link>
-            <Link href="/about" className="hover:text-[#7b6037] transition-colors hidden sm:inline">
-              About Us
-            </Link>
-          </nav>
-
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 leading-none">
-            <img
-              src="/assets/signature-logo-black.webp"
-              alt="Signature Sillage d’Orient"
-              className="w-[148px] sm:w-[164px] h-auto"
-            />
-          </Link>
-
-          <div className="flex items-center gap-5 text-[11px] font-medium tracking-[1.6px] uppercase text-[#292721]">
-            <button
-              type="button"
-              onClick={() => setShowWishlistOnly((v) => !v)}
-              className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                showWishlistOnly ? 'text-[#7b6037] underline underline-offset-4' : 'hover:text-[#7b6037]'
-              }`}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill={wishlist.length > 0 ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                <path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9z" />
-              </svg>
-              <span>Wishlist{wishlist.length > 0 ? ` (${wishlist.length})` : ''}</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Breadcrumb Path */}
-      <div className="w-full px-6 md:px-10 pt-5 text-[11px] tracking-[1.6px] uppercase text-[#776d60] flex items-center gap-2">
-        <Link href="/" className="hover:text-[#111111] transition-colors">
-          Home
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-[#111111]">Collection</span>
-        {selectedCategories.length > 0 && (
-          <>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#7b6037]">
-              {selectedCategories.join(', ').replace(/-/g, ' ')}
-            </span>
-          </>
-        )}
-      </div>
-
       {/* CATALOG HUB SECTION */}
-      <section id="catalog" className="section-padding pt-8 scroll-mt-28">
+      <section id="catalog" className="house-catalog scroll-mt-28">
 
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-12 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
-          <h1 className="heading-section uppercase mb-3">{selected?.name ?? 'All Collections'}</h1>
-          <nav aria-label="Collections" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6">
+        <div className="text-center mb-3 sm:mb-6 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
+          {selected ? <div className="house-editorial">
+            <div>
+              <div className="house-intro">{selected.tagline}</div>
+              <h1 className="heading-section uppercase mb-3">{selected.name}</h1>
+              <p>{descriptions[selected.id] || selected.description}</p>
+            </div>
+            {selected.image && <Image width={460} height={300} priority src={selected.image} alt="" unoptimized={selected.image.startsWith('https://')} />}
+          </div> : <h1 className="heading-section uppercase mb-3">All Collections</h1>}
+          <nav ref={strip} aria-label="Collections"  className="house-strip">
             {[{ id: 'all', slug: '', name: 'All Collections' }, ...categories].map(c => (
               <Link key={c.id} href={c.slug ? categoryHref(c.slug) : '/collection'} scroll={false}
                 aria-current={(selected?.id ?? 'all') === c.id ? 'page' : undefined}
@@ -248,7 +166,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
               onClick={() => setIsFilterOpen(!isFilterOpen)}
               className="flex items-center gap-2 text-[13px] font-body text-[#111111] hover:text-neutral-500 transition-colors cursor-pointer select-none"
             >
-              <span>Filter By Sub Category</span>
+              <span>Scent family</span>
               {selectedCategories.length > 0 && (
                 <span className="w-1.5 h-1.5 rounded-full bg-black ml-0.5" />
               )}
@@ -381,9 +299,9 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
         )}
 
         {/* 6. RICH PRODUCT CARDS GRID (Full Bleed Matching Homepage) */}
-        <div className="w-full px-6 md:px-10 lg:px-[40px]">
+        <div className="w-full px-4 md:px-10 lg:px-[40px]">
           {sortedProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
               {sortedProducts.map((item) => {
                 const isSaved = wishlist.includes(item.wishlistName);
                 return (
@@ -409,11 +327,15 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
                     <ProductCard
                       slug={item.slug}
                       name={item.name}
+                      notes={item.notes}
                       sub={item.sub}
                       tagline={item.tagline}
                       image={item.image}
                       hoverImage={item.hoverImage}
                     />
+                    <button type="button" className="house-pick" aria-pressed={compare.includes(item.slug)}
+                      disabled={compare.length >= 3 && !compare.includes(item.slug)}
+                      onClick={()=>pick(item.slug)}>{compare.includes(item.slug)?'✓ Selected':'+ Compare'}</button>
                   </div>
                 );
               })}
@@ -435,6 +357,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
             </div>
           )}
         </div>
+        {!!compare.length && <button type="button" className="house-tray" onClick={showComparison}>Compare ({compare.length}/3) →</button>}
       </section>
 
     </div>

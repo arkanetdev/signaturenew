@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
-import { SiteShell } from '@/components/common/SiteShell';
+import { House } from '@/components/House';
+import { publicCatalogue } from '@/lib/serverStorage';
+import { wishlistName } from '@/data/products';
+export const dynamic = 'force-dynamic';
 import { OrganizationJsonLd } from '@/components/JsonLd';
 import { constructMetadata } from '@/lib/seo';
 
@@ -13,11 +16,16 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = constructMetadata();
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const {categories, products} = await publicCatalogue();
+  const entries = products.map(p => ({
+    name:wishlistName(p), slug:p.slug, size:p.size, category:p.category, tagline:p.tagline, image:p.image,
+    notes:[...(p.notes?.top||[]), ...(p.notes?.heart||[]), ...(p.notes?.base||[])],
+  }));
   return (
     <html lang="en">
       <head>
@@ -27,7 +35,7 @@ export default function RootLayout({
         <OrganizationJsonLd />
       </head>
       <body className={`${montserrat.className} bg-[#ffffff] text-[#000000] antialiased min-h-screen flex flex-col`}>
-        {children}
+        <House entries={entries} categories={categories}>{children}</House>
       </body>
     </html>
   );

@@ -276,5 +276,12 @@ export async function publicCatalogue() {
   const categories = all.filter(c => c.status === 'Active')
     .sort((a,b) => (a.order ?? 999) - (b.order ?? 999));
   const products = records.filter(p => p.status === 'Active' && categories.some(c => c.id === p.categoryId));
-  return { categories, products };
+  // Elixir lists Celi as a duo. Keep the original CMS copy until packaging is confirmed.
+  return { categories, products: products.map(p => p.slug === 'celi' ? {
+    ...p,
+    size:p.size.replace(/\s*\+ FUNNEL/i,''),
+    name:p.name.replace(/\s*\+ Funnel/i,''),
+    subline:p.subline.replace(/\s*\+ Funnel/i,''),
+    story:p.story.replace(' and funnel.', '.'),
+  } : p) };
 }

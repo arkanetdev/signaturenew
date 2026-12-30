@@ -23,10 +23,11 @@ export function ProductCard({
   name,
   sub,
   tagline,
+  notes,
   image,
   hoverImage,
   className = '',
-  imageHeightClass = 'h-[320px] sm:h-[360px] md:h-[400px] lg:h-[430px]',
+  imageHeightClass = 'h-[54vw] sm:h-[310px] md:h-[330px] lg:h-[26vw] lg:max-h-[410px]',
   onClick,
   priority = false,
 }: ProductCardProps) {
@@ -41,7 +42,7 @@ export function ProductCard({
     >
       {/* Product Image Container (Maison Francis Kurkdjian Soft Luxury Studio Surface) */}
       <div
-        className={`relative w-full ${imageHeightClass} bg-[#fafafa] rounded-[2px] p-6 sm:p-7 md:p-8 overflow-hidden pointer-events-none select-none`}
+        className={`relative w-full ${imageHeightClass} bg-[#fafafa] rounded-[2px] p-3 sm:p-6 md:p-8 overflow-hidden pointer-events-none select-none`}
       >
         {/* 1. Default Resting Bottle Display */}
         <div className="w-full h-full relative flex items-center justify-center">
@@ -86,9 +87,10 @@ export function ProductCard({
 
       {/* Clean Product Lockup */}
       <div className="mt-4.5 text-center sm:text-left px-1 flex flex-col items-center sm:items-start select-none">
-        <h3 className="card-title text-[15px] sm:text-[16px] uppercase text-[#000000] group-hover:text-neutral-600 transition-colors mb-1 font-normal tracking-widest text-center sm:text-left">
+        <h3 className="card-title text-[13px] sm:text-[16px] uppercase text-[#000000] group-hover:text-neutral-600 transition-colors mb-1 font-normal tracking-widest text-center sm:text-left">
           {name}
         </h3>
+        {(notes || tagline) && <p className="house-profile">{notes ? notes.split(', ').slice(0,3).join(' · ') : tagline}</p>}
         {subtitle && (
           <p className="small-text text-[#737373] uppercase tracking-wider text-[11.5px] sm:text-[12px] font-light text-center sm:text-left">
             {subtitle}

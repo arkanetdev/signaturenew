@@ -355,7 +355,7 @@
 }
 
 @media (min-width: 761px) {
-  .sig-home .frames>div:first-child img {
+  .sig-home .frames>div[data-campaign="Jade"] img {
     width: min(68%, 130vh);
     left: 30%;
     object-position: 50% 42%;

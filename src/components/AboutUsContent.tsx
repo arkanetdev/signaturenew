@@ -7,23 +7,6 @@ import './signature-home.css';
 export function AboutUsContent() {
   return (
     <div className="sig-home">
-      {/* Sticky Header matching Home */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(255,255,255,0.96)', backdropFilter: 'blur(10px)' }}>
-        <nav style={{ display: 'flex' }}>
-          <Link href="/">Home</Link>
-          <Link href="/collection">Collection</Link>
-          <Link href="/about" style={{ textDecoration: 'underline', textUnderlineOffset: '7px' }}>
-            About Us
-          </Link>
-        </nav>
-
-        <Link href="/" className="brand">
-          <img src="/assets/signature-logo-black.webp" alt="Signature Sillage d’Orient" />
-        </Link>
-
-        <nav style={{ display: 'flex', marginLeft: 'auto' }} aria-hidden="true" />
-      </header>
-
       <div id="start">
         {/* 1. Editorial Hero */}
         <section
@@ -96,7 +79,7 @@ export function AboutUsContent() {
           </div>
           <div style={{ textAlign: 'left' }}>
             <small>Our Heritage</small>
-            <h2 style={{ margin: '12px 0 18px' }}>From Stone to Scent</h2>
+            <h2 id="inspiration" style={{ margin: '12px 0 18px' }}>From Stone to Scent</h2>
             <p
               style={{
                 fontSize: '15px',
@@ -158,7 +141,7 @@ export function AboutUsContent() {
         >
           <div style={{ textAlign: 'left' }}>
             <small>Master Perfumer</small>
-            <h2 style={{ margin: '12px 0 18px' }}>Julia Volet</h2>
+            <h2 id="perfumer" style={{ margin: '12px 0 18px' }}>Julia Volet</h2>
             <p
               style={{
                 fontSize: '15px',
@@ -214,57 +197,6 @@ export function AboutUsContent() {
       </div>
 
       {/* Matching Deep Maroon Footer */}
-      <footer className="sig-unified-footer">
-        <div className="sig-footer-main">
-          <div className="sig-footer-brand">
-            <img src="/assets/signature-logo-new-black.png" alt="Signature Sillage d’Orient" />
-            <p className="sig-footer-lead">
-              French haute parfumerie inspired by sacred gemstones, light, and enduring sillage.
-            </p>
-          </div>
-          <div className="sig-footer-cols">
-            <div>
-              <small>Explore</small>
-              <Link href="/collection">All perfumes</Link>
-              <Link href="/collection?tab=gemstones">Gemstones</Link>
-              <Link href="/collection?tab=lights">Lights Collection</Link>
-              <Link href="/collection?tab=femme-homme">Femme &amp; Homme</Link>
-            </div>
-            <div>
-              <small>Client services</small>
-              <a href="mailto:concierge@sillagedorient.com">Email the concierge ↗</a>
-              <a href="mailto:concierge@sillagedorient.com?subject=Where%20to%20buy">
-                Find a retailer ↗
-              </a>
-              <Link href="/collection?tab=discovery-set">Discovery Set</Link>
-            </div>
-            <div>
-              <small>Maison</small>
-              <Link href="/">Home</Link>
-              <Link href="/about">About Us</Link>
-              <Link href="/collection">Collection</Link>
-            </div>
-          </div>
-        </div>
-        <div className="sig-footer-bar">
-          <span>© 2026 Sillage d’Orient. All rights reserved.</span>
-          <span>
-            Designed by{' '}
-            <a href="https://arkanet.com" target="_blank" rel="noopener noreferrer">
-              Arkanet Technologies LLC
-            </a>
-          </span>
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          >
-            Back to top ↑
-          </a>
-        </div>
-      </footer>
     </div>
   );
 }

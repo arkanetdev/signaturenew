@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Product, getProductCardItem } from '@/data/products';
+import { Product, wishlistName, getProductCardItem } from '@/data/products';
+import { useHouse } from './House';
+import { elixirUrl, enquiry } from '@/data/elixir';
 import { ProductCard } from '@/components/ProductCard';
 
 
@@ -11,7 +13,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
 
   // Accordions on right column
-  const [openAccordion, setOpenAccordion] = useState<string | null>('notes');
+  const [openAccordion, setOpenAccordion] = useState<string | null>('story');
 
   // FAQ accordion
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -29,25 +31,39 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
     .replace(/\s*\d+\s*(?:ml|edp|hm|fl\.?\s*oz).*$/i, '')
     .replace(/\s*-\s*Signature.*$/i, '')
     .trim();
-  const normalizedSlug = p.slug === 'amber' ? 'ambre' : p.slug;
-
-  const bottleImage = p.image || `/images/perfumes-colored/${p.slug}-colored-bottle.png`;
+  const { saved, save } = useHouse();
+  const name = wishlistName(p);
+  const url = elixirUrl(p.slug);
   const isSet = p.slug.endsWith('-set');
-  const boxImage = !isSet ? (p.hoverImage || `/Signature/${normalizedSlug}-box.jpg`) : null;
-  const gemstoneArtImage = `/images/stones/${p.slug}-gemstone-art.jpg`;
+  const isDiffuser = p.slug.endsWith('-diffuser');
+  const bottleImage = p.image;
+  const boxImage = p.hoverImage !== p.image ? p.hoverImage : null;
+  const campaigns: Record<string,string> = {jade:'jade-sunset.png',muse:'muse-duo.webp',paradiso:'paradiso-duo.webp',charm:'charm-shadow.webp',aura:'aura-duo.webp'};
+  const [recent,setRecent] = useState<string[]>([]);
+  useEffect(()=>{
+    try {
+      const list:string[] = JSON.parse(localStorage.getItem('signature-recent') || '[]');
+      const others = list.filter(slug=>slug!==p.slug).slice(0,4);
+      setRecent(others);
+      localStorage.setItem('signature-recent', JSON.stringify([p.slug,...others]));
+    } catch {}
+  },[p.slug]);
 
   const galleryImages = [
     { label: isSet ? 'Coffret' : 'Flacon', src: bottleImage },
+    ...(campaigns[p.slug] ? [{label:'Campaign',src:'/assets/'+campaigns[p.slug]}] : []),
     ...(boxImage ? [{ label: 'Coffret', src: boxImage }] : []),
   ];
 
   // Active gallery image based on selection
   const activeMainImage = galleryImages[selectedGalleryIndex]?.src || bottleImage;
 
-  // Filter 4 related products for the bottom grid
-  const relatedProducts = allProducts
-    .filter((item) => item.slug !== p.slug && (item.status || 'Active') === 'Active')
-    .slice(0, 4);
+  const profile = new Set(p.allNotes?.map(n=>n.toLowerCase()));
+  const score = (other:Product) => (other.categoryId===p.categoryId ? 3 : 0)
+    + (other.allNotes || []).filter(n=>profile.has(n.toLowerCase())).length;
+  const relatedProducts = allProducts.filter(other=>other.slug!==p.slug && score(other)>0)
+    .sort((a,b)=>score(b)-score(a)).slice(0,4);
+  const viewed = recent.flatMap(slug=>allProducts.filter(item=>item.slug===slug));
 
   const toggleAccordion = (key: string) => {
     setOpenAccordion((prev) => (prev === key ? null : key));
@@ -57,60 +73,24 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
     setOpenFaq((prev) => (prev === idx ? null : idx));
   };
 
-  // Practical Luxury Customer Care & Service FAQs
+
   const FAQ_ITEMS = [
-    {
-      q: 'How should I apply and store this fragrance for maximum longevity?',
-      a: 'Spray on pulse points—such as the wrists, neck, and behind the ears—where natural body warmth diffuses the fragrance throughout the day. Avoid rubbing the wrists together after spraying, as this crushes the delicate top notes. Store your flacon in a cool, dark environment away from direct sunlight and heat to preserve the purity of the raw essences.',
-    },
-    {
-      q: 'What is included in the Signature presentation coffret?',
-      a: 'Each 100ml Eau de Parfum is housed in our signature weighted flacon with a precision atomizer and presented inside an individually crafted, gold-embossed luxury presentation coffret bearing the royal crest of Sillage d\'Orient Paris.',
-    },
-    {
-      q: 'Where can I purchase authentic Signature by Sillage d\'Orient creations?',
-      a: 'Signature fragrances can be acquired online through our authorized partner Elixir via the "BUY ON ELIXIR" button, as well as in authorized flagship luxury department stores, perfumery counters, and private salons worldwide.',
-    },
-    {
-      q: 'How can I access private concierge services or bespoke consultations?',
-      a: 'Our Private Client Concierge is at your service for personal fragrance consultations, bespoke presentation orders, and corporate gifting. You can reach out directly to our concierge team through our Contact page or click "BUY ON ELIXIR" for immediate boutique service.',
-    },
+    ...(isDiffuser || isSet ? [] : [{
+      q:'How should I store my fragrance?',
+      a:'Keep the bottle upright in a cool, dry place, away from direct sunlight and heat.',
+    }]),
+    ...(p.size ? [{q:'What is included?', a:p.size}] : []),
+    {q:'Where can I experience this collection?', a:'Please contact an Elixir boutique before travelling to confirm availability and testers.'},
   ];
+  const action = <a className="house-action" href={url || enquiry(p.name)} target={url?'_blank':undefined} rel="noopener noreferrer">
+    {url?'Buy on Elixir ↗':'Enquire about availability ↗'}
+  </a>;
 
   return (
     <article className="min-h-screen bg-[#ffffff] text-[#000000] pt-0 pb-0">
 
-      {/* Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#ebe8e1]">
-        <div className="w-full px-6 md:px-10 h-[76px] flex items-center justify-between">
-          <nav className="flex items-center gap-6 text-[11px] font-medium tracking-[1.8px] uppercase text-[#292721]">
-            <Link href="/" className="hover:text-[#7b6037] transition-colors">
-              Home
-            </Link>
-            <Link href="/collection" className="hover:text-[#7b6037] transition-colors">
-              Collection
-            </Link>
-            <Link href="/about" className="hover:text-[#7b6037] transition-colors hidden sm:inline">
-              About Us
-            </Link>
-          </nav>
 
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 leading-none">
-            <img
-              src="/assets/signature-logo-black.webp"
-              alt="Signature Sillage d’Orient"
-              className="w-[148px] sm:w-[164px] h-auto"
-            />
-          </Link>
 
-          <Link
-            href="/collection"
-            className="text-[11px] font-medium tracking-[1.8px] uppercase text-[#292721] hover:text-[#7b6037] transition-colors hidden sm:inline"
-          >
-            ← All Fragrances
-          </Link>
-        </div>
-      </header>
 
       {/* 1. HERO SECTION: 2-COLUMN LAYOUT MATCHING REFERENCE DESIGN */}
       <div className="w-full max-w-[1400px] min-[1600px]:max-w-[1580px] mx-auto px-6 sm:px-8 md:px-[40px] pt-6 md:pt-8 mb-0">
@@ -118,7 +98,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 lg:mb-8 flex items-center gap-2.5 text-xs font-display tracking-[0.2em] uppercase text-[#666666]"
+          className="mb-6 lg:mb-8 flex flex-wrap items-center gap-2.5 text-xs font-display tracking-[0.2em] uppercase text-[#666666]"
         >
           <Link href="/" className="hover:text-black transition-colors cursor-pointer">HOME</Link>
           <span className="text-black/20">/</span>
@@ -165,7 +145,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
             )}
 
             {/* Big Main Stage Image (No padding so image fills the card) */}
-            <div className="relative w-full aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center">
+            <div className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center">
 
               {/* Main Image */}
               <div
@@ -194,6 +174,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
           {/* RIGHT COLUMN: Haute Parfumerie Details, Accordions & Concierge CTA (Sticky on scroll) */}
           <div className="lg:col-span-5 flex flex-col justify-start text-left pt-2 lg:pt-0 lg:sticky lg:top-28 self-start">
 
+            <p className="house-intro">{p.category}</p>
             {/* Title */}
             <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-display font-normal tracking-[0.05em] uppercase leading-tight mb-2 text-[#000000]">
               {cleanProductName}
@@ -206,7 +187,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
 
             {/* Volume / ML Specification (Distinct hierarchy, clean & minimal) */}
             {(() => {
-              const rawSize = p.size || '100 ML / 3.4 FL.OZ.';
+              const rawSize = p.size || '';
               const parts = rawSize.split('/').map((s) => s.trim());
               return (
                 <div className="mb-6 flex items-center gap-2">
@@ -225,22 +206,15 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
               );
             })()}
 
-            {/* Primary Showcase Action Button: BUY ON ELIXIR */}
-            <div className="mb-6">
-              <a
-                href={`https://www.elixirbeauty.com/search?q=${encodeURIComponent(
-                  product.name.split(/\s+100\s*ml/i)[0].trim()
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#000000] text-white button-text hover:bg-[#222222] transition-all duration-300 shadow-sm rounded-[2px] cursor-pointer inline-flex items-center justify-center gap-3"
-              >
-                <span>BUY ON ELIXIR</span>
-                <span className="text-sm">&rarr;</span>
-              </a>
-              <p className="mt-2.5 text-[11px] tracking-[0.14em] uppercase text-[#776d60]">
-                Authorized Online Partner &middot; Elixir Beauty
-              </p>
+            <div className="house-buy">
+              {action}
+              <button aria-pressed={saved.includes(name)} onClick={()=>save(name)}>
+                {saved.includes(name)?'♥ Saved':'♡ Save to wishlist'}
+              </button>
+            </div>
+            <div className="house-service">
+              <Link href="/boutiques">Elixir boutiques</Link>
+              <a href={enquiry(p.name)}>Ask the concierge</a>
             </div>
 
             {/* Olfactory Pyramid Summary Card (Exact Match to Reference Model with Icons) */}
@@ -341,89 +315,10 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
                 )}
               </div>
 
-              {/* Accordion 2: OLFACTORY EMOTION & QUADRANT */}
-              <div className="py-4">
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion('quadrant')}
-                  className="w-full flex items-center justify-between text-left cursor-pointer group"
-                >
-                  <span className="font-display text-xs tracking-[0.2em] uppercase text-[#000000] font-medium group-hover:text-neutral-600 transition-colors">
-                    OLFACTORY EMOTION &amp; QUADRANT
-                  </span>
-                  <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'quadrant' ? '−' : '+'}
-                  </span>
-                </button>
-
-                {openAccordion === 'quadrant' && (
-                  <div className="pt-4 pb-2 space-y-3 body-text text-sm font-light text-[#666666] leading-relaxed">
-                    <p>
-                      <strong className="text-[#000000] font-medium">Personality: </strong>
-                      {p.personality || p.tagline}
-                    </p>
-                    <p>
-                      {p.gemstoneHistory ||
-                        'Every Sillage d\'Orient creation maps onto a brand quadrant matrix defining four emotional pillars: Passion, Power, Purity, and Inspiration. Intuition binds the wearer to the gemstone, and the gemstone to the spirit.'}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Accordion 3: CRAFTED IN FRANCE */}
-              <div className="py-4">
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion('france')}
-                  className="w-full flex items-center justify-between text-left cursor-pointer group"
-                >
-                  <span className="font-display text-xs tracking-[0.2em] uppercase text-[#000000] font-medium group-hover:text-neutral-600 transition-colors">
-                    CRAFTED IN FRANCE
-                  </span>
-                  <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'france' ? '−' : '+'}
-                  </span>
-                </button>
-
-                {openAccordion === 'france' && (
-                  <div className="pt-4 pb-2 space-y-3 body-text text-sm font-light text-[#666666] leading-relaxed">
-                    <p>
-                      Born in the heart of Paris, Signature by Sillage d&apos;Orient honors French royalty traditions where bespoke essences adorned courtiers and monarchs.
-                    </p>
-                    <p>
-                      Formulated by master French perfumers in Grasse and Paris, our flacons undergo multi-stage artisanal cold-maceration to preserve the nobility of raw essences.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Accordion 4: CONCIERGE & BOUTIQUE SERVICES */}
-              <div className="py-4">
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion('concierge')}
-                  className="w-full flex items-center justify-between text-left cursor-pointer group"
-                >
-                  <span className="font-display text-xs tracking-[0.2em] uppercase text-[#000000] font-medium group-hover:text-neutral-600 transition-colors">
-                    CONCIERGE &amp; BOUTIQUE SERVICES
-                  </span>
-                  <span className="text-lg font-light text-[#000000]">
-                    {openAccordion === 'concierge' ? '−' : '+'}
-                  </span>
-                </button>
-
-                {openAccordion === 'concierge' && (
-                  <div className="pt-4 pb-2 space-y-3 body-text text-sm font-light text-[#666666] leading-relaxed">
-                    <p>
-                      Our Private Client Concierge offers personalized olfactory consultations, bespoke presentation coffrets, and global delivery assistance.
-                    </p>
-                    <p>
-                      Available exclusively through authorized luxury department store bays, flagship perfumery gondolas, and private salon viewings.
-                    </p>
-                  </div>
-                )}
-              </div>
-
+              {p.gemstoneHistory && <details className="py-4">
+                <summary className="text-xs uppercase tracking-widest cursor-pointer">The inspiration</summary>
+                <p className="body-text mt-4">{p.gemstoneHistory}</p>
+              </details>}
             </div>
 
           </div>
@@ -559,7 +454,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
       </section>
 
       {/* 5. "RELATED PRODUCTS" GRID */}
-      <section className="pt-16 sm:pt-20 pb-8 sm:pb-10 w-full px-6 md:px-10 lg:px-[40px]">
+      {!!relatedProducts.length && <section className="pt-16 sm:pt-20 pb-8 sm:pb-10 w-full px-6 md:px-10 lg:px-[40px]">
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <div>
@@ -577,7 +472,7 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
         </div>
 
         {/* 4-Column Product Grid with Homepage / Collection ProductCard */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
           {relatedProducts.map(getProductCardItem).map((rel) => (
             <ProductCard
               key={rel.slug}
@@ -591,8 +486,14 @@ export function ProductDetail({ product, allProducts = [] }: { product: Product;
           ))}
         </div>
 
-      </section>
-
+      </section>}
+      {!!viewed.length && <section className="px-6 py-12">
+        <h2 className="heading-section mb-8">Recently viewed</h2>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {viewed.map(getProductCardItem).map(item=><ProductCard key={item.slug} {...item}/>)}
+        </div>
+      </section>}
+      <div className="house-sticky">{action}</div>
     </article>
   );
 }

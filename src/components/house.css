@@ -1,0 +1,679 @@
+/* Shared storefront chrome. CMS routes keep their own layout. */
+.house-bar,
+.house-dialog,
+.house-catalog,
+.house-action,
+.house-intro,
+.house-profile,
+.house-service {
+  font-family: Jost, sans-serif;
+  color: #292721;
+}
+.house-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid #ebe8e1;
+}
+.house-inner,
+.house-primary,
+.house-tools,
+.house-inner button,
+.house-title,
+.house-service,
+.house-buy {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 34px);
+}
+.house-inner {
+  height: 87px;
+  padding: 0 4vw;
+  justify-content: space-between;
+}
+.house-inner :is(button, a),
+.house-dialog button,
+.house-pick {
+  cursor: pointer;
+}
+.house-inner :is(.house-group > button, .house-tools button, .house-tools a),
+.house-title,
+.house-tabs button,
+.house-intro,
+.house-links a,
+.house-pick,
+.house-tray,
+.house-action {
+  font:
+    400 11px/1.45 Jost,
+    sans-serif;
+  letter-spacing: 1.45px;
+  text-transform: uppercase;
+}
+.house-inner button {
+  gap: 7px;
+  min-height: 44px;
+}
+.house-group > button {
+  height: 87px;
+}
+.house-group > button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.house-inner .house-mobile {
+  display: none;
+}
+.house-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 172px;
+}
+.house-logo img {
+  width: 100%;
+  height: auto;
+}
+.house-drop.sig-home {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fcfbf9;
+  border-block: 1px solid #ebe8e1;
+  padding: 24px 5vw 32px;
+  max-height: calc(100dvh - 88px);
+  overflow: auto;
+  animation: houseOpen 0.24s ease;
+  box-shadow: 0 16px 28px #2927210a;
+}
+@keyframes houseOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.house-bar :focus-visible,
+.house-dialog :focus-visible,
+.house-strip :focus-visible {
+  outline: 2px solid #7b6037;
+  outline-offset: 3px;
+}
+.house-inner .house-drop .nav-merit-item {
+  display: flex;
+}
+.house-drop .nav-merit-row,
+.house-selection .nav-merit-row {
+  max-width: 1440px;
+  margin: auto;
+}
+.sig-home .house-tabs,
+.house-links,
+.house-finder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.sig-home .house-tabs {
+  margin-bottom: 24px;
+}
+.sig-home .house-tabs button {
+  font:
+    400 11px Jost,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  border-bottom: 1px solid transparent;
+}
+.house-tabs button[aria-pressed='true'],
+.house-links a:hover {
+  border-bottom: 1px solid currentColor;
+}
+.house-links a {
+  padding: 9px 0;
+  border-bottom: 1px solid transparent;
+}
+.house-finder {
+  flex-direction: column;
+  padding: 22px 0;
+  text-align: center;
+}
+.house-finder select {
+  padding: 10px 18px;
+  margin-left: 8px;
+  border-bottom: 1px solid #bdb4a8;
+  background: white;
+  color: #292721;
+}
+.house-dialog {
+  margin: auto 0 auto auto;
+  width: min(610px, 100%);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  padding: 0;
+  background: #fff;
+  border: none;
+  overscroll-behavior: contain;
+}
+.house-dialog[open] {
+  animation: houseOpen 0.24s ease;
+}
+.house-dialog::backdrop {
+  background: #17131066;
+}
+.house-dialog .house-sheet {
+  padding: 0 clamp(20px, 4vw, 42px) 48px;
+  min-height: 100%;
+}
+.house-title {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  justify-content: space-between;
+  border-bottom: 1px solid #ebe8e1;
+  margin-bottom: 24px;
+  height: 72px;
+}
+.house-title button {
+  font: 300 30px Jost;
+  width: 44px;
+  height: 44px;
+}
+.house-sheet .house-links {
+  gap: 8px 20px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #ebe8e1;
+}
+.house-sheet input {
+  width: 100%;
+  padding: 16px 0;
+  border-bottom: 1px solid #292721;
+  margin-bottom: 18px;
+}
+.house-results > div,
+.house-results a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.house-results > div {
+  border-bottom: 1px solid #ebe8e1;
+  padding: 12px 0;
+  justify-content: space-between;
+}
+.house-results img {
+  width: 62px;
+  height: 80px;
+  object-fit: contain;
+}
+.house-sheet .house-results p,
+.house-sheet .house-compare p {
+  font-size: 14px;
+  color: #655c50;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+.house-sheet :is(.house-results, .house-compare) button {
+  font-size: 12px;
+  text-decoration: underline;
+}
+.house-sheet > .nav-merit-all {
+  display: table;
+  margin: 32px auto;
+}
+.house-compare {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+}
+.house-compare > div {
+  flex: 1;
+  min-width: 120px;
+}
+.house-compare img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+.house-selection,
+.house-visit {
+  text-align: center;
+  padding: clamp(40px, 6vw, 96px) 4vw;
+}
+.house-visit {
+  background: #f3ede4;
+}
+.house-selection h2,
+.house-visit h2 {
+  margin: 12px 0 32px;
+}
+.house-selection .nav-merit-thumb {
+  height: clamp(140px, 15vw, 235px);
+}
+.house-selection .nav-merit-title {
+  font-size: 16px;
+}
+.sig-home .house-selection .nav-merit-footer {
+  margin-top: 36px;
+}
+.sig-home #icons {
+  background: #fcfbf9;
+  scroll-margin-top: 90px;
+}
+.sig-home .frames .live {
+  transition: none;
+  animation: houseReveal 0.7s ease-out;
+}
+@keyframes houseReveal {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.sig-home #campaign .campaign-play {
+  min-width: 30px;
+  min-height: 36px;
+  font-size: 14px;
+  line-height: 1;
+}
+.sig-home #campaign .campaign-play:after {
+  display: none;
+}
+.sig-home #campaign .switches {
+  align-items: center;
+}
+.house-catalog {
+  padding: 42px 0 64px;
+}
+.house-strip {
+  display: flex;
+  gap: 22px;
+  justify-content: safe center;
+  overflow-x: auto;
+  padding: 10px 6px;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.house-strip a[aria-current='page'] {
+  border-color: currentColor;
+}
+.house-intro {
+  color: #776d60;
+  margin: 0 0 10px;
+}
+.house-profile {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #655c50;
+  margin-bottom: 6px;
+}
+.house-pick {
+  display: block;
+  padding: 10px 4px;
+  font-size: 10px;
+  color: #655c50;
+}
+.house-pick:disabled {
+  opacity: 0.4;
+}
+.house-action,
+.house-tray {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  background: #211e1b;
+  color: #fff;
+}
+.house-action:hover,
+.house-tray:hover {
+  background: #421d25;
+}
+.house-tray {
+  position: sticky;
+  bottom: 22px;
+  display: flex;
+  margin: 20px auto 0;
+  z-index: 24;
+}
+.house-buy {
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-size: 14px;
+}
+.house-service {
+  font-size: 13px;
+  margin: 18px 0 24px;
+  gap: 18px;
+  flex-wrap: wrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.house-sticky {
+  display: none;
+}
+#inspiration,
+#perfumer {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 1100px) {
+  .house-inner {
+    height: 71px;
+  }
+  .house-inner .house-mobile {
+    display: flex;
+    width: 44px;
+  }
+  .house-primary,
+  .house-tools a,
+  .house-tools span {
+    display: none;
+  }
+  .house-logo {
+    width: 145px;
+  }
+  .house-tools {
+    gap: 2px;
+  }
+  .house-tools button {
+    width: 40px;
+    justify-content: center;
+  }
+  .house-inner {
+    padding: 0 12px;
+  }
+  .house-sheet .nav-merit-thumb {
+    height: 96px;
+  }
+}
+@media (max-width: 760px) {
+  .sig-home #campaign .caption {
+    top: auto;
+    bottom: 10%;
+    left: 5%;
+    transform: none;
+    width: 90%;
+    text-align: center;
+  }
+  .sig-home #campaign .caption .cta {
+    margin: 0 auto;
+  }
+  .sig-home #campaign .switches {
+    bottom: 1%;
+    right: 50%;
+    transform: translateX(50%);
+    display: flex;
+  }
+  .sig-home #campaign:after,
+  .sig-home #campaign.day:after {
+    background: linear-gradient(transparent 54%, #100a04e0 95%);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .sig-home #campaign .frames img {
+    object-position: 50% 40% !important;
+  }
+  .sig-home .house-selection .nav-merit-thumb {
+    height: 135px;
+  }
+  .house-selection .nav-merit-title {
+    font-size: 14px;
+  }
+  .house-catalog {
+    padding-top: 24px;
+  }
+  .house-strip {
+    gap: 18px;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  .house-strip a {
+    flex: none;
+  }
+  .house-profile {
+    font-size: 13px;
+  }
+  .house-pick {
+    margin: auto;
+    min-height: 40px;
+  }
+  .house-sticky {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    padding: 8px 16px max(8px, env(safe-area-inset-bottom));
+    background: #fff;
+    z-index: 25;
+    border-top: 1px solid #ebe8e1;
+  }
+  .house-sticky .house-action {
+    width: 100%;
+  }
+  .house-title {
+    height: 60px;
+    margin-bottom: 14px;
+  }
+  .house-sheet .nav-merit-thumb {
+    height: 84px;
+  }
+  .house-sheet .nav-merit-item {
+    padding: 4px 0;
+  }
+  .house-sheet .house-tabs {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .house-logo {
+    width: 116px;
+  }
+  .house-tools button {
+    width: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .house-drop.sig-home,
+  .house-dialog[open],
+  .sig-home .frames .live,
+  .sig-home .frames .live img,
+  .sig-home .frames .past img {
+    animation: none;
+  }
+}
+
+.house-guide {
+  width: min(1240px, 94%);
+  margin: auto;
+  text-align: center;
+  padding: clamp(42px, 6vw, 95px) 3vw;
+  color: #292721;
+  font:
+    16px/1.55 Jost,
+    sans-serif;
+}
+.house-guide h1,
+.house-guide h2,
+.house-selection h2,
+.house-visit h2 {
+  font:
+    300 clamp(26px, 3vw, 40px) / 1.2 Jost,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 12px 0 22px;
+}
+.house-guide h2 {
+  font-size: 22px;
+}
+.house-guide small,
+.house-selection > small,
+.house-visit small {
+  font:
+    400 11px Jost,
+    sans-serif;
+  letter-spacing: 0.19em;
+  color: #655c50;
+  text-transform: uppercase;
+}
+.house-guide select {
+  background: white;
+  padding: 14px 22px;
+  border-bottom: 1px solid #655c50;
+  margin: 24px 0;
+  max-width: 100%;
+}
+.house-stores,
+.house-matches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+  gap: 24px;
+  margin: 22px auto 48px;
+}
+.house-stores article {
+  background: #faf8f4;
+  padding: 40px 12px;
+}
+.house-guide > a,
+.house-stores a {
+  display: inline-block;
+  border-bottom: 1px solid;
+  margin-top: 20px;
+}
+.house-notes {
+  max-width: 856px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 8px auto 40px;
+}
+.house-notes button {
+  padding: 8px 3px;
+  border-bottom: 1px solid transparent;
+}
+.house-notes button[aria-pressed='true'] {
+  border-color: #292721;
+  color: #7b6037;
+}
+.house-notes button:disabled {
+  opacity: 0.45;
+}
+.house-guide .house-pick {
+  margin: auto;
+}
+.house-links a,
+.sig-home .house-links a {
+  font:
+    400 12px/1.5 Jost,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+.house-sheet .house-links a {
+  min-height: 42px;
+}
+.house-stone p {
+  margin: 0 auto 24px;
+  max-width: 36ch;
+}
+.house-selection .nav-merit-item {
+  align-items: center;
+}
+.house-selection .nav-merit-thumb img {
+  object-fit: contain;
+}
+.house-drop .nav-merit-thumb img {
+  height: 112px;
+  object-fit: contain;
+}
+.house-intro a {
+  border-bottom: 1px solid;
+}
+.house-catalog .house-editorial {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 32%);
+  text-align: left;
+  align-items: center;
+  background: #faf8f4;
+  padding-left: 6%;
+  margin: 0 auto 14px;
+  overflow: hidden;
+}
+.house-editorial img {
+  width: 100%;
+  height: clamp(155px, 15vw, 225px);
+  object-fit: contain;
+}
+.house-editorial h1 {
+  font-size: clamp(20px, 2.3vw, 36px);
+  line-height: 1.2;
+}
+.house-editorial p {
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #655c50;
+}
+@media (max-width: 760px) {
+  .house-buy > .house-action {
+    display: none;
+  }
+  .house-catalog .house-editorial {
+    grid-template-columns: 1fr 30%;
+    margin-bottom: 0;
+  }
+  .house-editorial img {
+    height: 115px;
+  }
+  .house-editorial p {
+    display: none;
+  }
+  .sig-home #campaign .switches {
+    left: 0;
+    right: 0;
+    bottom: 1%;
+    transform: none;
+    justify-content: center;
+  }
+  .sig-home #campaign .switches button {
+    width: 38px;
+    height: 42px;
+  }
+  .sig-home #campaign .frames > div:not([data-campaign='Jade']) img {
+    object-position: center 85% !important;
+  }
+  .sig-home #campaign .caption {
+    bottom: 8%;
+  }
+  .house-buy button {
+    min-height: 40px;
+  }
+  .house-sheet .house-links {
+    gap: 4px 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .house-strip {
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
+  .house-strip::after {
+    content: '';
+    flex: 0 0 18px;
+  }
+  .house-catalog .house-editorial img {
+    mix-blend-mode: multiply;
+  }
+}
