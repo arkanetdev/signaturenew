@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { getProductBySlug } from '@/data/products';
+import { publicCatalogue } from '@/lib/serverStorage';
 import './showcase.css';
 
 const selection = ['ambre', 'muse', 'paradiso', 'aura', 'sapphire'];
 
-export function FragranceShowcase() {
+export async function FragranceShowcase() {
+  const { products } = await publicCatalogue();
   return (
     <section className="fragrance-showcase" aria-labelledby="showcase-heading">
       <div className="showcase-backdrop">
@@ -14,7 +15,7 @@ export function FragranceShowcase() {
         </span>
         <div className="showcase-bottles">
           {selection.map((slug) => {
-            const product = getProductBySlug(slug);
+            const product = products.find(p => p.slug === slug);
             if (!product || product.status === 'Inactive') return null;
             const name = slug.charAt(0).toUpperCase() + slug.slice(1);
             return (

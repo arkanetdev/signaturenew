@@ -1,6 +1,6 @@
 import { authorized } from '@/lib/session';
 import { NextRequest, NextResponse } from 'next/server';
-import { readServerProducts, writeServerProducts, deleteUnusedUploadFiles } from '@/lib/serverStorage';
+import { publicCatalogue, readServerProducts, writeServerProducts, deleteUnusedUploadFiles } from '@/lib/serverStorage';
 import { SLUG_ALIASES } from '@/data/products';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ export async function GET(
 ) {
   try {
     const { slug } = await params;
-    const products = await readServerProducts();
+    const products = await authorized() ? await readServerProducts() : (await publicCatalogue()).products;
     const resolvedSlug = SLUG_ALIASES[slug] || slug;
 
     const product = products.find((p) => p.slug === resolvedSlug || p.slug === slug);

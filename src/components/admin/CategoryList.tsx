@@ -25,39 +25,29 @@ export function CategoryList({ products, onSelectCategory, onAddNewProduct }: Ca
   // Form states
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
+  const [image, setImage] = useState('');
+  const [order, setOrder] = useState(1);
   const [tagline, setTagline] = useState('');
   const [description, setDescription] = useState('');
   const [accent, setAccent] = useState('#5e4db2');
   const [status, setStatus] = useState<'Active' | 'Inactive'>('Active');
 
   useEffect(() => {
-    setCategories(getStoredCategories());
+    const refresh = () => setCategories(getStoredCategories());
+    refresh();
+    window.addEventListener('sillage_categories_updated', refresh);
+    return () => window.removeEventListener('sillage_categories_updated', refresh);
   }, []);
 
-  const getProductCountForCategory = (cat: CategoryItem) => {
-    const s = cat.slug.toLowerCase();
-    const id = cat.id.toLowerCase();
-
-    if (id === 'gift-sets' || s.includes('set') || s.includes('gift')) {
-      return products.filter((p) => p.slug.endsWith('-set') || p.name.toLowerCase().includes('set')).length;
-    }
-    if (id === 'gemstone' || s.includes('gemstone')) {
-      return products.filter((p) =>
-        ['opal', 'ambre', 'amber', 'jade', 'diamond', 'onyx', 'sapphire'].includes(p.slug)
-      ).length;
-    }
-    if (id === 'pos' || s.includes('power') || s.includes('scent')) {
-      return products.filter((p) =>
-        ['rose', 'oud', 'musk', 'santal', 'charm', 'muse', 'paradiso', 'aura', 'gold'].includes(p.slug)
-      ).length;
-    }
-    return products.filter((p) => (p.category || '').toLowerCase() === cat.name.toLowerCase()).length;
-  };
+  const getProductCountForCategory = (cat: CategoryItem) =>
+    products.filter(p => p.categoryId === cat.id).length;
 
   const handleOpenAddModal = () => {
     setEditingCategory(null);
     setName('');
     setSlug('');
+    setImage('');
+    setOrder(categories.length + 1);
     setTagline('');
     setDescription('');
     setAccent('#5e4db2');
@@ -69,6 +59,8 @@ export function CategoryList({ products, onSelectCategory, onAddNewProduct }: Ca
     setEditingCategory(cat);
     setName(cat.name);
     setSlug(cat.slug);
+    setImage(cat.image ?? '');
+    setOrder(cat.order ?? 1);
     setTagline(cat.tagline || '');
     setDescription(cat.description || '');
     setAccent(cat.accent || '#5e4db2');
@@ -91,12 +83,18 @@ export function CategoryList({ products, onSelectCategory, onAddNewProduct }: Ca
   const handleSaveCategory = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
+    const nextSlug = slug.trim() || name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
+    if (categories.some(c => c.id !== editingCategory?.id &&
+      (c.name.toLowerCase() === name.trim().toLowerCase() || c.slug === nextSlug || c.id === nextSlug))) {
+      return alert('Choose a unique category name and slug.');
+    }
 
     if (editingCategory) {
       // Edit existing
       const updated = updateStoredCategory(editingCategory.id, {
         name: name.trim(),
-        slug: slug.trim() || name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-'),
+        slug: nextSlug,
+        image: image.trim(), order,
         tagline: tagline.trim(),
         description: description.trim(),
         accent,
@@ -107,7 +105,8 @@ export function CategoryList({ products, onSelectCategory, onAddNewProduct }: Ca
       // Add new
       const updated = addStoredCategory({
         name: name.trim(),
-        slug: slug.trim() || name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-'),
+        slug: nextSlug,
+        image: image.trim(), order,
         tagline: tagline.trim(),
         description: description.trim(),
         accent,
@@ -120,6 +119,7 @@ export function CategoryList({ products, onSelectCategory, onAddNewProduct }: Ca
   };
 
   const handleDeleteCategory = (cat: CategoryItem) => {
+    if (getProductCountForCategory(cat)) return alert("Reassign products before deleting this category.");
     if (window.confirm(`Are you sure you want to delete "${cat.name}"?`)) {
       const updated = deleteStoredCategory(cat.id);
       setCategories(updated);
@@ -326,6 +326,17 @@ export function CategoryList({ products, onSelectCategory, onAddNewProduct }: Ca
                 />
               </div>
 
+              <label className="block text-xs">
+                Category image path
+                <input className="block w-full border p-2 mt-1" value={image}
+                  placeholder="/assets/diamond-mini-box.webp" pattern="/[^/].*|https://.+"
+                  onChange={e => setImage(e.target.value)} />
+              </label>
+              <label className="block text-xs">
+                Display order
+                <input type="number" min="0" required className="block w-full border p-2 mt-1"
+                  value={order} onChange={e => setOrder(Number(e.target.value))} />
+              </label>
               {/* Tagline */}
               <div>
                 <label className="block text-xs font-display tracking-wider uppercase text-neutral-700 font-medium mb-1">

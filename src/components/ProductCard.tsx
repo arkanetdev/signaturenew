@@ -68,7 +68,7 @@ export function ProductCard({
                 fill
                 draggable={false}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-contain object-center origin-center scale-[1.14] group-hover:scale-[1.20] transition-transform duration-500 ease-out pointer-events-none select-none"
+                className="object-contain object-center origin-center scale-95 group-hover:scale-100 transition-transform duration-500 ease-out pointer-events-none select-none"
               />
             </div>
           </div>

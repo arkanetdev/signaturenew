@@ -38,7 +38,8 @@
     "gemstoneHistory": "A Chinese proverb says, \"Gold is valuable. Jade is priceless.\" Believed to bless those who seek it with wisdom and long life.",
     "category": "Gemstone Collection",
     "status": "Active",
-    "sku": "SIL-JADE-100"
+    "sku": "SIL-JADE-100",
+    "categoryId": "gemstone"
   },
   {
     "slug": "diamond",
@@ -79,7 +80,8 @@
     "gemstoneHistory": "Ancient Greeks believed diamonds were fallen stars; ancient Indians sought them for protection; Romans used them for eternal bonds.",
     "category": "Gemstone Collection",
     "status": "Active",
-    "sku": "SIL-DIAM-100"
+    "sku": "SIL-DIAM-100",
+    "categoryId": "gemstone"
   },
   {
     "slug": "ambre",
@@ -120,7 +122,8 @@
     "gemstoneHistory": "Treasured by Egyptians for protection, Greeks as goddess tears, and Romans as precious currency.",
     "category": "Gemstone Collection",
     "status": "Active",
-    "sku": "SIL-AMBR-100"
+    "sku": "SIL-AMBR-100",
+    "categoryId": "gemstone"
   },
   {
     "slug": "opal",
@@ -161,7 +164,8 @@
     "gemstoneHistory": "The opal's shimmering patterns spark human imagination and unlock innate creative powers.",
     "category": "Gemstone Collection",
     "status": "Active",
-    "sku": "SIL-OPAL-100"
+    "sku": "SIL-OPAL-100",
+    "categoryId": "gemstone"
   },
   {
     "slug": "sapphire",
@@ -202,7 +206,8 @@
     "gemstoneHistory": "Worn by royal dynasties from ancient Egypt to Victorian Europe to display power and regal distinction.",
     "category": "Gemstone Collection",
     "status": "Active",
-    "sku": "SIL-SAPP-100"
+    "sku": "SIL-SAPP-100",
+    "categoryId": "gemstone"
   },
   {
     "slug": "onyx",
@@ -249,7 +254,8 @@
     "gemstoneHistory": "Ancient stone of power used to overcome hardships and empower wearers to master their own fate.",
     "category": "Gemstone Collection",
     "status": "Active",
-    "sku": "SIL-ONYX-100"
+    "sku": "SIL-ONYX-100",
+    "categoryId": "gemstone"
   },
   {
     "slug": "rose",
@@ -290,7 +296,8 @@
     "gemstoneHistory": "Ancient Greeks dedicated roses to Aphrodite, and Cleopatra used rose petals to captivate the Roman emperor.",
     "category": "Power of Scent",
     "status": "Active",
-    "sku": "SIL-ROSE-100"
+    "sku": "SIL-ROSE-100",
+    "categoryId": "pos"
   },
   {
     "slug": "oud",
@@ -332,7 +339,8 @@
     "gemstoneHistory": "Known as liquid gold, Oud has been burned in royal palaces across the Middle East for millennia.",
     "category": "Power of Scent",
     "status": "Active",
-    "sku": "SIL-OUD-100"
+    "sku": "SIL-OUD-100",
+    "categoryId": "pos"
   },
   {
     "slug": "musk",
@@ -370,7 +378,8 @@
     "gemstoneHistory": "White Musk has been prized by royal court perfumers as the ultimate fixative of sensuality.",
     "category": "Power of Scent",
     "status": "Active",
-    "sku": "SIL-MUSK-100"
+    "sku": "SIL-MUSK-100",
+    "categoryId": "pos"
   },
   {
     "slug": "santal",
@@ -413,7 +422,8 @@
     "gemstoneHistory": "Sandalwood was carved into sacred temples and distilled into holy oils throughout ancient Asia.",
     "category": "Power of Scent",
     "status": "Active",
-    "sku": "SIL-SANT-100"
+    "sku": "SIL-SANT-100",
+    "categoryId": "pos"
   },
   {
     "slug": "charm",
@@ -454,9 +464,10 @@
     "size": "100 ML + 15 ML + FUNNEL",
     "personality": "Effortless Grace & Charisma",
     "gemstoneHistory": "Inspired by pink tourmaline, long believed to inspire unconditional love and charm.",
-    "category": "Power of Scent",
+    "category": "Lights Collection",
     "status": "Active",
-    "sku": "SIL-CHAR-100"
+    "sku": "SIL-CHAR-100",
+    "categoryId": "lights"
   },
   {
     "slug": "muse",
@@ -493,18 +504,19 @@
     "size": "100 ML + 15 ML + FUNNEL",
     "personality": "Poetic, Artistic & Inspiring",
     "gemstoneHistory": "Inspired by clear quartz crystals, used by poets and artists across history to channel pure creative inspiration.",
-    "category": "Power of Scent",
+    "category": "Lights Collection",
     "status": "Active",
-    "sku": "SIL-MUSE-100"
+    "sku": "SIL-MUSE-100",
+    "categoryId": "lights"
   },
   {
     "slug": "paradiso",
-    "name": "Paradisio 100 Ml + 15 Ml + Funnel by Signature",
+    "name": "Paradiso 100 Ml + 15 Ml + Funnel by Signature",
     "tagline": "Tropical Eden",
     "subline": "100 ML EDP + 15 ML Travel Spray + Funnel. An intoxicating escape to sunlit coastal flora.",
     "image": "/images/products/paradiso-duo-transparent.webp",
     "hoverImage": "/images/products/paradiso-duo-main.webp",
-    "story": "Escape into an exotic world with Paradisio, a vibrant fragrance inspired by warmth, sunshine and endless elegance.\n\nComplete with a refillable travel spray, this luxurious set is designed for those who embrace every adventure.",
+    "story": "Escape into an exotic world with Paradiso, a vibrant fragrance inspired by warmth, sunshine and endless elegance.\n\nComplete with a refillable travel spray, this luxurious set is designed for those who embrace every adventure.",
     "closingLine": "Escape to your private sanctuary: Signature Paradiso.",
     "notes": {
       "top": [
@@ -534,9 +546,10 @@
     "size": "100 ML + 15 ML + FUNNEL",
     "personality": "Exotic Bliss & Uninhibited Freedom",
     "gemstoneHistory": "Inspired by the vibrant fire of imperial topazes found in ancient tropical paradises.",
-    "category": "Power of Scent",
+    "category": "Lights Collection",
     "status": "Active",
-    "sku": "SIL-PARA-100"
+    "sku": "SIL-PARA-100",
+    "categoryId": "lights"
   },
   {
     "slug": "aura",
@@ -577,9 +590,10 @@
     "size": "100 ML + 15 ML + FUNNEL",
     "personality": "Luminous & Serene Radiance",
     "gemstoneHistory": "Inspired by the turquoise gemstone, revered across ancient civilizations as a holy talisman of peace.",
-    "category": "Power of Scent",
+    "category": "Lights Collection",
     "status": "Active",
-    "sku": "SIL-AURA-100"
+    "sku": "SIL-AURA-100",
+    "categoryId": "lights"
   },
   {
     "slug": "gold",
@@ -622,7 +636,8 @@
     "gemstoneHistory": "The most precious possession for one of the most powerful civilizations, Gold was indispensable to the Pharaohs who elevated themselves in yellow treasure.",
     "category": "Power of Scent",
     "status": "Inactive",
-    "sku": "SIL-GOLD-100"
+    "sku": "SIL-GOLD-100",
+    "categoryId": "pos"
   },
   {
     "slug": "jade-set",
@@ -661,7 +676,8 @@
     "gemstoneHistory": "A complete Signature Jade ritual set.",
     "category": "Luxury Gift Sets",
     "status": "Inactive",
-    "sku": "SIL-JADESET-100"
+    "sku": "SIL-JADESET-100",
+    "categoryId": "gift-sets"
   },
   {
     "slug": "amber-set",
@@ -709,7 +725,8 @@
     "gemstoneHistory": "A complete Signature Amber ritual set.",
     "category": "Luxury Gift Sets",
     "status": "Inactive",
-    "sku": "SIL-AMBSET-100"
+    "sku": "SIL-AMBSET-100",
+    "categoryId": "gift-sets"
   },
   {
     "slug": "femme-ivory",
@@ -732,7 +749,8 @@
     "gemstoneHistory": "",
     "category": "Femme & Homme",
     "status": "Active",
-    "sku": "SIL-FEMME-IVORY"
+    "sku": "SIL-FEMME-IVORY",
+    "categoryId": "femme-homme"
   },
   {
     "slug": "femme-blush",
@@ -755,7 +773,8 @@
     "gemstoneHistory": "",
     "category": "Femme & Homme",
     "status": "Active",
-    "sku": "SIL-FEMME-BLUSH"
+    "sku": "SIL-FEMME-BLUSH",
+    "categoryId": "femme-homme"
   },
   {
     "slug": "homme-silver",
@@ -778,7 +797,8 @@
     "gemstoneHistory": "",
     "category": "Femme & Homme",
     "status": "Active",
-    "sku": "SIL-HOMME-SILVER"
+    "sku": "SIL-HOMME-SILVER",
+    "categoryId": "femme-homme"
   },
   {
     "slug": "homme-noir",
@@ -801,7 +821,8 @@
     "gemstoneHistory": "",
     "category": "Femme & Homme",
     "status": "Active",
-    "sku": "SIL-HOMME-NOIR"
+    "sku": "SIL-HOMME-NOIR",
+    "categoryId": "femme-homme"
   },
   {
     "slug": "homme-limited-edition",
@@ -824,7 +845,8 @@
     "gemstoneHistory": "",
     "category": "Femme & Homme",
     "status": "Active",
-    "sku": "SIL-HOMME-LIMITED-EDITION"
+    "sku": "SIL-HOMME-LIMITED-EDITION",
+    "categoryId": "femme-homme"
   },
   {
     "slug": "signature-rouge",
@@ -847,7 +869,8 @@
     "gemstoneHistory": "",
     "category": "Femme & Homme",
     "status": "Active",
-    "sku": "SIL-SIGNATURE-ROUGE"
+    "sku": "SIL-SIGNATURE-ROUGE",
+    "categoryId": "femme-homme"
   },
   {
     "slug": "celi",
@@ -858,7 +881,11 @@
     "hoverImage": "/assets/celi-pedestal.webp",
     "story": "From the Lights Collection, Celi is presented in a luminous ruby red flacon paired with a refillable 15 ml travel spray and funnel.",
     "closingLine": "",
-    "notes": { "top": [], "heart": [], "base": [] },
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    },
     "allNotes": [],
     "accent": "#9e1b1b",
     "size": "100 ML + 15 ML + FUNNEL",
@@ -866,7 +893,8 @@
     "gemstoneHistory": "",
     "category": "Lights Collection",
     "status": "Active",
-    "sku": "SIL-CELI"
+    "sku": "SIL-CELI",
+    "categoryId": "lights"
   },
   {
     "slug": "jade-diffuser",
@@ -877,15 +905,37 @@
     "hoverImage": "/assets/jade-diffuser.webp",
     "story": "Bring the enduring purity and warm amber-citrus trail of Signature Jade into your home with this architectural reed diffuser.",
     "closingLine": "",
-    "notes": { "top": ["Bergamot", "Lemon", "Orange"], "heart": ["Fruity Notes"], "base": ["Amber", "Bourbon Vanilla", "White Musk"] },
-    "allNotes": ["bergamot", "lemon", "orange", "amber", "vanilla", "white musk"],
+    "notes": {
+      "top": [
+        "Bergamot",
+        "Lemon",
+        "Orange"
+      ],
+      "heart": [
+        "Fruity Notes"
+      ],
+      "base": [
+        "Amber",
+        "Bourbon Vanilla",
+        "White Musk"
+      ]
+    },
+    "allNotes": [
+      "bergamot",
+      "lemon",
+      "orange",
+      "amber",
+      "vanilla",
+      "white musk"
+    ],
     "accent": "#9aa79a",
     "size": "REED DIFFUSER",
     "personality": "",
     "gemstoneHistory": "",
-    "category": "Home Fragrance",
+    "category": "Home Fragrances",
     "status": "Active",
-    "sku": "SIL-JADE-DIFFUSER"
+    "sku": "SIL-JADE-DIFFUSER",
+    "categoryId": "home-fragrances"
   },
   {
     "slug": "diamond-diffuser",
@@ -896,15 +946,38 @@
     "hoverImage": "/assets/diamond-diffuser.webp",
     "story": "A luminous home fragrance diffuser echoing the lemon, incense, oud, and amber signature of Diamond.",
     "closingLine": "",
-    "notes": { "top": ["Lemon", "Incense"], "heart": ["Oud", "Patchouli"], "base": ["Amber", "Musk", "Benzoin"] },
-    "allNotes": ["lemon", "incense", "oud", "patchouli", "amber", "musk", "benzoin"],
+    "notes": {
+      "top": [
+        "Lemon",
+        "Incense"
+      ],
+      "heart": [
+        "Oud",
+        "Patchouli"
+      ],
+      "base": [
+        "Amber",
+        "Musk",
+        "Benzoin"
+      ]
+    },
+    "allNotes": [
+      "lemon",
+      "incense",
+      "oud",
+      "patchouli",
+      "amber",
+      "musk",
+      "benzoin"
+    ],
     "accent": "#c8b89a",
     "size": "REED DIFFUSER",
     "personality": "",
     "gemstoneHistory": "",
-    "category": "Home Fragrance",
+    "category": "Home Fragrances",
     "status": "Active",
-    "sku": "SIL-DIAMOND-DIFFUSER"
+    "sku": "SIL-DIAMOND-DIFFUSER",
+    "categoryId": "home-fragrances"
   },
   {
     "slug": "chamonix-diffuser",
@@ -915,15 +988,20 @@
     "hoverImage": "/assets/chamonix-diffuser.webp",
     "story": "Inspired by the crisp clarity of Chamonix, crafted as a refined reed diffuser vessel for modern interiors.",
     "closingLine": "",
-    "notes": { "top": [], "heart": [], "base": [] },
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    },
     "allNotes": [],
     "accent": "#a6a9ab",
     "size": "REED DIFFUSER",
     "personality": "",
     "gemstoneHistory": "",
-    "category": "Home Fragrance",
+    "category": "Home Fragrances",
     "status": "Active",
-    "sku": "SIL-CHAMONIX-DIFFUSER"
+    "sku": "SIL-CHAMONIX-DIFFUSER",
+    "categoryId": "home-fragrances"
   },
   {
     "slug": "st-tropez-diffuser",
@@ -934,15 +1012,20 @@
     "hoverImage": "/assets/st-tropez-diffuser.webp",
     "story": "Warm Mediterranean light captured in a Signature reed diffuser vessel.",
     "closingLine": "",
-    "notes": { "top": [], "heart": [], "base": [] },
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    },
     "allNotes": [],
     "accent": "#d3b58c",
     "size": "REED DIFFUSER",
     "personality": "",
     "gemstoneHistory": "",
-    "category": "Home Fragrance",
+    "category": "Home Fragrances",
     "status": "Active",
-    "sku": "SIL-ST-TROPEZ-DIFFUSER"
+    "sku": "SIL-ST-TROPEZ-DIFFUSER",
+    "categoryId": "home-fragrances"
   },
   {
     "slug": "cote-d-azur-diffuser",
@@ -953,15 +1036,20 @@
     "hoverImage": "/assets/cote-d-azur-diffuser.webp",
     "story": "Inspired by the sunlit horizon of the Côte d’Azur, crafted to scent living spaces with effortless elegance.",
     "closingLine": "",
-    "notes": { "top": [], "heart": [], "base": [] },
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    },
     "allNotes": [],
     "accent": "#7da1b2",
     "size": "REED DIFFUSER",
     "personality": "",
     "gemstoneHistory": "",
-    "category": "Home Fragrance",
+    "category": "Home Fragrances",
     "status": "Active",
-    "sku": "SIL-COTE-DAZUR-DIFFUSER"
+    "sku": "SIL-COTE-DAZUR-DIFFUSER",
+    "categoryId": "home-fragrances"
   },
   {
     "slug": "discovery-set",
@@ -972,14 +1060,19 @@
     "hoverImage": "/assets/discovery-set.webp",
     "story": "Wear a different fragrance each day and discover which Signature creation stays with you.",
     "closingLine": "",
-    "notes": { "top": [], "heart": [], "base": [] },
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    },
     "allNotes": [],
     "accent": "#292721",
     "size": "DISCOVERY COFFRET",
     "personality": "",
     "gemstoneHistory": "",
-    "category": "Luxury Gift Sets",
+    "category": "Discovery Set",
     "status": "Active",
-    "sku": "SIL-DISCOVERY-SET"
+    "sku": "SIL-DISCOVERY-SET",
+    "categoryId": "discovery-set"
   }
 ]

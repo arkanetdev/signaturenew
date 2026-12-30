@@ -167,36 +167,11 @@ export function ProductList({
         );
         const catName = catObj ? catObj.name.toLowerCase() : selectedCategory.toLowerCase();
 
-        if (
-          p.category &&
-          (p.category === selectedCategory ||
-            p.category.toLowerCase() === catName ||
-            p.category.toLowerCase() === catObj?.id)
-        ) {
-          matchesCategory = true;
-        } else if (selectedCategory === 'gemstone' || selectedCategory === 'gemstone-collection') {
-          matchesCategory = ['opal', 'ambre', 'amber', 'jade', 'diamond', 'onyx', 'sapphire'].includes(p.slug);
-        } else if (selectedCategory === 'pos' || selectedCategory === 'power-of-scent') {
-          matchesCategory = ['rose', 'oud', 'musk', 'santal', 'charm', 'muse', 'paradiso', 'aura', 'gold'].includes(p.slug);
-        } else if (selectedCategory === 'gift-sets') {
-          matchesCategory = p.slug.endsWith('-set');
-        } else if (catName) {
-          matchesCategory =
-            p.name.toLowerCase().includes(catName) || p.slug.includes(selectedCategory);
-        } else {
-          matchesCategory = false;
-        }
+        matchesCategory = p.categoryId ? p.categoryId === catObj?.id : p.category?.toLowerCase() === catName;
       }
 
       // 3. Collection / Brand filter
-      let matchesBrand = true;
-      if (selectedBrand === 'gemstone') {
-        matchesBrand = ['opal', 'ambre', 'amber', 'jade', 'diamond', 'onyx', 'sapphire'].includes(p.slug);
-      } else if (selectedBrand === 'pos') {
-        matchesBrand = ['rose', 'oud', 'musk', 'santal', 'charm', 'muse', 'paradiso', 'aura', 'gold'].includes(p.slug);
-      } else if (selectedBrand === 'gift-sets') {
-        matchesBrand = p.slug.endsWith('-set');
-      }
+      const matchesBrand = selectedBrand === 'all' || p.categoryId === selectedBrand;
 
       // 4. Status filter
       let matchesStatus = true;
@@ -209,7 +184,7 @@ export function ProductList({
 
       return matchesSearch && matchesCategory && matchesBrand && matchesStatus;
     });
-  }, [products, effectiveQuery, selectedCategory, selectedBrand, selectedStatus]);
+  }, [products, effectiveQuery, selectedCategory, selectedBrand, selectedStatus, categoriesList, localSearch]);
 
   // Pagination
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
@@ -295,9 +270,7 @@ export function ProductList({
               className="w-full sm:w-36"
               options={[
                 { value: 'all', label: 'All Lines' },
-                { value: 'gemstone', label: 'Gemstone' },
-                { value: 'pos', label: 'Power of Scent' },
-                { value: 'duo', label: 'Duo Sets' },
+                ...categoriesList.map(c => ({ value: c.id, label: c.name })),
               ]}
               placeholder="All Lines"
             />

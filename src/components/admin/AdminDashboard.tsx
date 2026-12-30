@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/data/products';
 import {
+  syncCategoriesWithServer, syncProductsWithServer,
   isUserAuthenticated,
   setUserAuthenticated,
   getStoredProducts,
@@ -160,6 +161,14 @@ export function AdminDashboard() {
       }
     }
   };
+
+  useEffect(() => {
+    if (authenticated) {
+      Promise.all([syncCategoriesWithServer(), syncProductsWithServer()])
+        .then(() => setProducts(getStoredProducts()))
+        .catch(console.error);
+    }
+  }, [authenticated]);
 
   // Initialize auth & products with real-time sync, history state tagging, and popstate handling
   useEffect(() => {

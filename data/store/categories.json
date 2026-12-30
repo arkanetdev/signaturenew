@@ -3,28 +3,64 @@
     "id": "gemstone",
     "name": "Gemstone Collection",
     "slug": "gemstone-collection",
-    "tagline": "The Sacred Stones of High Perfumery",
+    "tagline": "PRECIOUS STONES",
     "description": "Handcrafted flacons inspired by precious stones: Opal, Ambre, Jade, Diamond, Onyx, and Sapphire.",
     "accent": "#5e4db2",
-    "status": "Active"
+    "status": "Active",
+    "order": 1,
+    "image": "/assets/diamond-mini-box.webp"
+  },
+  {
+    "description": "",
+    "status": "Active",
+    "id": "lights",
+    "name": "Lights Collection",
+    "slug": "lights-collection",
+    "tagline": "COLOUR & EXPRESSION",
+    "order": 2,
+    "image": "/assets/celi-mini-box.webp"
   },
   {
     "id": "pos",
     "name": "Power of Scent",
     "slug": "power-of-scent",
-    "tagline": "Sacred Resins & Imperial Flora",
-    "description": "Celebration of ancient extraction craft: Rose, Oud, Musk, Santal, Charm, Muse, Paradiso, Aura, and the Ten Year Celebration Gold.",
+    "tagline": "TIMELESS ESSENCES",
+    "description": "Oud, Rose, Musk and Santal.",
     "accent": "#b45309",
-    "status": "Active"
+    "status": "Active",
+    "order": 3,
+    "image": "/assets/oud-mini-box.webp"
   },
   {
     "id": "femme-homme",
     "name": "Femme & Homme",
     "slug": "femme-homme",
-    "tagline": "Satin Lined Presentation Coffrets",
+    "tagline": "FOR HER & HIM",
     "description": "The Femme and Homme flacons, each seated in its own satin lined coffret.",
     "accent": "#9e2871",
-    "status": "Active"
+    "status": "Active",
+    "order": 4,
+    "image": "/images/products/homme-limited-edition-bottle.webp"
+  },
+  {
+    "description": "",
+    "status": "Active",
+    "id": "home-fragrances",
+    "name": "Home Fragrances",
+    "slug": "home-fragrances",
+    "tagline": "REED DIFFUSERS",
+    "order": 5,
+    "image": "/assets/diamond-diffuser.webp"
+  },
+  {
+    "description": "",
+    "status": "Active",
+    "id": "discovery-set",
+    "name": "Discovery Set",
+    "slug": "discovery-set",
+    "tagline": "SIGNATURE COFFRET",
+    "order": 6,
+    "image": "/assets/discovery-set.webp"
   },
   {
     "id": "gift-sets",
@@ -33,6 +69,8 @@
     "tagline": "EDP 100 ML + Hair Mist 30 ML + EDP 10 ML",
     "description": "Complete fragrance ritual sets featuring full size flacons, nourishing hair mists, and travel sprays.",
     "accent": "#c5a059",
-    "status": "Inactive"
+    "status": "Inactive",
+    "order": 7,
+    "image": ""
   }
 ]

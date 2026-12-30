@@ -2,7 +2,7 @@
 
 import { PRODUCTS, Product } from '@/data/products';
 
-const STORAGE_KEY = 'sillage_cms_products_v4';
+const STORAGE_KEY = 'sillage_cms_products_v5';
 const DELETED_KEY = 'sillage_cms_deleted_slugs_v2';
 const AUTH_KEY = 'sillage_cms_auth_v1';
 
@@ -96,7 +96,7 @@ export async function syncProductsWithServer(): Promise<Product[]> {
 
     if (res.ok) {
       const data = await res.json();
-      if (data && data.success && Array.isArray(data.products) && data.products.length > 0) {
+      if (data && data.success && Array.isArray(data.products)) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data.products));
         window.dispatchEvent(new Event('sillage_products_updated'));
         return data.products;
@@ -117,89 +117,12 @@ export async function syncProductsWithServer(): Promise<Product[]> {
 export function getStoredProducts(): Product[] {
   if (typeof window === 'undefined') return PRODUCTS;
   try {
-    const deletedSlugs = new Set(getDeletedSlugs());
-    let raw = localStorage.getItem(STORAGE_KEY);
-
-    const storedMap = new Map<string, Product>();
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach((item: Product) => {
-            if (item && item.slug) {
-              storedMap.set(item.slug, item);
-            }
-          });
-        }
-      } catch {
-        // ignore parse error
-      }
-    }
-
-    const reconciled: Product[] = [];
-
-    // 1. Reconcile all official products from products.ts (preserving admin edits while providing default base values)
-    PRODUCTS.forEach((base) => {
-      if (deletedSlugs.has(base.slug)) return;
-      // Archiving happens at the source, so a browser copy from before the
-      // change must not resurrect a product that has been pulled.
-      if ((base.status || 'Active') === 'Inactive') {
-        storedMap.delete(base.slug);
-        return;
-      }
-      const stored = storedMap.get(base.slug);
-      const defaultCategory = resolveProductCategory(base);
-      const defaultSku = `SIL-${base.slug.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4)}-100`;
-
-      if (stored) {
-        // Merge stored admin edits over authentic base data
-        reconciled.push({
-          ...base,
-          ...stored,
-          category: stored.category || defaultCategory,
-          status: stored.status || 'Active',
-          sku: stored.sku || defaultSku,
-          name: stored.name || base.name,
-          tagline: stored.tagline || base.tagline,
-          subline: stored.subline || base.subline,
-          story: stored.story || base.story,
-          closingLine: stored.closingLine || base.closingLine,
-          image: stored.image || base.image,
-          hoverImage: stored.hoverImage || base.hoverImage,
-          size: stored.size || base.size,
-          personality: stored.personality || base.personality,
-          gemstoneHistory: stored.gemstoneHistory || base.gemstoneHistory,
-          notes: {
-            top: stored.notes?.top?.length ? stored.notes.top : base.notes.top,
-            heart: stored.notes?.heart?.length ? stored.notes.heart : base.notes.heart,
-            base: stored.notes?.base?.length ? stored.notes.base : base.notes.base,
-          },
-          allNotes: stored.allNotes?.length ? stored.allNotes : base.allNotes,
-          accent: stored.accent || base.accent,
-        });
-        storedMap.delete(base.slug);
-      } else {
-        reconciled.push({
-          ...base,
-          category: defaultCategory,
-          status: 'Active',
-          sku: defaultSku,
-        });
-      }
-    });
-
-    // 2. Include any newly created custom products added via Admin Panel
-    storedMap.forEach((customProduct, slug) => {
-      if (!deletedSlugs.has(slug) && (customProduct.status || 'Active') !== 'Inactive') {
-        reconciled.push(customProduct);
-      }
-    });
-
-    // Keep localStorage in sync with the fully reconciled dataset
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(reconciled));
-
-
-    return reconciled;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const products: Product[] = raw ? JSON.parse(raw) : PRODUCTS;
+    const categories = getStoredCategories();
+    return products.map(p => ({
+      ...p, category: categories.find(c => c.id === p.categoryId)?.name ?? p.category,
+    }));
   } catch (err) {
     console.error('Failed to reconcile products:', err);
     return PRODUCTS;
@@ -232,7 +155,10 @@ export function saveStoredProducts(products: Product[]): void {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(products),
+    }).then(response => {
+      if (!response.ok) throw new Error('Product save failed');
     }).catch((err) => {
+      alert('Product changes could not be saved. Please check your session and product details.');
       console.error('[API] Failed to persist products to server:', err);
     });
   } catch (err) {
@@ -251,7 +177,10 @@ export function addStoredProduct(product: Product): Product[] {
     slug = product.name.toLowerCase().trim().replace(/[^a-z0-9-]/g, '-');
   }
   const exists = current.some((p) => p.slug === slug);
-  const finalSlug = exists ? `${slug}-${Date.now().toString().slice(-4)}` : slug;
+  if (exists || (product.sku && current.some(p => p.sku === product.sku))) {
+    throw new Error('A product with this slug or SKU already exists.');
+  }
+  const finalSlug = slug;
 
   // Unmark if previously deleted
   const deleted = getDeletedSlugs().filter((s) => s !== finalSlug);
@@ -337,131 +266,26 @@ export function exportProductsAsJSON(): void {
 
 /* ════════ CATEGORY MANAGEMENT ════════ */
 
-export interface CategoryItem {
-  id: string;
-  name: string;
-  slug: string;
-  tagline: string;
-  description: string;
-  accent?: string;
-  status: 'Active' | 'Inactive';
-}
-
-const CATEGORIES_KEY = 'sillage_cms_categories_v3';
-
-export const DEFAULT_CATEGORIES: CategoryItem[] = [
-  {
-    id: 'gemstone',
-    name: 'Gemstone Collection',
-    slug: 'gemstone-collection',
-    tagline: 'The Sacred Stones of High Perfumery',
-    description: 'Handcrafted flacons inspired by precious stones: Opal, Ambre, Jade, Diamond, Onyx, and Sapphire.',
-    accent: '#5e4db2',
-    status: 'Active',
-  },
-  {
-    id: 'pos',
-    name: 'Power of Scent',
-    slug: 'power-of-scent',
-    tagline: 'Sacred Resins & Imperial Flora',
-    description: 'Celebration of ancient extraction craft: Rose, Oud, Musk, Santal, Charm, Muse, and the 10-Year Celebration Gold.',
-    accent: '#b45309',
-    status: 'Active',
-  },
-  {
-    id: 'femme-homme',
-    name: 'Femme & Homme',
-    slug: 'femme-homme',
-    tagline: 'Satin Lined Presentation Coffrets',
-    description: 'The Femme and Homme flacons, each seated in its own satin lined coffret.',
-    accent: '#9e2871',
-    status: 'Active',
-  },
-  {
-    id: 'gift-sets',
-    name: 'Luxury Gift Sets',
-    slug: 'gift-sets',
-    tagline: 'EDP 100 ML + Hair Mist 30 ML + EDP 10 ML',
-    description: 'Complete fragrance ritual sets featuring full-size flacons, nourishing hair mists, and travel sprays.',
-    accent: '#c5a059',
-    status: 'Inactive',
-  },
-];
+import { DEFAULT_CATEGORIES, type CategoryItem } from '@/data/categories';
+export { DEFAULT_CATEGORIES, type CategoryItem };
+const CATEGORIES_KEY = 'sillage_cms_categories_v4';
 
 export function getStoredCategories(): CategoryItem[] {
   if (typeof window === 'undefined') return DEFAULT_CATEGORIES;
   try {
-    let raw = localStorage.getItem(CATEGORIES_KEY);
-
-    const seenIds = new Set<string>();
-    const seenNames = new Set<string>();
-    const cleanList: CategoryItem[] = [];
-
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach((item: CategoryItem) => {
-            if (!item || !item.id) return;
-            const normId = item.id.toLowerCase().trim();
-            const normName = (item.name || '').toLowerCase().trim();
-
-            // Purge legacy 'duo' category
-            if (normId === 'duo' || normName.includes('duo')) {
-              return;
-            }
-
-            if (!seenIds.has(normId) && !seenNames.has(normName)) {
-              seenIds.add(normId);
-              seenNames.add(normName);
-              cleanList.push(item);
-            }
-          });
-        }
-      } catch {
-        // ignore JSON error
-      }
-    }
-
-    // Ensure all default categories exist
-    DEFAULT_CATEGORIES.forEach((def) => {
-      const normId = def.id.toLowerCase().trim();
-      const normName = def.name.toLowerCase().trim();
-      if (!seenIds.has(normId) && !seenNames.has(normName)) {
-        seenIds.add(normId);
-        seenNames.add(normName);
-        cleanList.push(def);
-      }
-    });
-
-    localStorage.setItem(CATEGORIES_KEY, JSON.stringify(cleanList));
-
-    // Non-blocking deferred sync categories with server
-    if (typeof window !== 'undefined') {
-      const syncCats = () => {
-        fetch('/api/categories')
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (data && data.success && Array.isArray(data.categories)) {
-              localStorage.setItem(CATEGORIES_KEY, JSON.stringify(data.categories));
-            }
-          })
-          .catch(() => {});
-      };
-      if ('requestIdleCallback' in window) {
-        (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback?.(
-          syncCats,
-          { timeout: 8000 }
-        );
-      } else {
-        setTimeout(syncCats, 3500);
-      }
-    }
-
-    return cleanList;
+    const raw = localStorage.getItem(CATEGORIES_KEY);
+    return raw ? JSON.parse(raw) : DEFAULT_CATEGORIES;
   } catch {
     return DEFAULT_CATEGORIES;
   }
+}
+
+export async function syncCategoriesWithServer() {
+  const response = await fetch('/api/categories', { cache: 'no-store' });
+  if (!response.ok) return;
+  const { categories } = await response.json();
+  localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+  window.dispatchEvent(new Event('sillage_categories_updated'));
 }
 
 export function saveStoredCategories(cats: CategoryItem[]): void {
@@ -474,7 +298,12 @@ export function saveStoredCategories(cats: CategoryItem[]): void {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(cats),
-    }).catch(() => {});
+    }).then(response => {
+      if (!response.ok) throw new Error('Category save failed');
+    }).catch(async () => {
+      alert('Could not save categories. Check for duplicate names, assigned products or an expired session.');
+      await syncCategoriesWithServer();
+    });
   } catch (err) {
     console.error('Failed to save categories:', err);
   }

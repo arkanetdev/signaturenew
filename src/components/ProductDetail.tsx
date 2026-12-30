@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Product, PRODUCTS, getProductCardItem } from '@/data/products';
+import { Product, getProductCardItem } from '@/data/products';
 import { ProductCard } from '@/components/ProductCard';
-import { getStoredProducts } from '@/lib/productStorage';
 
-export function ProductDetail({ product }: { product: Product }) {
+
+export function ProductDetail({ product, allProducts = [] }: { product: Product; allProducts?: Product[] }) {
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
 
   // Accordions on right column
@@ -16,36 +16,7 @@ export function ProductDetail({ product }: { product: Product }) {
   // FAQ accordion
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  // Live synchronisation with Admin Panel updates (admin storage is single source of truth)
-  const [currentProduct, setCurrentProduct] = useState<Product>(() => {
-    if (typeof window !== 'undefined') {
-      const live = getStoredProducts().find((item) => item.slug === product.slug);
-      if (live) return live;
-    }
-    return product;
-  });
-  const [allProducts, setAllProducts] = useState<Product[]>(() => {
-    if (typeof window !== 'undefined') {
-      return getStoredProducts();
-    }
-    return PRODUCTS;
-  });
-
-  useEffect(() => {
-    const sync = () => {
-      const stored = getStoredProducts();
-      setAllProducts(stored);
-      const live = stored.find((item) => item.slug === product.slug);
-      if (live) {
-        setCurrentProduct(live);
-      }
-    };
-    sync();
-    window.addEventListener('sillage_products_updated', sync);
-    return () => window.removeEventListener('sillage_products_updated', sync);
-  }, [product.slug]);
-
-  const p = currentProduct;
+  const p = product;
 
   // Some flacons reach us before the olfactory pyramid does, so the notes
   // blocks only appear once there is something to put in them.

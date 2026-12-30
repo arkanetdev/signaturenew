@@ -1,3 +1,5 @@
+import { publicCatalogue } from '@/lib/serverStorage';
+export const dynamic = 'force-dynamic';
 import React from 'react';
 import type { Metadata } from 'next';
 import { constructMetadata } from '@/lib/seo';
@@ -10,6 +12,7 @@ export const metadata: Metadata = constructMetadata({
   canonical: "https://www.sillagedorient.com",
 });
 
-export default function HomePage() {
-  return <SignatureHomePage />;
+export default async function HomePage() {
+  const catalogue = await publicCatalogue();
+  return <SignatureHomePage {...catalogue} />;
 }

@@ -4,15 +4,8 @@ import { PRODUCTS, Product } from '@/data/products';
 import { ALL_ARTICLES_DATA, ArticleData } from '@/data/blogArticles';
 import { JOB_OPENINGS, JobPosition } from '@/data/jobOpenings';
 
-export interface CategoryItem {
-  id: string;
-  name: string;
-  slug: string;
-  tagline: string;
-  description: string;
-  accent?: string;
-  status: 'Active' | 'Inactive';
-}
+import { DEFAULT_CATEGORIES, type CategoryItem } from '@/data/categories';
+export { DEFAULT_CATEGORIES, type CategoryItem };
 
 export type JobStatus = 'Open' | 'Interviewing' | 'Filled' | 'Closed';
 
@@ -21,45 +14,6 @@ export interface StoredJobPosition extends JobPosition {
   createdAt?: string;
   updatedAt?: string;
 }
-
-export const DEFAULT_CATEGORIES: CategoryItem[] = [
-  {
-    id: 'gemstone',
-    name: 'Gemstone Collection',
-    slug: 'gemstone-collection',
-    tagline: 'The Sacred Stones of High Perfumery',
-    description: 'Handcrafted flacons inspired by precious stones: Opal, Ambre, Jade, Diamond, Onyx, and Sapphire.',
-    accent: '#5e4db2',
-    status: 'Active',
-  },
-  {
-    id: 'pos',
-    name: 'Power of Scent',
-    slug: 'power-of-scent',
-    tagline: 'Sacred Resins & Imperial Flora',
-    description: 'Celebration of ancient extraction craft: Rose, Oud, Musk, Santal, Charm, Muse, Paradiso, Aura, and the 10-Year Celebration Gold.',
-    accent: '#b45309',
-    status: 'Active',
-  },
-  {
-    id: 'femme-homme',
-    name: 'Femme & Homme',
-    slug: 'femme-homme',
-    tagline: 'Satin Lined Presentation Coffrets',
-    description: 'The Femme and Homme flacons, each seated in its own satin lined coffret.',
-    accent: '#9e2871',
-    status: 'Active',
-  },
-  {
-    id: 'gift-sets',
-    name: 'Luxury Gift Sets',
-    slug: 'gift-sets',
-    tagline: 'EDP 100 ML + Hair Mist 30 ML + EDP 10 ML',
-    description: 'Complete fragrance ritual sets featuring full-size flacons, nourishing hair mists, and travel sprays.',
-    accent: '#c5a059',
-    status: 'Inactive',
-  },
-];
 
 const STORE_DIR = path.join(process.cwd(), 'data', 'store');
 const PRODUCTS_FILE = path.join(STORE_DIR, 'products.json');
@@ -90,7 +44,7 @@ async function atomicWriteJson(filePath: string, data: any): Promise<void> {
  * Read the live catalog of products from the server storage engine.
  * Automatically seeds itself with the official 17 canonical products on first run.
  */
-export async function readServerProducts(): Promise<Product[]> {
+export async function readServerProducts(knownCategories?: CategoryItem[]): Promise<Product[]> {
   try {
     ensureStoreDir();
     if (!fs.existsSync(PRODUCTS_FILE)) {
@@ -100,8 +54,11 @@ export async function readServerProducts(): Promise<Product[]> {
 
     const raw = await fs.promises.readFile(PRODUCTS_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed;
+    if (Array.isArray(parsed)) {
+      const categories = knownCategories ?? await readServerCategories();
+      return parsed.map((p: Product) => ({
+        ...p, category: categories.find(c => c.id === p.categoryId)?.name ?? p.category,
+      }));
     }
 
     // Fallback if empty array
@@ -118,6 +75,20 @@ export async function readServerProducts(): Promise<Product[]> {
  */
 export async function writeServerProducts(products: Product[]): Promise<void> {
   try {
+    const categories = await readServerCategories();
+    const seen = new Set<string>();
+    const skus = new Set<string>();
+    for (const product of products) {
+      const category = categories.find(c => c.id === product.categoryId)
+        ?? categories.find(c => c.name === product.category);
+      if (!category || !product.slug || seen.has(product.slug)) throw new Error('Invalid category or duplicate product');
+      if (product.sku && skus.has(product.sku)) throw new Error('Duplicate SKU');
+      if (product.sku) skus.add(product.sku);
+      seen.add(product.slug);
+      product.categoryId = category.id;
+      product.category = category.name;
+      product.status ??= 'Inactive';
+    }
     await atomicWriteJson(PRODUCTS_FILE, products);
   } catch (error) {
     console.error('[ServerStorage] Error writing products.json:', error);
@@ -138,7 +109,7 @@ export async function readServerCategories(): Promise<CategoryItem[]> {
 
     const raw = await fs.promises.readFile(CATEGORIES_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
+    if (Array.isArray(parsed)) {
       return parsed;
     }
 
@@ -298,3 +269,12 @@ export async function deleteUnusedUploadFiles(candidatePaths: (string | undefine
   }
 }
 
+
+export async function publicCatalogue() {
+  const all = await readServerCategories();
+  const records = await readServerProducts(all);
+  const categories = all.filter(c => c.status === 'Active')
+    .sort((a,b) => (a.order ?? 999) - (b.order ?? 999));
+  const products = records.filter(p => p.status === 'Active' && categories.some(c => c.id === p.categoryId));
+  return { categories, products };
+}

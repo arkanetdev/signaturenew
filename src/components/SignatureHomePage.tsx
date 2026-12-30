@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { categoryHref, type CategoryItem } from '@/data/categories';
+import { wishlistName, type Product } from '@/data/products';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import './signature-home.css';
@@ -36,7 +39,6 @@ const IMAGES: Record<string, string> = {
   'signature-gold': '/images/products/gold-bottle.webp',
 };
 
-const GROUPS = ['All perfumes', 'Gemstones', 'Lights', 'Femme & Homme', 'Diffusers', 'Discovery set'];
 const GEM = ['Jade', 'Diamond', 'Ambre', 'Onyx', 'Opal', 'Sapphire'];
 const LIGHTS = ['Celi', 'Muse', 'Aura', 'Charm', 'Paradiso'];
 const FEMME_HOMME = ['Homme Limited Edition', 'Femme Ivory', 'Femme Blush', 'Homme Silver', 'Homme Noir', 'Signature Rouge'];
@@ -45,7 +47,7 @@ const DIFF = ['Jade', 'Diamond', 'Chamonix', 'St Tropez', 'Côte d’Azur'].map(
 );
 const ALL_PERFUMES = [...GEM, ...LIGHTS, 'Oud', 'Musk', 'Rose', 'Santal'];
 const SETS = [ALL_PERFUMES, GEM, LIGHTS, FEMME_HOMME, DIFF, ['Discovery Set']];
-const PRODUCTS = [...ALL_PERFUMES, ...FEMME_HOMME, 'Signature Gold', ...DIFF, 'Discovery Set'];
+
 
 const NOTES: Record<string, [string, string, string]> = {
   Jade: ['Bergamot, lemon, orange', 'Fruity notes', 'Amber, Bourbon vanilla, white musk'],
@@ -73,7 +75,7 @@ const PATHS: { label: string; items: string[] }[] = [
   { label: 'Sandalwood', items: ['Musk', 'Ambre', 'Opal'] },
 ];
 
-const SPOTLIGHTS = [
+const editions = [
   {
     word: 'HOMME',
     title: 'Homme Limited Edition',
@@ -131,7 +133,7 @@ const JADE_GALLERY = [
   { src: '/assets/jade-spotlight.png', label: 'Spotlight', alt: 'Jade in spotlight' },
 ];
 
-const CAMPAIGNS = [
+const campaigns = [
   {
     name: 'Jade',
     mobileSrc: '/assets/jade-spotlight.png',
@@ -228,7 +230,50 @@ function getProductSlug(name: string): string {
   return map[n] ?? n.replaceAll(' ', '-');
 }
 
-export function SignatureHomePage() {
+function CollectionCards({ categories, close }: { categories: CategoryItem[]; close: () => void }) {
+  return <>
+    <div className="nav-merit-row">
+      {categories.map(c => (
+        <Link key={c.id} className="nav-merit-item" href={categoryHref(c.slug)} onClick={close}>
+          <span className="nav-merit-thumb">
+            {c.image && <Image src={c.image} alt="" width={190} height={120} unoptimized={c.image.startsWith('https://')} />}
+          </span>
+          <strong className="nav-merit-title">{c.name}</strong>
+          <span className="nav-merit-sub">{c.tagline}</span>
+        </Link>
+      ))}
+    </div>
+    <div className="nav-merit-footer">
+      <Link href="/collection" className="nav-merit-all" onClick={close}>View All Collections</Link>
+    </div>
+  </>;
+}
+
+export function SignatureHomePage({ categories, products }: { categories: CategoryItem[]; products: Product[] }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const visible = (slug: string) => products.some(p => p.slug === slug);
+  const enabled = (id: string) => categories.some(c => c.id === id);
+  const diffusers = [
+    { name: 'Diamond', desc: 'Lemon · Incense · Oud' },
+    { name: 'Chamonix', desc: 'Crisp Alpine Air' },
+    { name: 'Jade', desc: 'Citrus · Amber · Vanilla' },
+    { name: 'St Tropez', desc: 'Sunlit Riviera' },
+    { name: 'Côte d’Azur', desc: 'Coastal Breeze' },
+  ].filter(d => visible(getProductSlug(d.name + ' Diffuser')));
+  const CAMPAIGNS = campaigns.filter(c => visible(getProductSlug(c.name)));
+  const SPOTLIGHTS = editions.filter(c => visible(c.href.split('/').pop()!));
+  useEffect(() => {
+    if (!menuOpen) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener('keydown', dismiss);
+    return () => document.removeEventListener('keydown', dismiss);
+  }, [menuOpen]);
   const router = useRouter();
   const [activeGroup, setActiveGroup] = useState(0);
   const [isPreview, setIsPreview] = useState(true);
@@ -241,7 +286,7 @@ export function SignatureHomePage() {
   const [jadeIdx, setJadeIdx] = useState(0);
   const [spotIdx, setSpotIdx] = useState(0);
   const [diffIdx, setDiffIdx] = useState(0);
-  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [savedItems, setWishlist] = useState<string[]>([]);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -286,20 +331,22 @@ export function SignatureHomePage() {
     if (isJadeView || modal !== null) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (motion.matches) return;
+    if (!CAMPAIGNS.length) return;
     const timer = window.setTimeout(() => {
       setPrevSlide(slide);
       setSlide((s) => (s + 1) % CAMPAIGNS.length);
     }, 5000);
     return () => window.clearTimeout(timer);
-  }, [slide, isJadeView, modal]);
+  }, [slide, isJadeView, modal, CAMPAIGNS.length]);
 
   useEffect(() => {
     if (isJadeView || modal !== null) return;
+    if (!SPOTLIGHTS.length) return;
     const t = window.setInterval(() => {
       setSpotIdx((s) => (s + 1) % SPOTLIGHTS.length);
     }, 4500);
     return () => window.clearInterval(t);
-  }, [isJadeView, modal]);
+  }, [isJadeView, modal, SPOTLIGHTS.length]);
 
   useEffect(() => {
     const onHash = () => {
@@ -329,7 +376,7 @@ export function SignatureHomePage() {
 
   const openDetail = (name: string) => {
     closeModal();
-    router.push(`/collection/${getProductSlug(name)}`);
+    router.push(`/collection/${products.find(p => wishlistName(p) === name)?.slug ?? getProductSlug(name)}`);
   };
 
   const goToCollection = (index: number) => {
@@ -358,7 +405,9 @@ export function SignatureHomePage() {
       ? ['Jade', 'Celi', 'Muse', 'Ambre']
       : SETS[activeGroup].slice(0, 4);
 
-  const filteredProducts = PRODUCTS.filter((p) =>
+  const names = products.map(p => wishlistName(p));
+  const wishlist = savedItems.filter(name => names.includes(name));
+  const filteredProducts = names.filter((p) =>
     `${p} ${NOTES[p]?.join(' ') ?? ''}`.toLowerCase().includes(query.toLowerCase().trim())
   );
 
@@ -375,45 +424,19 @@ export function SignatureHomePage() {
           ☰
         </button>
         <nav>
-          <div className="nav-dropdown">
-            <button type="button" className="nav-dropdown-trigger" aria-haspopup="true">
+          <div className="nav-dropdown" data-open={menuOpen}
+            onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setMenuOpen(true); }}
+            onMouseLeave={e => { if (!e.currentTarget.querySelector(":focus-visible")) setMenuOpen(false); }}
+            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenuOpen(false); }}>
+            <button type="button" className="nav-dropdown-trigger" ref={trigger} aria-expanded={menuOpen} aria-controls="collection-links"
+              onClick={e => setMenuOpen(e.detail && window.matchMedia("(hover: hover)").matches ? true : !menuOpen)}>
               Collection
               <svg className="nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                 <path d="M1 1l4 4 4-4" />
               </svg>
             </button>
-            <div className="nav-merit-menu" role="menu">
-              <div className="nav-merit-row">
-                {[
-                  { name: 'Jade', sub: 'Gemstone EDP', img: '/assets/jade-mini-box.webp' },
-                  { name: 'Diamond', sub: 'Gemstone EDP', img: '/assets/diamond-mini-box.webp' },
-                  { name: 'Ambre', sub: 'Gemstone EDP', img: '/assets/ambre-mini-box.webp' },
-                  { name: 'Celi', sub: 'Lights Collection', img: '/assets/celi-mini-box.webp' },
-                  { name: 'Muse', sub: 'Lights Collection', img: '/assets/muse-mini-box.webp' },
-                  { name: 'Homme Limited Edition', sub: 'Femme & Homme', img: '/images/products/homme-limited-edition-bottle.webp' },
-                  { name: 'Diamond Diffuser', sub: 'Reed Diffuser', img: '/assets/diamond-diffuser.webp' },
-                  { name: 'Discovery Set', sub: 'Signature Coffret', img: '/assets/discovery-set.webp' },
-                ].map((item) => (
-                  <button
-                    key={item.name}
-                    type="button"
-                    className="nav-merit-item"
-                    role="menuitem"
-                    onClick={() => openDetail(item.name)}
-                  >
-                    <div className="nav-merit-thumb">
-                      <img src={item.img} alt={item.name} />
-                    </div>
-                    <strong className="nav-merit-title">{item.name}</strong>
-                    <span className="nav-merit-sub">{item.sub}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="nav-merit-footer">
-                <Link href="/collection" className="nav-merit-all">
-                  View All
-                </Link>
-              </div>
+            <div id="collection-links" className="nav-merit-menu" inert={!menuOpen}>
+              <CollectionCards categories={categories} close={() => setMenuOpen(false)} />
             </div>
           </div>
           <Link href="/about">About Us</Link>
@@ -637,7 +660,7 @@ export function SignatureHomePage() {
         </div>
       ) : (
         <div id="start">
-          <section
+          {currentCampaign && (<section
             id="campaign"
             className={currentCampaign.day ? 'day' : ''}
             style={{ backgroundColor: currentCampaign.color }}
@@ -695,7 +718,7 @@ export function SignatureHomePage() {
                 />
               ))}
             </div>
-          </section>
+          </section>)}
 
           <section id="editions" ref={editionsRef} className="sig-house-centered">
             <div className="sig-hc-inner">
@@ -712,7 +735,7 @@ export function SignatureHomePage() {
             </div>
           </section>
 
-          <section className="band">
+          {enabled('lights') && (<section className="band">
             <img
               loading="lazy"
               src="/assets/lights-white-square.webp"
@@ -725,13 +748,13 @@ export function SignatureHomePage() {
                 Explore all five
               </button>
             </article>
-          </section>
+          </section>)}
 
           <main id="collection" ref={collectionRef}>
             <small>Explore by collection</small>
             <h2>The fragrance wardrobe</h2>
             <div className="grid">
-              {displayedItems.map((item) => (
+              {displayedItems.filter(item => visible(getProductSlug(item))).map((item) => (
                 <button key={item} onClick={() => openDetail(item)}>
                   <img loading="lazy" alt="" src={getPic(item)} />
                   <h3>{item}</h3>
@@ -750,7 +773,7 @@ export function SignatureHomePage() {
             </Link>
           </main>
 
-          <section
+          {SPOTLIGHTS.length > 0 && (<section
             id="finder"
             ref={finderRef}
             className="sig-spotlight"
@@ -787,7 +810,8 @@ export function SignatureHomePage() {
             />
             <div className="sig-spotlight-meta">
               <p key={`copy-${spotIdx}`} className="sig-spotlight-copy sig-spot-anim">
-                <strong>{SPOTLIGHTS[spotIdx].title}</strong> — {SPOTLIGHTS[spotIdx].copy}
+                <strong>{SPOTLIGHTS[spotIdx].title}</strong>
+                {SPOTLIGHTS[spotIdx].copy}
               </p>
               <div className="sig-spotlight-dots" role="group" aria-label="Choose edition">
                 {SPOTLIGHTS.map((item, idx) => (
@@ -804,13 +828,14 @@ export function SignatureHomePage() {
                 View All Collections <span aria-hidden="true">→</span>
               </Link>
             </div>
-          </section>
+          </section>)}
 
+          {(visible("jade-set") || visible("amber-set")) && (
           <section className="chapter sig-colour" id="colour">
             <small>Luxury Gift Sets</small>
             <h2>The art of gifting</h2>
             <div className="sig-colour-grid">
-              <article className="sig-colour-card">
+              {visible("jade-set") && <article className="sig-colour-card">
                 <img
                   loading="lazy"
                   src="/images/products/gift-set-jade.webp"
@@ -825,8 +850,8 @@ export function SignatureHomePage() {
                     Discover Jade Set
                   </Link>
                 </div>
-              </article>
-              <article className="sig-colour-card">
+              </article>}
+              {visible("amber-set") && <article className="sig-colour-card">
                 <img
                   loading="lazy"
                   src="/images/products/gift-set-ambre.webp"
@@ -841,11 +866,12 @@ export function SignatureHomePage() {
                     Discover Amber Set
                   </Link>
                 </div>
-              </article>
+              </article>}
             </div>
           </section>
+          )}
 
-          <section className="chapter sig-home-diff" id="home" ref={homeRef}>
+          {diffusers.length > 0 && (<section className="chapter sig-home-diff" id="home" ref={homeRef}>
             <div className="sig-diff-layout">
               <div className="sig-diff-copy">
                 <small>Reed Diffusers</small>
@@ -855,13 +881,7 @@ export function SignatureHomePage() {
                   enduring presence.
                 </p>
                 <div className="sig-diff-tabs" role="tablist" aria-label="Choose a diffuser">
-                  {[
-                    { name: 'Diamond', desc: 'Lemon · Incense · Oud' },
-                    { name: 'Chamonix', desc: 'Crisp Alpine Air' },
-                    { name: 'Jade', desc: 'Citrus · Amber · Vanilla' },
-                    { name: 'St Tropez', desc: 'Sunlit Riviera' },
-                    { name: 'Côte d’Azur', desc: 'Coastal Breeze' },
-                  ].map((d, idx) => (
+                  {diffusers.map((d, idx) => (
                     <button
                       key={d.name}
                       type="button"
@@ -876,28 +896,28 @@ export function SignatureHomePage() {
                   ))}
                 </div>
                 <button className="cta" onClick={() => goToCollection(4)}>
-                  Explore all five diffusers
+                  {diffusers.length === 5 ? 'Explore all five diffusers' : 'Explore diffusers'}
                 </button>
               </div>
               <button
                 type="button"
                 className="sig-diff-stage"
-                onClick={() => openDetail(`${['Diamond', 'Chamonix', 'Jade', 'St Tropez', 'Côte d’Azur'][diffIdx]} Diffuser`)}
+                onClick={() => openDetail(`${diffusers[diffIdx].name} Diffuser`)}
               >
                 <img
                   key={diffIdx}
-                  src={getPic(`${['Diamond', 'Chamonix', 'Jade', 'St Tropez', 'Côte d’Azur'][diffIdx]} Diffuser`)}
-                  alt={`${['Diamond', 'Chamonix', 'Jade', 'St Tropez', 'Côte d’Azur'][diffIdx]} Reed Diffuser`}
+                  src={getPic(`${diffusers[diffIdx].name} Diffuser`)}
+                  alt={`${diffusers[diffIdx].name} Reed Diffuser`}
                   className="sig-spot-anim"
                 />
                 <span className="sig-diff-caption">
-                  {['Diamond', 'Chamonix', 'Jade', 'St Tropez', 'Côte d’Azur'][diffIdx]} · Home Fragrance
+                  {diffusers[diffIdx].name} · Home Fragrance
                 </span>
               </button>
             </div>
-          </section>
+          </section>)}
 
-          <section className="band gift">
+          {visible('discovery-set') && (<section className="band gift">
             <article>
               <small>Signature · Paris</small>
               <h2>The Discovery Set</h2>
@@ -911,7 +931,7 @@ export function SignatureHomePage() {
               src="/assets/discovery-set.webp"
               alt="Open black presentation box with perfume samples"
             />
-          </section>
+          </section>)}
         </div>
       )}
 
@@ -952,10 +972,10 @@ export function SignatureHomePage() {
             <div>
               <small>Explore</small>
               <Link href="/collection">All perfumes</Link>
-              <Link href="/collection?tab=gemstones">Gemstones</Link>
-              <Link href="/collection?tab=lights">Lights Collection</Link>
-              <Link href="/collection?tab=femme-homme">Femme &amp; Homme</Link>
-              <a
+              {enabled('gemstone') && <Link href="/collection?tab=gemstones">Gemstones</Link>}
+              {enabled('lights') && <Link href="/collection?tab=lights">Lights Collection</Link>}
+              {enabled('femme-homme') && <Link href="/collection?tab=femme-homme">Femme &amp; Homme</Link>}
+              {diffusers.length > 0 && <a
                 href="#home"
                 onClick={(e) => {
                   e.preventDefault();
@@ -963,7 +983,7 @@ export function SignatureHomePage() {
                 }}
               >
                 Home fragrances
-              </a>
+              </a>}
             </div>
             <div>
               <small>Client services</small>
@@ -971,9 +991,9 @@ export function SignatureHomePage() {
               <a href="mailto:concierge@sillagedorient.com?subject=Where%20to%20buy">
                 Find a retailer ↗
               </a>
-              <button type="button" onClick={() => openDetail('Discovery Set')}>
+              {visible('discovery-set') && <button type="button" onClick={() => openDetail('Discovery Set')}>
                 Discovery Set
-              </button>
+              </button>}
             </div>
             <div>
               <small>Maison</small>
@@ -1141,13 +1161,8 @@ export function SignatureHomePage() {
         )}
         {modal?.type === 'menu' && (
           <div className="results">
-            <button onClick={() => goToSection(editionsRef, 'editions')}>Collections</button>
-            <button onClick={() => goToSection(finderRef, 'finder')}>Find a scent</button>
-            {GROUPS.map((group, idx) => (
-              <button key={group} onClick={() => goToCollection(idx)}>
-                {group}
-              </button>
-            ))}
+            <CollectionCards categories={categories} close={closeModal} />
+            {SPOTLIGHTS.length > 0 && <button onClick={() => goToSection(finderRef, 'finder')}>Find a scent</button>}
           </div>
         )}
       </dialog>

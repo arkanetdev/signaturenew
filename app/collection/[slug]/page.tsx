@@ -1,25 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { PRODUCTS, getProductBySlug, SLUG_ALIASES } from '@/data/products';
-import { ProductDetailView } from '@/components/ProductDetailView';
+import { SLUG_ALIASES } from '@/data/products';
+import { publicCatalogue } from '@/lib/serverStorage';
+import { notFound } from 'next/navigation';
+import { cache } from 'react';
+import { ProductDetail } from '@/components/ProductDetail';
 import { ProductJsonLd } from '@/components/JsonLd';
 import { constructMetadata } from '@/lib/seo';
 
-// Archived products keep their data but stop resolving to a page.
-function getLiveProduct(slug: string) {
-  const product = getProductBySlug(slug);
-  return product && (product.status || 'Active') === 'Active' ? product : undefined;
-}
-
-export function generateStaticParams() {
-  const live = PRODUCTS.filter((product) => (product.status || 'Active') === 'Active');
-  const liveSlugs = new Set(live.map((product) => product.slug));
-  const productSlugs = live.map((product) => ({ slug: product.slug }));
-  const aliasSlugs = Object.entries(SLUG_ALIASES)
-    .filter(([, target]) => liveSlugs.has(target))
-    .map(([slug]) => ({ slug }));
-  return [...productSlugs, ...aliasSlugs];
-}
+export const dynamic = 'force-dynamic';
+const getCatalogue = cache(publicCatalogue);
 
 export async function generateMetadata({
   params,
@@ -27,7 +17,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getLiveProduct(slug);
+  const { products } = await getCatalogue();
+  const product = products.find(p => p.slug === (SLUG_ALIASES[slug] ?? slug));
 
   if (!product) {
     return constructMetadata({
@@ -54,12 +45,14 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getLiveProduct(slug);
+  const { products } = await getCatalogue();
+  const product = products.find(p => p.slug === (SLUG_ALIASES[slug] ?? slug));
 
+  if (!product) notFound();
   return (
     <>
       {product && <ProductJsonLd product={product} />}
-      <ProductDetailView slug={slug} initialProduct={product} />
+      <ProductDetail key={product.slug} product={product} allProducts={products} />
     </>
   );
 }

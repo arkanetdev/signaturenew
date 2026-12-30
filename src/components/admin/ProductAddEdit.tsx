@@ -25,6 +25,7 @@ const POPULAR_BASE_SUGGESTIONS = [
 ];
 import {
   getStoredCategories,
+  getStoredProducts,
   addStoredCategory,
   updateStoredCategory,
   deleteStoredCategory,
@@ -112,15 +113,10 @@ export function ProductAddEdit({ initialProduct, onSave, onCancel, onAddNew }: P
       (initialProduct ? `SIL-${initialProduct.slug.toUpperCase().slice(0, 3)}-100` : '')
   );
   const [catalogStatus, setCatalogStatus] = useState<'Active' | 'Inactive'>(
-    initialProduct?.status || 'Active'
+    initialProduct ? initialProduct.status ?? 'Active' : 'Inactive'
   );
   const [category, setCategory] = useState(
-    initialProduct?.category ||
-      (formData.slug.includes('set')
-        ? 'Luxury Gift Sets'
-        : ['gold', 'rose', 'oud', 'musk', 'santal', 'charm', 'muse', 'paradiso', 'aura'].includes(formData.slug)
-        ? 'Power of Scent'
-        : 'Gemstone Collection')
+    initialProduct?.category ?? getStoredCategories()[0]?.name ?? ''
   );
 
   // Active image asset tab for gallery upload
@@ -301,10 +297,21 @@ export function ProductAddEdit({ initialProduct, onSave, onCancel, onAddNew }: P
     const finalProduct: Product = {
       ...formData,
       category,
+      categoryId: availableCategories.find(c => c.name === category)?.id,
       status: catalogStatus,
       sku: sku || `SIL-${formData.slug.toUpperCase().slice(0, 3)}-100`,
     };
     setShowConfirmModal(false);
+    if (!finalProduct.categoryId) {
+      alert('Choose a valid product category.');
+      return;
+    }
+    const duplicate = getStoredProducts().some(p => p.slug !== initialProduct?.slug &&
+      (p.slug === finalProduct.slug || p.sku === finalProduct.sku));
+    if (duplicate) {
+      alert('Choose a unique product slug and SKU.');
+      return;
+    }
     onSave(finalProduct);
   };
 

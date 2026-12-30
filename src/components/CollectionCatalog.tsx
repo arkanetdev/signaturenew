@@ -3,17 +3,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
-import { CommonHeroSection } from './common/CommonHeroSection';
-import { PRODUCTS, getProductCardItem, type ProductCardItem } from '@/data/products';
+import { getProductCardItem, wishlistName, type Product } from '@/data/products';
+import { categoryHref, legacyCategories, type CategoryItem } from '@/data/categories';
 
-
-
-
-import { getStoredProducts } from '@/lib/productStorage';
-
-export function CollectionCatalog() {
+export function CollectionCatalog({ categories, products }: {categories: CategoryItem[]; products: Product[]}) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [navVisible, setNavVisible] = useState(true);
 
@@ -33,11 +29,16 @@ export function CollectionCatalog() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem('sig-wishlist');
-      if (saved) setWishlist(JSON.parse(saved));
+      if (saved) setWishlist(JSON.parse(saved).map((name: string) => {
+        const match = products.find(p => getProductCardItem(p).name === name ||
+          p.slug.toUpperCase() + ' 100ML + 15ML' === name ||
+          wishlistName(p).toUpperCase() === name);
+        return match ? wishlistName(match) : name;
+      }));
     } catch {
       // ignore storage errors
     }
-  }, []);
+  }, [products]);
 
   const toggleWishlist = (name: string) => {
     setWishlist((prev) => {
@@ -50,41 +51,6 @@ export function CollectionCatalog() {
       return next;
     });
   };
-
-  // Live reactive products synchronized with Admin Panel (admin storage is single source of truth)
-  const [liveProducts, setLiveProducts] = useState<ProductCardItem[]>(() => {
-    if (typeof window !== 'undefined') {
-      const stored = getStoredProducts();
-      const activeOnly = stored.filter((p) => (p.status || 'Active') === 'Active');
-      if (activeOnly.length > 0) return activeOnly.map(getProductCardItem);
-    }
-    return PRODUCTS.filter(p => p.status !== "Inactive").map(getProductCardItem);
-  });
-
-  useEffect(() => {
-    const syncCatalog = async () => {
-      try {
-        const res = await fetch('/api/products', { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (data.products ?? []);
-          if (list.length > 0) {
-            const activeOnly = list.filter((p: any) => (p.status || 'Active') === 'Active');
-            setLiveProducts(activeOnly.map(getProductCardItem));
-            return;
-          }
-        }
-      } catch {
-        // fallback to local store
-      }
-      const stored = getStoredProducts();
-      const activeOnly = stored.filter((p) => (p.status || 'Active') === 'Active');
-      setLiveProducts(activeOnly.map(getProductCardItem));
-    };
-    syncCatalog();
-    window.addEventListener('sillage_products_updated', syncCatalog);
-    return () => window.removeEventListener('sillage_products_updated', syncCatalog);
-  }, []);
 
   // Close sort dropdown when clicking outside
   useEffect(() => {
@@ -117,19 +83,14 @@ export function CollectionCatalog() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Read URL query tab parameter if provided
+  const param = searchParams.get('category') || searchParams.get('tab') || '';
+  const selected = categories.find(c => c.slug === param || c.id === param || c.id === legacyCategories[param]);
+  const family = ['oriental-oud', 'floral-rose', 'fresh-citrus'].includes(param);
   useEffect(() => {
-    const tabParam = searchParams.get('tab');
-    if (!tabParam) {
-      setSelectedCategories([]);
-      setIsFilterOpen(false);
-    } else {
-      if (['gemstones', 'lights', 'power-of-scent', 'femme-homme', 'diffusers', 'discovery-set', 'oriental-oud', 'floral-rose', 'fresh-citrus'].includes(tabParam)) {
-        setSelectedCategories([tabParam]);
-        setIsFilterOpen(true);
-      }
-    }
-  }, [searchParams]);
+    setSelectedCategories(family ? [param] : []);
+    setIsFilterOpen(family);
+    setShowWishlistOnly(false);
+  }, [param, family]);
 
   const searchQuery = searchParams.get('search')?.trim() || '';
   const cleanSearch = searchQuery.toLowerCase().replace(/[&/\\#,+()$~%.'":*?<>{}]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -137,23 +98,17 @@ export function CollectionCatalog() {
 
   // Minimal Clean Sub-Category Options (Matching Luxury Brand Taxonomy)
   const SUB_CATEGORIES = [
-    { id: 'gemstones', label: 'Gemstone Parfums' },
-    { id: 'lights', label: 'Lights Collection' },
-    { id: 'power-of-scent', label: 'The Power of Scent' },
-    { id: 'femme-homme', label: 'Femme & Homme' },
-    { id: 'diffusers', label: 'Reed Diffusers' },
-    { id: 'discovery-set', label: 'Discovery & Gift Sets' },
     { id: 'oriental-oud', label: 'Oriental & Oud' },
     { id: 'floral-rose', label: 'Floral & Rose' },
     { id: 'fresh-citrus', label: 'Fresh & Citrus' },
   ];
 
-  const allCatalogProducts = liveProducts;
+  const allCatalogProducts = products.filter(p => !selected || p.categoryId === selected.id).map(p => ({ ...getProductCardItem(p), wishlistName: wishlistName(p) }));
 
   // Filtering calculation
   const filteredProducts = allCatalogProducts.filter((item) => {
     // 0. Wishlist filter
-    if (showWishlistOnly && !wishlist.includes(item.name)) return false;
+    if (showWishlistOnly && !wishlist.includes(item.wishlistName)) return false;
 
     // 1. Text Search Filter
     if (cleanSearch) {
@@ -165,35 +120,7 @@ export function CollectionCatalog() {
 
     // 2. Sub-Category Filter (Precise Luxury Taxonomy Matching)
     if (selectedCategories.length > 0) {
-      const collectionFilters = selectedCategories.filter((c) =>
-        ['gemstones', 'lights', 'power-of-scent', 'femme-homme', 'diffusers', 'discovery-set'].includes(c)
-      );
-      const olfactoryFilters = selectedCategories.filter((c) =>
-        ['oriental-oud', 'floral-rose', 'fresh-citrus'].includes(c)
-      );
-
-      const matchesSingleCollection = (c: string) => {
-        if (c === 'lights') return ['celi', 'muse', 'aura', 'charm', 'paradiso'].includes(item.slug);
-        if (c === 'diffusers') return item.slug.includes('diffuser');
-        if (c === 'discovery-set') return item.slug === 'discovery-set' || item.slug.includes('-set');
-        return item.category === c;
-      };
-
-      // If user selected both a collection type AND an olfactory family, match both dimensions
-      if (collectionFilters.length > 0 && olfactoryFilters.length > 0) {
-        const matchesCollection = collectionFilters.some(matchesSingleCollection);
-        const matchesOlfactory = olfactoryFilters.some((catId) =>
-          item.olfactoryFamilies?.includes(catId as any)
-        );
-        if (!matchesCollection || !matchesOlfactory) return false;
-      } else if (collectionFilters.length > 0) {
-        if (!collectionFilters.some(matchesSingleCollection)) return false;
-      } else if (olfactoryFilters.length > 0) {
-        const matchesOlfactory = olfactoryFilters.some((catId) =>
-          item.olfactoryFamilies?.includes(catId as any)
-        );
-        if (!matchesOlfactory) return false;
-      }
+      if (!item.olfactoryFamilies.some(id => selectedCategories.includes(id))) return false;
     }
 
     return true;
@@ -223,6 +150,8 @@ export function CollectionCatalog() {
   };
 
   const handleClearAll = () => {
+    router.push("/collection");
+    setShowWishlistOnly(false);
     setSelectedCategories([]);
   };
 
@@ -298,13 +227,16 @@ export function CollectionCatalog() {
 
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-12 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
-          <h2 className="heading-section uppercase mb-3">
-            DISCOVER YOUR SACRED FRAGRANCE
-          </h2>
-
-          <p className="body-text max-w-2xl mx-auto leading-relaxed">
-            Explore French Haute Parfumerie born in Paris, spanning our Sacred Gemstones and the obsidian Power of Scent collection.
-          </p>
+          <h1 className="heading-section uppercase mb-3">{selected?.name ?? 'All Collections'}</h1>
+          <nav aria-label="Collections" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6">
+            {[{ id: 'all', slug: '', name: 'All Collections' }, ...categories].map(c => (
+              <Link key={c.id} href={c.slug ? categoryHref(c.slug) : '/collection'} scroll={false}
+                aria-current={(selected?.id ?? 'all') === c.id ? 'page' : undefined}
+                className="py-2 text-[11px] tracking-[1.4px] uppercase border-b border-transparent aria-[current=page]:border-current hover:text-[#7b6037] focus-visible:outline-2">
+                {c.name}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         {/* 3. ULTRA-CLEAN MINIMAL FILTER & SORT BAR (Zero Border Lines, No Badge Count) */}
@@ -453,7 +385,7 @@ export function CollectionCatalog() {
           {sortedProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
               {sortedProducts.map((item) => {
-                const isSaved = wishlist.includes(item.name);
+                const isSaved = wishlist.includes(item.wishlistName);
                 return (
                   <div key={item.slug} className="relative group/wish">
                     <button
@@ -461,7 +393,7 @@ export function CollectionCatalog() {
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        toggleWishlist(item.name);
+                        toggleWishlist(item.wishlistName);
                       }}
                       aria-label={isSaved ? `Remove ${item.name} from wishlist` : `Add ${item.name} to wishlist`}
                       className={`absolute top-3 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${

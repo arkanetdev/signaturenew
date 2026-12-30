@@ -1,6 +1,6 @@
 import { authorized } from '@/lib/session';
 import { NextRequest, NextResponse } from 'next/server';
-import { readServerProducts, writeServerProducts, deleteUnusedUploadFiles } from '@/lib/serverStorage';
+import { publicCatalogue, readServerProducts, writeServerProducts, deleteUnusedUploadFiles } from '@/lib/serverStorage';
 import { Product } from '@/data/products';
 
 export const dynamic = 'force-dynamic';
@@ -8,7 +8,7 @@ export const revalidate = 0;
 
 export async function GET() {
   try {
-    const products = await readServerProducts();
+    const products = await authorized() ? await readServerProducts() : (await publicCatalogue()).products;
     return NextResponse.json(
       { success: true, count: products.length, products },
       {
