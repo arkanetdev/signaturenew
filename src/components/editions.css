@@ -426,29 +426,6 @@
   }
 }
 
-.edition-film {
-  text-align: center;
-  padding: 48px 5%;
-  background: #faf8f4;
-}
-.sig-home .edition-film h2 {
-  font-size: clamp(24px, 3vw, 34px);
-  margin: 18px auto;
-}
-.sig-home .edition-film p {
-  margin: 0 auto 18px;
-  max-width: 48ch;
-}
-.edition-film .studio-film {
-  font:
-    400 12px Jost,
-    sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 15px 20px;
-  background: #292721;
-  color: white;
-}
 
 @media (max-width: 760px) {
   .sig-home #start.house-story > section[style*='grid'] {
@@ -523,4 +500,32 @@ img[src="/bottle/celi"] { rotate: -0.18deg; }
 .sig-home #collection .nav-merit-thumb img[src="/assets/discovery-set.webp"] {height:145%;max-height:none;top:-30%}
 @media(max-width:760px){
   .sig-home #collection .nav-merit-thumb {height:clamp(144px,41vw,200px)}
+}
+
+/* Keep small labels legible at narrow widths and browser zoom. */
+.sig-home #start small, .sig-home #start .nav-merit-sub,
+.sig-unified-footer .sig-footer-news-label, .sig-unified-footer h3 {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .13em;
+  font-weight: 400;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sig-home #start .nav-merit-sub, .sig-home #start.house-story small,
+.sig-unified-footer .sig-footer-news-label, .sig-unified-footer h3 { color:#655c50 }
+.sig-home #start.house-story p, .sig-home #start .stone-copy p, .house-profile {
+  font-weight:400;
+  color:#554f45;
+  overflow-wrap:anywhere;
+}
+.sig-home #start.house-story section > div {min-width:0}
+.sig-home #start.house-story h1 {text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .sig-home #start .nav-merit-sub {font-size:11px;letter-spacing:.07em}
+  .sig-home #start.house-story h1 {font-size:clamp(26px,8vw,36px)!important}
+  .sig-home #start .nav-merit-title {white-space:normal;line-height:1.35}
+}
+@media(max-height:540px) and (max-width:960px){
+  .sig-home #start #campaign {min-height:480px}
 }

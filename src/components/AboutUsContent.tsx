@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import {Viewer} from './Atelier';
 import './signature-home.css';
 
 export function AboutUsContent() {
@@ -129,7 +128,6 @@ export function AboutUsContent() {
           </div>
         </section>
 
-        <section className="edition-film"><small>In the design studio</small><h2>Inside the cap</h2><p>See the layers of our digital Jade model, from the stepped metal edges to the soft band at the centre.</p><Viewer craft label="The making of the 3D flacon"/></section>
         {/* 4. The Perfumer */}
         <section
           style={{

@@ -21,7 +21,7 @@ for(const path of routes){
   for (const m of html.matchAll(/<source [^>]*?src="(\/assets\/[^"]+\.mp4)"/g)) films.add(m[1]);
   for(const match of html.matchAll(/<img [^>]*?src="(\/[^"]+)"/g)) images.add(match[1]);
 }
-assert.equal(films.size,4);
+assert.deepEqual([...films].sort(), ['/assets/jade-1280.mp4', '/assets/jade-720.mp4']);
 for(const film of films){
   const r=await fetch(base+film,{method:'HEAD'});
   assert.equal(r.status,200,film);

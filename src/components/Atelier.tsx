@@ -10,10 +10,8 @@ export function Viewer({
   label,
   onPlay,
   gallery,
-  craft = false,
   select,
 }: {
-  craft?: boolean;
   gallery?: { src: string; label: string }[];
   select?: (i: number) => void;
   src?: string;
@@ -41,7 +39,7 @@ export function Viewer({
           video.current?.play().catch(() => {});
         }}
       >
-        {src ? '＋ Enlarge' : craft ? '▷ The making of the 3D flacon · 0:09' : '▷ Jade in motion · 0:09'}
+        {src ? '＋ Enlarge' : '▷ Jade in motion · 0:09'}
       </button>
       <dialog
         className="studio-view"
@@ -84,9 +82,9 @@ export function Viewer({
           <video ref={video} controls playsInline muted preload="none" aria-label={label}>
             <source
               media="(orientation: portrait)"
-              src={craft ? '/assets/craft-720.mp4' : '/assets/jade-720.mp4'}
+              src={'/assets/jade-720.mp4'}
             />
-            <source src={craft ? '/assets/craft-1280.mp4' : '/assets/jade-1280.mp4'} />
+            <source src={'/assets/jade-1280.mp4'} />
           </video>
         )}
       </dialog>
