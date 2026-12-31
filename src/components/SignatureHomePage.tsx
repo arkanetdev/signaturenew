@@ -142,7 +142,9 @@ export function SignatureHomePage({
   const visible = (slug: string) => products.some((p) => p.slug === slug);
   const pair = (slug: string) => {
     const item = products.find((p) => p.slug === slug);
-    return item && <BottlePair image={item.image} hoverImage={item.hoverImage} alt={item.name} />;
+    if (!item) return null;
+    const image = item.image === '/bottle/celi' ? '/bottle/celi?silhouette' : item.image;
+    return <BottlePair image={image} hoverImage={item.hoverImage} alt={item.name} />;
   };
   const enabled = (id: string) => categories.some((c) => c.id === id);
   const gems = products.filter(p => p.categoryId === 'gemstone');
@@ -157,23 +159,23 @@ export function SignatureHomePage({
   const CAMPAIGNS = campaigns.filter((c) => visible(getProductSlug(c.name)));
   const SPOTLIGHTS = editions.filter((c) => visible(c.href.split('/').pop()!));
   const router = useRouter();
-  const [paused, setPaused] = useState(false);
   const [slide, setSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState<number | null>(null);
-  const [spotIdx, setSpotIdx] = useState(0);
+  const editionsRef = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(true);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
-    if (paused) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (motion.matches) return;
-    if (!CAMPAIGNS.length) return;
+    if (CAMPAIGNS.length < 2) return;
     const timer = window.setTimeout(() => {
       setPrevSlide(slide);
       setSlide((s) => (s + 1) % CAMPAIGNS.length);
     }, 7500);
     return () => window.clearTimeout(timer);
-  }, [slide, paused, CAMPAIGNS.length]);
+  }, [slide, CAMPAIGNS.length]);
 
   useEffect(() => {
     if (window.location.hash === '#jade') router.replace('/collection/jade');
@@ -192,11 +194,21 @@ export function SignatureHomePage({
   };
 
   useEffect(() => {
-    if (paused || SPOTLIGHTS.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches)
-      return;
-    const timer = setInterval(() => setSpotIdx((i) => (i + 1) % SPOTLIGHTS.length), 7000);
-    return () => clearInterval(timer);
-  }, [paused, SPOTLIGHTS.length]);
+    const track = editionsRef.current;
+    if (!track) return;
+    const updateArrows = () => {
+      setAtStart(track.scrollLeft <= 1);
+      setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 1);
+    };
+    const observer = new ResizeObserver(updateArrows);
+    observer.observe(track);
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    updateArrows();
+    return () => {
+      observer.disconnect();
+      track.removeEventListener('scroll', updateArrows);
+    };
+  }, [SPOTLIGHTS.length]);
 
   const currentCampaign = CAMPAIGNS[slide];
 
@@ -230,6 +242,7 @@ export function SignatureHomePage({
                 <div
                   key={c.name}
                   data-campaign={c.name}
+                  data-day={c.day}
                   className={idx === slide ? 'live' : idx === prevSlide ? 'past' : ''}
                   aria-hidden={idx !== slide}
                 >
@@ -254,25 +267,20 @@ export function SignatureHomePage({
                       style={{ objectPosition: '50% ' + c.pos }}
                     />
                   </picture>
+                  {(idx === slide || idx === prevSlide) && (
+                    <div className="caption" inert={idx !== slide}>
+                      <small>{c.family}</small>
+                      <h1>{c.name}</h1>
+                      <p>{c.copy}</p>
+                      <button className="cta solid" onClick={() => openDetail(c.name)}>
+                        Discover {c.name}
+                      </button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
-            <div key={currentCampaign.name} className="caption">
-              <small>{currentCampaign.family}</small>
-              <h1>{currentCampaign.name}</h1>
-              <p>{currentCampaign.copy}</p>
-              <button className="cta solid" onClick={() => openDetail(currentCampaign.name)}>
-                Discover {currentCampaign.name}
-              </button>
-            </div>
             <div className="switches" role="group" aria-label="Choose a fragrance">
-              <button
-                className="campaign-play"
-                aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-                onClick={() => setPaused(!paused)}
-              >
-                {paused ? '▷' : 'Ⅱ'}
-              </button>
               {CAMPAIGNS.map((c, idx) => (
                 <button
                   key={c.name}
@@ -281,7 +289,6 @@ export function SignatureHomePage({
                   aria-current={idx === slide ? 'true' : undefined}
                   onClick={() => {
                     setPrevSlide(slide);
-                    setPaused(true);
                     setSlide(idx);
                   }}
                 />
@@ -306,11 +313,42 @@ export function SignatureHomePage({
             </article>
           </section>
         )}
-        <div className="house-selection" id="collection">
-          <small>Signature · Paris</small>
-          <h2>Explore the collections</h2>
-          <CollectionCards categories={categories} />
-        </div>
+        <main id="icons">
+          <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+            <defs>
+              <filter id="icon-set-shadow" colorInterpolationFilters="sRGB">
+                {/* Treat the entire carton as solid so its printing cannot cast shadows. */}
+                <feColorMatrix type="matrix" values="0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 0 0
+                  -4 -4 -4 11.72 0" result="bottles" />
+                <feFlood x="43%" y="24%" width="50%" height="53%" floodColor="black" result="carton" />
+                <feComposite in="carton" in2="bottles" operator="over" result="silhouette" />
+                <feGaussianBlur stdDeviation="5" />
+                <feOffset dx="4" dy="6" />
+                <feComposite in2="silhouette" operator="out" result="shadow" />
+                <feFlood floodColor="#482d19" floodOpacity=".22" />
+                <feComposite in2="shadow" operator="in" />
+                <feBlend in2="SourceGraphic" mode="multiply" />
+              </filter>
+            </defs>
+          </svg>
+          <div className="editions-heading">
+            <h2>Signature Icons</h2>
+            <Link href="/collection">View collection</Link>
+          </div>
+          <div className="grid">
+            {['Jade', 'Celi', 'Muse', 'Ambre']
+              .filter((x) => visible(getProductSlug(x)))
+              .map((item) => (
+                <button key={item} className="edition-tile" onClick={() => openDetail(item)}>
+                  {pair(getProductSlug(item))}
+                  <strong>{item}</strong>
+                  <span>Eau de Parfum</span>
+                </button>
+              ))}
+          </div>
+        </main>
 
         <section id="editions" className="sig-house-campaign">
           <img
@@ -333,25 +371,6 @@ export function SignatureHomePage({
           </div>
         </section>
 
-        <main id="icons">
-          <small>Selected fragrances</small>
-          <h2>Signature Icons</h2>
-          <div className="grid">
-            {['Jade', 'Celi', 'Muse', 'Ambre']
-              .filter((x) => visible(getProductSlug(x)))
-              .map((item) => (
-                <button key={item} onClick={() => openDetail(item)}>
-                  {pair(getProductSlug(item))}
-                  <h3>{item}</h3>
-                  <span>{products.find((p) => p.slug === getProductSlug(item))?.tagline}</span>
-                </button>
-              ))}
-          </div>
-          <Link className="cta" href="/collection">
-            Explore all fragrances
-          </Link>
-        </main>
-
         <div id="finder" className="house-visit sig-finder-banner">
           <img
             loading="lazy"
@@ -360,43 +379,65 @@ export function SignatureHomePage({
             className="sig-finder-bg"
           />
           <div className="sig-finder-inner">
-            <small>By scent</small>
-            <h2>Find your Signature</h2>
+            <h2>Find your signature scent</h2>
             <Link className="cta" href="/discover">
               Take the fragrance quiz
             </Link>
           </div>
         </div>
 
+        <div className="house-selection" id="collection">
+          <small>Signature · Paris</small>
+          <h2>Explore the collections</h2>
+          <CollectionCards categories={categories} />
+        </div>
+
         <GemstoneEdit gems={gems} campaign />
         {SPOTLIGHTS.length > 0 && (
-          <section id="editions-femme" className="sig-amouage-section">
-            <div className="sig-amouage-head">
-              <small>Signature · Paris</small>
-              <h2>Femme &amp; Homme</h2>
+          <section id="editions-femme" aria-labelledby="editions-title">
+            <div className="editions-heading">
+              <h2 id="editions-title">Femme &amp; Homme</h2>
+              <Link href="/collection?category=femme-homme">View collection</Link>
+              {([-1, 1] as const).map((direction) => (
+                <button
+                  key={direction}
+                  type="button"
+                  aria-label={direction < 0 ? 'Previous fragrance' : 'Next fragrance'}
+                  aria-controls="editions-track"
+                  disabled={direction < 0 ? atStart : atEnd}
+                  onClick={() => {
+                    const track = editionsRef.current;
+                    if (!track || track.children.length < 2) return;
+                    const step = track.children[1].getBoundingClientRect().left -
+                      track.children[0].getBoundingClientRect().left;
+                    track.scrollBy({ left: direction * step });
+                  }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d={direction < 0 ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'} stroke="currentColor" />
+                  </svg>
+                </button>
+              ))}
             </div>
-            <div className="sig-amouage-grid">
-              {SPOTLIGHTS.slice(0, 4).map((item) => {
+            <div id="editions-track" ref={editionsRef}>
+              {SPOTLIGHTS.map((item) => {
                 const slug = item.href.split('/').pop()!;
-                const prod = products.find((p) => p.slug === slug);
-                const relightMap: Record<string, string> = {
-                  'homme-limited-edition': '/assets/sig-relight-homme-limited.webp',
-                  'femme-ivory': '/assets/sig-relight-femme-ivory.webp',
-                  'femme-blush': '/assets/sig-relight-femme-blush.webp',
-                  'homme-silver': '/assets/sig-relight-homme-silver.webp',
-                };
+                const product = products.find((p) => p.slug === slug);
+                if (!product) return null;
                 return (
-                  <Link key={slug} href={item.href} className="sig-amouage-card">
-                    <div className="sig-amouage-stage">
-                      <img
-                        loading="lazy"
-                        src={relightMap[slug] || prod?.image || item.img}
-                        alt={item.title}
-                        className="sig-amouage-bottle"
-                      />
-                    </div>
-                    <strong className="sig-amouage-name">{item.title}</strong>
-                    <span className="sig-amouage-sub">{item.word} · Eau de Parfum</span>
+                  <Link key={slug} href={item.href} className="edition-tile">
+                    <span className="edition-photo-box">
+                      <img loading="lazy" src={product.image} alt="" />
+                      {product.hoverImage && (
+                        <span className="edition-box" data-product={slug}>
+                          <img loading="lazy" src={product.hoverImage} alt="" className="edition-backdrop" />
+                          <img loading="lazy" src={product.hoverImage} alt="" className="edition-coffret" />
+                        </span>
+                      )}
+                      <span className="edition-plus" aria-hidden="true">+</span>
+                    </span>
+                    <strong>{item.title}</strong>
+                    <span>{product.size || 'Eau de Parfum'}</span>
                   </Link>
                 );
               })}

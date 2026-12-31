@@ -289,7 +289,7 @@
 
 .sig-home .frames,
 .sig-home .frames img,
-.sig-home #campaign:after {
+.sig-home #campaign .frames > div::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -315,7 +315,7 @@
 .sig-home .frames .live {
   opacity: 1;
   z-index: 2;
-  transition: opacity 0.85s ease;
+  pointer-events: auto;
 }
 
 .sig-home .frames .past {
@@ -324,33 +324,45 @@
   transition: none;
 }
 
-.sig-home .frames .live img,
-.sig-home .frames .past img {
-  animation: sig-drift 6s linear forwards;
-}
-
-@keyframes sig-drift {
-  to {
-    transform: scale(1.032);
+/* Keep the outgoing photo opaque beneath the incoming frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .sig-home .frames .live {
+    transition: opacity 1.6s cubic-bezier(.42, 0, .18, 1);
+  }
+  .sig-home .frames .past .caption {
+    opacity: 0;
+    transition: opacity .4s ease-out;
+  }
+  .sig-home .frames:has(.past) .live .caption {
+    animation: campaign-caption-in 1s .38s ease-out both;
+  }
+  @keyframes campaign-caption-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-.sig-home #campaign.still img {
-  animation-play-state: paused;
+.sig-home .frames .past {
+  pointer-events: none;
 }
 
-.sig-home #campaign:after {
+.sig-home #campaign .frames > div::after {
   content: '';
   pointer-events: none;
   background: linear-gradient(90deg, #1d0f0780, transparent 48%);
   z-index: 2;
 }
 
-.sig-home #campaign.day {
+.sig-home #campaign .frames > div {
+  color: white;
+}
+
+.sig-home #campaign.day,
+.sig-home #campaign .frames > div[data-day="true"] {
   color: #191611;
 }
 
-.sig-home #campaign.day:after {
+.sig-home #campaign .frames > div[data-day="true"]::after {
   background: linear-gradient(90deg, #fff7, transparent 47%);
 }
 
@@ -417,7 +429,7 @@
   color: white;
 }
 
-.sig-home #campaign:not(.day) .cta {
+.sig-home #campaign [data-day="false"] .cta {
   background: white;
   color: #211b15;
 }
@@ -1292,16 +1304,17 @@
     color: white;
   }
 
-  .sig-home #campaign.day {
+  .sig-home #campaign.day,
+  .sig-home #campaign .frames > div[data-day="true"] {
     color: white;
   }
 
-  .sig-home #campaign.day:after,
-  .sig-home #campaign:after {
+  .sig-home #campaign .frames > div[data-day="true"]::after,
+  .sig-home #campaign .frames > div::after {
     background: linear-gradient(transparent 65%, #100a04bc);
   }
 
-  .sig-home #campaign.day .cta {
+  .sig-home #campaign [data-day="true"] .cta {
     background: white;
     color: #211b15;
   }
@@ -3572,47 +3585,6 @@ details.house-guide.gem-quiz {padding:28px 0}
   }
 }
 
-/* Dark Obsidian Right Panel for The Lights Collection */
-.sig-home #lights-edit.band {
-  align-items: stretch;
-  gap: 0;
-  background: #141311;
-}
-
-.sig-home #lights-edit.band img {
-  height: 100%;
-  max-height: none;
-  object-fit: cover;
-}
-
-.sig-home #lights-edit.band article {
-  background: #141311;
-  color: #f5efe6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 56px 8%;
-}
-
-.sig-home #lights-edit.band article small {
-  color: #c9a96e;
-}
-
-.sig-home #lights-edit.band article h2 {
-  color: #f5efe6;
-}
-
-.sig-home #lights-edit.band article .cta {
-  color: #f5efe6;
-  border-bottom-color: rgba(245, 239, 230, 0.7);
-}
-
-.sig-home #lights-edit.band article .cta:hover {
-  color: #c9a96e;
-  border-bottom-color: #c9a96e;
-}
-
 /* Signature at Home 5-Vessel Gallery Shelf */
 .sig-home #start > section#home.sig-diff-shelf-section {
   background: #ffffff;
@@ -3744,48 +3716,7 @@ details.house-guide.gem-quiz {padding:28px 0}
   }
 }
 
-/* Dark Obsidian Right Panel for The Lights Collection */
-.sig-home #lights-edit.band {
-  align-items: stretch;
-  gap: 0;
-  background: #141311;
-}
-
-.sig-home #lights-edit.band img {
-  height: 100%;
-  max-height: none;
-  object-fit: cover;
-}
-
-.sig-home #lights-edit.band article {
-  background: #141311;
-  color: #f5efe6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 56px 8%;
-}
-
-.sig-home #lights-edit.band article small {
-  color: #c9a96e;
-}
-
-.sig-home #lights-edit.band article h2 {
-  color: #f5efe6;
-}
-
-.sig-home #lights-edit.band article .cta {
-  color: #f5efe6;
-  border-bottom-color: rgba(245, 239, 230, 0.7);
-}
-
-.sig-home #lights-edit.band article .cta:hover {
-  color: #c9a96e;
-  border-bottom-color: #c9a96e;
-}
-
-/* Flush Full-Height Match for Lights Collection Panel */
+/* Lights Collection */
 .sig-home #start > section#lights-edit.band {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3793,7 +3724,7 @@ details.house-guide.gem-quiz {padding:28px 0}
   gap: 0;
   padding: 0;
   margin: 0;
-  background: #141311;
+  background: #efecf1;
 }
 
 .sig-home #start > section#lights-edit.band img {
@@ -3809,12 +3740,45 @@ details.house-guide.gem-quiz {padding:28px 0}
   height: 100%;
   width: 100%;
   margin: 0;
-  background: #141311;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Fill the copy area with the clear studio backdrop above the bottle caps. */
+  background: #efecf1 url('/assets/lights-white-square.webp') right top / 160% 450% no-repeat;
+  color: #241f23;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 48px 8%;
+}
+
+
+.sig-home #lights-edit.band article h2,
+.sig-home #lights-edit.band article .cta {
+  color: #241f23;
+}
+
+.sig-home #lights-edit.band article small,
+.sig-home #lights-edit.band article .cta:hover {
+  color: #79552d;
+}
+
+/* Continue the outer edge along the angle of the red reflection. */
+@media (min-width: 721px) {
+  .sig-home #lights-edit.band article::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 -100%;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/assets/lights-white-square.webp') center / cover no-repeat;
+    transform: skewY(47deg) scaleX(-12);
+    transform-origin: right;
+    mask-image: linear-gradient(to left, black, transparent 1.5%),
+      linear-gradient(transparent 20%, black 65%);
+    mask-composite: intersect;
+  }
 }
 
 @media (max-width: 720px) {
@@ -3990,17 +3954,11 @@ details.house-guide.gem-quiz {padding:28px 0}
 .sig-home .sig-finder-inner {
   position: relative;
   z-index: 2;
-  max-width: 560px;
-}
-
-.sig-home .sig-finder-inner small {
-  display: block;
-  color: #6b5e4c;
-  letter-spacing: 2.6px;
-  margin-bottom: 10px;
+  max-width: 760px;
 }
 
 .sig-home .sig-finder-inner h2 {
+  text-wrap: balance;
   color: #292721;
   margin: 0 0 22px;
 }
@@ -4033,321 +3991,227 @@ details.house-guide.gem-quiz {padding:28px 0}
   opacity: 1 !important;
 }
 
-/* Amouage-Inspired Hairline Gallery for Femme & Homme */
-.sig-home #start > section#editions-femme.sig-amouage-section {
-  background-color: #f2ede2;
-  background-image: url('/assets/amouage-plaster-bg.jpg');
-  background-size: 620px 620px;
-  background-repeat: repeat;
-  padding: 56px 0 0;
+/* Shared image dimensions for Signature Icons and Femme & Homme. */
+.sig-home #start > :is(#icons, #editions-femme) {
+  --gallery-gap: clamp(12px, 1.2vw, 24px);
+  --tile-width: calc((100% - 3 * var(--gallery-gap)) / 4);
+  padding-inline: 2.7vw !important;
+}
+#icons .grid {
+  grid-template-columns: repeat(4, var(--tile-width));
+  column-gap: var(--gallery-gap);
+  justify-content: center;
+}
+.sig-home #start > :is(main#icons, section#editions-femme) {
+  background: #f4f0e8;
+  color: #211e1a;
+  padding-block: clamp(32px, 3.5vw, 68px) !important;
   margin: 0;
-  border-top: 1px solid rgba(41, 39, 33, 0.16);
-  border-bottom: 1px solid rgba(41, 39, 33, 0.16);
-  text-align: center;
+  max-width: none;
+  text-align: left;
+  scroll-margin-top: 88px;
 }
-
-.sig-home .sig-amouage-head {
-  padding: 0 5vw 40px;
+:is(#icons, #editions-femme) .editions-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: clamp(20px, 2.6vw, 42px);
 }
-
-.sig-home .sig-amouage-head small {
-  display: block;
-  color: #6b6254;
-  letter-spacing: 2.6px;
-  margin-bottom: 8px;
+.sig-home :is(#icons, #editions-femme) h2 {
+  margin: 0 auto 0 0;
+  font-size: clamp(24px, 2.55vw, 44px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .015em;
 }
-
-.sig-home .sig-amouage-head h2 {
-  margin: 0;
-  color: #1f1c18;
+:is(#icons, #editions-femme) .editions-heading a {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  position: relative;
+  margin-right: 20px;
+  padding-block: 4px;
 }
-
-.sig-home .sig-amouage-grid {
+:is(#icons, #editions-femme) .editions-heading a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  opacity: 0;
+}
+:is(#icons, #editions-femme) .editions-heading a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(#icons, #editions-femme) .editions-heading a::after {
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
+  }
+}
+:is(#icons, #editions-femme) .editions-heading button {
+  width: 42px;
+  height: 44px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid rgba(41, 39, 33, 0.18);
+  place-items: center;
 }
-
-.sig-home .sig-amouage-card {
+:is(#icons, #editions-femme) .editions-heading button:disabled { opacity: .32; cursor: default; }
+#editions-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--tile-width);
+  gap: var(--gallery-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+:is(#icons, #editions-track) .edition-tile {
+  min-width: 0;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 46px 28px 36px;
-  border-right: 1px solid rgba(41, 39, 33, 0.18);
-  border-bottom: 1px solid rgba(41, 39, 33, 0.18);
-  background: transparent;
-  text-decoration: none !important;
-  color: #1f1c18;
-  transition: background-color 0.25s ease;
-}
-
-.sig-home .sig-amouage-card:nth-child(3n) {
-  border-right: 0;
-}
-
-.sig-home .sig-amouage-card:nth-last-child(-n+3) {
-  border-bottom: 0;
-}
-
-.sig-home .sig-amouage-card:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.sig-home .sig-amouage-stage {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: 290px;
-  width: 100%;
-  margin-bottom: 30px;
-}
-
-.sig-home .sig-amouage-bottle {
-  max-height: 270px;
-  width: auto;
-  max-width: 85%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  /* Amouage-inspired directional soft cast studio shadow falling down-right */
-  filter:
-    drop-shadow(18px 26px 18px rgba(54, 42, 28, 0.22))
-    drop-shadow(6px 10px 7px rgba(54, 42, 28, 0.14));
-  transform: none;
-  transition: none;
-}
-
-.sig-home .sig-amouage-name {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .055em;
   text-transform: uppercase;
-  color: #1f1c18;
-  margin-bottom: 6px;
 }
-
-.sig-home .sig-amouage-sub {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 1px;
-  color: #6b6254;
-}
-
-@media (max-width: 960px) {
-  .sig-home .sig-amouage-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .sig-home .sig-amouage-card:nth-child(3n) {
-    border-right: 1px solid rgba(41, 39, 33, 0.18);
-  }
-  .sig-home .sig-amouage-card:nth-child(2n) {
-    border-right: 0;
-  }
-  .sig-home .sig-amouage-card:nth-last-child(-n+3) {
-    border-bottom: 1px solid rgba(41, 39, 33, 0.18);
-  }
-  .sig-home .sig-amouage-card:nth-last-child(-n+2) {
-    border-bottom: 0;
-  }
-}
-
-@media (max-width: 560px) {
-  .sig-home .sig-amouage-grid {
-    grid-template-columns: 1fr;
-  }
-  .sig-home .sig-amouage-card {
-    border-right: 0 !important;
-    border-bottom: 1px solid rgba(41, 39, 33, 0.18) !important;
-  }
-  .sig-home .sig-amouage-card:last-child {
-    border-bottom: 0 !important;
-  }
-}
-
-/* Exact Amouage Flush Full-Bleed Grid + Swatch #eee7d8 Plaster Texture */
-.sig-home #start > section#editions-femme.sig-amouage-section {
-  background: #fcfbf9;
-  background-image: none;
-  padding: 56px 0 0 !important;
-  margin: 0 !important;
-  border: 0;
-  width: 100%;
-  max-width: none;
-}
-
-.sig-home #editions-femme .sig-amouage-head {
-  padding: 0 4vw 36px;
-  margin: 0;
-  background: #fcfbf9;
-}
-
-.sig-home #editions-femme .sig-amouage-grid {
-  width: 100%;
-  margin: 0;
+:is(#icons, #editions-track) .edition-tile strong { font-weight: 500; }
+#icons .editions-heading a { margin-right: 0; }
+#icons .grid .edition-tile {
   padding: 0;
-  gap: 0;
+  text-align: left;
+}
+#icons .grid .edition-tile .bottle-pair { margin-bottom: 10px; }
+#icons .grid .edition-tile > span:last-child {
+  padding: 0;
+  line-height: inherit;
+}
+:is(#icons, #editions-track) .edition-tile > span:last-child {
+  color: #625849;
+  font-size: 11px;
+  margin-top: auto;
+}
+.edition-photo-box {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+/* Preserve the plaster grain while tinting both galleries with the header ivory. */
+.edition-photo-box,
+#icons .grid .bottle-pair {
+  background-color: #fdfcfa;
+  background-image: linear-gradient(#fdfcfaa6, #fdfcfaa6), url('/assets/amouage-plaster-ref.jpg');
+  background-size: cover, 680px 680px;
+  background-position: center;
+  background-blend-mode: normal, luminosity;
+}
+
+#icons .grid .bottle-pair {
+  overflow: hidden;
+}
+.sig-home #start #icons .grid .bottle-pair > img:first-child,
+#editions-track .edition-photo-box > img {
+  padding: 16% 10%;
+  filter: drop-shadow(12px 14px 10px #482d193d);
+}
+.sig-home #start #icons .grid .bottle-pair > img + img {
+  object-fit: cover;
+  filter: url("#icon-set-shadow");
+  mix-blend-mode: multiply;
+  transform: scale(1.035);
+}
+#icons .grid .bottle-pair:has(img + img)::after {
+  content: "+" / "";
+  padding: 0;
+}
+#icons .grid .bottle-pair img[src="/bottle/celi?silhouette"] {
+  mix-blend-mode: multiply;
+}
+#editions-track img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Extend the satin behind each cutout without cropping the bottle. */
+#editions-track .edition-box {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  --framing: translateY(-3%) scale(1.22);
+}
+#editions-track .edition-box[data-product="homme-noir"] {
+  --framing: translate(-7%, -8%) scale(1.42);
+}
+#editions-track .edition-box[data-product="femme-ivory"] {
+  --framing: translate(-8%, -13%) scale(1.55);
+}
+#editions-track .edition-box[data-product="femme-blush"] {
+  --framing: translate(-6%, -6%) scale(1.48);
+}
+#editions-track .edition-backdrop {
+  padding: 0;
+  object-fit: cover;
+  transform: scale(2.5);
+  filter: blur(8px);
+}
+#editions-track .edition-coffret {
+  padding: 0;
+  filter: none;
+  transform: var(--framing);
+}
+#icons .grid .bottle-pair::after,
+.edition-plus {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background-color: #eee7d8;
-  background-image: url('/assets/amouage-plaster-bg.jpg');
-  background-size: 640px 640px;
-  background-repeat: repeat;
-  border-top: 1px solid #3a3530;
-  border-bottom: 1px solid #3a3530;
+  place-items: center;
+  background: #171411;
+  color: white;
+  font: 300 26px/1 Jost, sans-serif;
+  border-radius: 7px;
+  opacity: 0;
 }
-
-.sig-home #editions-femme .sig-amouage-card {
-  margin: 0;
-  padding: 52px 28px 40px;
-  background: transparent;
-  border-right: 1px solid #3a3530;
-  border-bottom: 1px solid #3a3530;
+@media (hover: hover) {
+  #icons .grid button:hover .bottle-pair::after { opacity: 1; }
 }
-
-.sig-home #editions-femme .sig-amouage-card:nth-child(3n) {
-  border-right: 0;
+#editions-track a:focus-visible { outline: 1px solid currentColor; outline-offset: -1px; }
+#icons .grid button:focus-visible .bottle-pair::after,
+#editions-track a:is(:hover, :focus-visible) .edition-plus { opacity: 1; }
+#editions-track a:not(:hover, :focus-visible) img:has(+ .edition-box),
+#editions-track a:is(:hover, :focus-visible) .edition-box { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #editions-track { scroll-behavior: smooth; }
+  #icons .grid .bottle-pair::after,
+  .sig-home #start #icons .grid .bottle-pair > img,
+  #editions-track img, #editions-track .edition-box, .edition-plus { transition: opacity .45s ease; }
 }
-
-.sig-home #editions-femme .sig-amouage-card:nth-last-child(-n+3) {
-  border-bottom: 0;
-}
-
-.sig-home #editions-femme .sig-amouage-bottle {
-  filter:
-    drop-shadow(18px 24px 18px rgba(48, 38, 26, 0.24))
-    drop-shadow(6px 9px 7px rgba(48, 38, 26, 0.14));
-}
-
 @media (max-width: 960px) {
-  .sig-home #editions-femme .sig-amouage-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .sig-home #start > :is(#icons, #editions-femme) {
+    --tile-width: calc((100% - 2 * var(--gallery-gap)) / 3);
   }
-  .sig-home #editions-femme .sig-amouage-card:nth-child(3n) {
-    border-right: 1px solid #3a3530;
+  #icons .grid { grid-template-columns: repeat(2, var(--tile-width)); }
+}
+@media (max-width: 680px) {
+  .sig-home #start > :is(#icons, #editions-femme) {
+    --tile-width: calc((100% - var(--gallery-gap)) / 2);
+    padding-inline: 5vw !important;
   }
-  .sig-home #editions-femme .sig-amouage-card:nth-child(2n) {
-    border-right: 0;
-  }
-  .sig-home #editions-femme .sig-amouage-card:nth-last-child(-n+3) {
-    border-bottom: 1px solid #3a3530;
-  }
-  .sig-home #editions-femme .sig-amouage-card:nth-last-child(-n+2) {
-    border-bottom: 0;
-  }
-}
-
-@media (max-width: 560px) {
-  .sig-home #editions-femme .sig-amouage-grid {
-    grid-template-columns: 1fr;
-  }
-  .sig-home #editions-femme .sig-amouage-card {
-    border-right: 0 !important;
-    border-bottom: 1px solid #3a3530 !important;
-  }
-  .sig-home #editions-femme .sig-amouage-card:last-child {
-    border-bottom: 0 !important;
-  }
-}
-
-/* Exact 4-Column Single-Row Amouage Layout + True Transparent Bottle Shadow */
-.sig-home #editions-femme .sig-amouage-grid {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.sig-home #editions-femme .sig-amouage-card {
-  padding: 58px 24px 44px;
-  border-bottom: 0 !important;
-  border-right: 1px solid #3a3530 !important;
-}
-
-.sig-home #editions-femme .sig-amouage-card:last-child {
-  border-right: 0 !important;
-}
-
-.sig-home #editions-femme .sig-amouage-stage {
-  height: 310px;
-  margin-bottom: 32px;
-}
-
-.sig-home #editions-femme .sig-amouage-bottle {
-  max-height: 290px;
-  mix-blend-mode: normal !important;
-  /* Crisp authentic Amouage diagonal right-down cast shadow on plaster wall */
-  filter:
-    drop-shadow(26px 32px 24px rgba(58, 46, 32, 0.24))
-    drop-shadow(10px 14px 10px rgba(58, 46, 32, 0.14)) !important;
-}
-
-@media (max-width: 960px) {
-  .sig-home #editions-femme .sig-amouage-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .sig-home #editions-femme .sig-amouage-card:nth-child(2n) {
-    border-right: 0 !important;
-  }
-  .sig-home #editions-femme .sig-amouage-card:nth-child(-n+2) {
-    border-bottom: 1px solid #3a3530 !important;
-  }
-}
-
-@media (max-width: 560px) {
-  .sig-home #editions-femme .sig-amouage-grid {
-    grid-template-columns: 1fr;
-  }
-  .sig-home #editions-femme .sig-amouage-card {
-    border-right: 0 !important;
-    border-bottom: 1px solid #3a3530 !important;
-  }
-  .sig-home #editions-femme .sig-amouage-card:last-child {
-    border-bottom: 0 !important;
-  }
-}
-
-/* Remove Section Margins, Lighten Plaster (#f5f0e8), Add Subtle Bottle Hover */
-.sig-home #start > section#editions-femme.sig-amouage-section {
-  margin: 0 !important;
-  padding: 0 !important;
-  background: #f5f0e8;
-}
-
-.sig-home #editions-femme .sig-amouage-head {
-  padding: 40px 4vw 28px;
-  background: #fcfbf9;
-}
-
-.sig-home #editions-femme .sig-amouage-grid {
-  background-color: #f5f0e8;
-  background-image: url('/assets/amouage-plaster-bg.jpg');
-  border-top: 1px solid rgba(58, 53, 48, 0.45);
-  border-bottom: 1px solid rgba(58, 53, 48, 0.45);
-}
-
-.sig-home #editions-femme .sig-amouage-card {
-  border-right-color: rgba(58, 53, 48, 0.45) !important;
-  transition: background-color 0.3s ease;
-}
-
-.sig-home #editions-femme .sig-amouage-card:hover {
-  background: rgba(255, 255, 255, 0.32);
-}
-
-.sig-home #editions-femme .sig-amouage-bottle {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease !important;
-}
-
-.sig-home #editions-femme .sig-amouage-card:hover .sig-amouage-bottle {
-  transform: translateY(-8px) scale(1.035) !important;
-  filter:
-    drop-shadow(30px 40px 28px rgba(58, 46, 32, 0.26))
-    drop-shadow(12px 18px 12px rgba(58, 46, 32, 0.14)) !important;
-}
-
-.sig-home #editions-femme .sig-amouage-name {
-  transition: color 0.25s ease;
-}
-
-.sig-home #editions-femme .sig-amouage-card:hover .sig-amouage-name {
-  color: #7b6037;
+  :is(#icons, #editions-femme) .editions-heading { display: grid; grid-template-columns: 1fr auto auto; }
+  :is(#icons, #editions-femme) .editions-heading a { grid-row: 2; justify-self: start; font-size: 10px; }
+  :is(#icons, #editions-femme) .editions-heading button { width: 36px; }
+  .sig-home :is(#icons, #editions-femme) h2 { font-size: clamp(19px, 5.6vw, 27px); }
+  :is(#icons, #editions-track) .edition-tile { font-size: 11px; }
+  #icons .grid .bottle-pair::after,
+  .edition-plus { width: 30px; height: 30px; font-size: 20px; }
 }
 
 /* Lighter Shade of Reference Brand Color (#f7f4ee) for Menu Bar */
@@ -4567,41 +4431,6 @@ header.house-bar img[alt*="Signature"] {
   border-top: 0;
 }
 
-/* Match Exact Amouage Reference Card Height & Bottle Scale */
-.sig-home #editions-femme .sig-amouage-card {
-  min-height: clamp(560px, 44vw, 660px);
-  padding: 84px 24px 54px;
-  justify-content: flex-end;
-}
-
-.sig-home #editions-femme .sig-amouage-stage {
-  height: clamp(360px, 28vw, 430px);
-  margin-bottom: 42px;
-}
-
-.sig-home #editions-femme .sig-amouage-bottle {
-  max-height: clamp(340px, 27vw, 415px);
-}
-
-.sig-home #editions-femme .sig-amouage-name {
-  font-size: 14px;
-  letter-spacing: 2.2px;
-  margin-bottom: 8px;
-}
-
-@media (max-width: 960px) {
-  .sig-home #editions-femme .sig-amouage-card {
-    min-height: 440px;
-    padding: 56px 20px 36px;
-  }
-  .sig-home #editions-femme .sig-amouage-stage {
-    height: 290px;
-    margin-bottom: 24px;
-  }
-  .sig-home #editions-femme .sig-amouage-bottle {
-    max-height: 270px;
-  }
-}
 
 /* Eliminate Hairline White Gap Under Sticky Header */
 header.house-bar {
@@ -4609,18 +4438,10 @@ header.house-bar {
   box-shadow: 0 1px 0 rgba(58, 53, 48, 0.12);
 }
 
-.sig-home #editions-femme .sig-amouage-head {
-  background: #f5f0e8;
-}
-
 /* Merge Header & Gallery Lines Seamlessly (Hide Dividing Line) */
 header.house-bar {
   border-bottom: 0 !important;
   box-shadow: none !important;
-}
-
-.sig-home #editions-femme .sig-amouage-grid {
-  border-top: 0 !important;
 }
 
 /* Equal 50/50 Full-Bleed Editorial Poster Design for Home & Discovery */
@@ -4884,55 +4705,6 @@ html[data-nav-tone='dark'] header.house-bar img[alt*="Signature"] {
   filter: brightness(0) invert(1) !important;
 }
 
-/* Single Crisp Separation Line + Amouage-Matched Relight Plaster for Femme & Homme */
-.sig-home #start > section#editions-femme.sig-amouage-section {
-  background-color: #f4f0e8 !important;
-  background-image: none !important;
-}
-
-.sig-home #editions-femme .sig-amouage-head {
-  background-color: #f4f0e8 !important;
-  background-image: none !important;
-}
-
-.sig-home #editions-femme .sig-amouage-grid {
-  border-top: 1px solid rgba(58, 53, 48, 0.45) !important;
-  background-color: #eee1d8 !important;
-  background-image: url('/assets/amouage-plaster-ref.jpg') !important;
-  background-size: 680px 680px !important;
-  background-repeat: repeat !important;
-}
-
-.sig-home #editions-femme .sig-amouage-card {
-  background: transparent !important;
-  border-right: 1px solid rgba(58, 53, 48, 0.35) !important;
-}
-
-.sig-home #editions-femme .sig-amouage-card:last-child {
-  border-right: 0 !important;
-}
-
-.sig-home #editions-femme .sig-amouage-card:hover {
-  background: rgba(255, 250, 245, 0.16) !important;
-}
-
-.sig-home #editions-femme .sig-amouage-stage {
-  height: clamp(390px, 31vw, 480px) !important;
-  margin-bottom: 28px !important;
-}
-
-.sig-home #editions-femme .sig-amouage-bottle {
-  max-height: clamp(380px, 30vw, 470px) !important;
-  max-width: 96% !important;
-  mix-blend-mode: normal !important;
-  filter: none !important;
-  transform: translateX(12px);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
-.sig-home #editions-femme .sig-amouage-card:hover .sig-amouage-bottle {
-  transform: translateX(12px) translateY(-8px) scale(1.025) !important;
-}
 
 /* Universal Steady Menu Bar Color (Airy Light Ivory-White #fdfcfa) */
 header.house-bar,

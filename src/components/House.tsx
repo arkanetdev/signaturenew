@@ -298,7 +298,7 @@ export function House({
           </button>
           <nav className="house-primary" aria-label="Main">
             {(['Collections', 'Discover', 'The Maison'] as const).map((label) => (
-              <div key={label} className="house-group">
+              <div key={label} className="house-group" data-menu={label}>
                 <button
                   aria-expanded={panel === label}
                   aria-controls={panel === label ? 'house-panel' : undefined}
@@ -326,7 +326,10 @@ export function House({
                     ) : label === 'Discover' ? (
                       <>
                         {discover}
-                        {finder}
+                        <div className="house-scent-column">
+                          <h3>By scent</h3>
+                          {finder}
+                        </div>
                       </>
                     ) : (
                       maison
@@ -423,8 +426,14 @@ export function House({
             {panel === 'Menu' ? (
               <>
                 {collections}
-                {discover}
-                {maison}
+                <nav className="house-menu-section" aria-label="Discover">
+                  <h3>Discover</h3>
+                  {discover}
+                </nav>
+                <nav className="house-menu-section" aria-label="The Maison">
+                  <h3>The Maison</h3>
+                  {maison}
+                </nav>
               </>
             ) : (
               <>
