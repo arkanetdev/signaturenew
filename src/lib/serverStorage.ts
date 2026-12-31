@@ -277,8 +277,11 @@ export async function publicCatalogue() {
     .sort((a,b) => (a.order ?? 999) - (b.order ?? 999));
   const products = records.filter(p => p.status === 'Active' && categories.some(c => c.id === p.categoryId));
   const display = products.map(p=>{
-    if (p.image==='/assets/celi-mini-box.webp'||p.image==='/assets/discovery-set.webp'||/^\/assets\/(jade|diamond|chamonix|st-tropez|cote-d-azur)-diffuser\.webp$/.test(p.image))
+    if (p.image === '/assets/celi-mini-box.webp')
       return {...p,image:'/bottle/'+p.slug,hoverImage:p.image};
+    // Keep the reeds and the full discovery coffret visible on catalogue cards.
+    if ((p.categoryId === 'home-fragrances' || p.slug === 'discovery-set') && p.image === '/assets/'+p.slug+'.webp')
+      return {...p,hoverImage:undefined};
     if(p.image.endsWith('-duo-transparent.webp')&&p.hoverImage?.endsWith('-duo-main.webp'))
       return {...p,hoverImage:'/assets/'+p.slug+'-mini-box.webp'};
     return p;

@@ -42,8 +42,9 @@ export function ProductDetail({
   const url = elixirUrl(p.slug);
   const isSet = p.slug.endsWith('-set');
   const isDiffuser = p.slug.endsWith('-diffuser');
-  const bottleImage = p.image;
-  const boxImage = p.hoverImage !== p.image ? p.hoverImage : null;
+  const packFirst = (isDiffuser || p.slug === 'discovery-set') && p.image === '/assets/' + p.slug + '.webp';
+  const bottleImage = packFirst ? '/bottle/' + p.slug : p.image;
+  const boxImage = packFirst ? p.image : p.hoverImage !== p.image ? p.hoverImage : null;
   const campaigns: Record<string, string> = {
     jade: 'jade-sunset.png',
     muse: 'muse-duo.webp',
