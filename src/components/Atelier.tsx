@@ -116,7 +116,7 @@ export function Stones({ products }: { products: Product[] }) {
         </div>
         <div aria-live="polite" key={p.slug} className="stone-copy">
           <strong>{p.tagline}</strong>
-          <p>{p.gemstoneHistory?.split(/(?<=\.) /)[0] || p.story}</p>
+          <p>{p.gemstoneHistory || p.story}</p>
           <small>
             {[p.notes?.top?.[0], p.notes?.heart?.[0], p.notes?.base?.[0]].filter(Boolean).join(' · ')}
           </small>

@@ -50,11 +50,11 @@ export function BlogArticlesGridSection() {
                 className="relative w-full aspect-[16/11] bg-[#f5f5f5] rounded-[8px] overflow-hidden mb-3.5 sm:mb-4 block"
               >
                 <Image
-                  src={article.image || article.heroImage || '/roseimage.webp'}
+                  src={(article.image || article.heroImage || '/roseimage.webp') === '/Signature/aura-travel-refill-studio.webp' ? '/images/products/aura-duo-transparent.webp' : (article.image || article.heroImage || '/roseimage.webp')}
                   alt={article.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  className={(article.image || article.heroImage || '/roseimage.webp') === '/Signature/aura-travel-refill-studio.webp' ? "blog-flacon" : "object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"}
                 />
               </Link>
 

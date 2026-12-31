@@ -3,7 +3,6 @@
 import React from 'react';
 import { CommonHeroSection } from './common/CommonHeroSection';
 import { BlogArticlesGridSection } from './blog/BlogArticlesGridSection';
-import { BrandPillarsBar } from './BrandPillarsBar';
 
 export function BlogContent() {
   return (
@@ -24,8 +23,6 @@ export function BlogContent() {
       {/* 2. Main 2-Column Articles Feed & Sidebar Section */}
       <BlogArticlesGridSection />
 
-      {/* 3. Brand Trust Pillars Strip (Clean project gray #fafafa with no borders) */}
-      <BrandPillarsBar bgColor="bg-[#f6f5f3]" />
     </div>
   );
 }

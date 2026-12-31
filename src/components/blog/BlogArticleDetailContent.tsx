@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ALL_ARTICLES_DATA, ArticleData } from '@/data/blogArticles';
 import { getStoredArticleBySlug, getStoredArticles, syncArticlesWithServer } from '@/lib/blogStorage';
-import { BrandPillarsBar } from '../BrandPillarsBar';
 
 interface BlogArticleDetailContentProps {
   slug: string;
@@ -102,12 +101,12 @@ export function BlogArticleDetailContent({ slug }: BlogArticleDetailContentProps
         {/* 2. FULL-WIDTH HERO IMAGE BANNER (Old height aspect ratio preserved) */}
         <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] md:aspect-[2/1] rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#f5f5f5] mb-12 sm:mb-16 shadow-[0_4px_25px_rgba(0,0,0,0.04)]">
           <Image
-            src={article.heroImage || article.image}
+            src={(article.heroImage || article.image) === '/Signature/aura-travel-refill-studio.webp' ? '/images/products/aura-duo-transparent.webp' : (article.heroImage || article.image)}
             alt={article.title}
             fill
             priority
             sizes="(max-width: 1600px) 100vw, 1580px"
-            className="object-cover object-center"
+            className={(article.heroImage || article.image) === '/Signature/aura-travel-refill-studio.webp' ? "blog-flacon" : "object-cover object-center"}
           />
         </div>
 
@@ -342,10 +341,6 @@ export function BlogArticleDetailContent({ slug }: BlogArticleDetailContentProps
 
       </div>
 
-      {/* 5. BRAND TRUST STRIP */}
-      <div className="mt-20">
-        <BrandPillarsBar bgColor="bg-[#f6f5f3]" />
-      </div>
 
     </div>
   );

@@ -457,3 +457,19 @@
     padding: 40px 6% !important;
   }
 }
+
+/* Keep the homepage on one continuous surface, including image wrappers. */
+.sig-home #start.signature-front,
+.sig-home #start.signature-front > :is(section, main, div):nth-child(n):not(#campaign),
+.sig-home #start.signature-front .stone-view,
+.sig-home #start.signature-front .stone-view .bottle-pair,
+.sig-home #start.signature-front #icons .grid button {
+  background: #fff;
+  border-color: transparent;
+}
+
+.studio-page img.blog-flacon {
+  object-fit: contain;
+  background: #f5f5f5;
+  padding: 20px;
+}

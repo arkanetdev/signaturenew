@@ -18,42 +18,36 @@ const editions = [
     title: 'Homme Limited Edition',
     copy: 'A collector’s eau de parfum crafted with warmth, depth, and refined presence.',
     href: '/collection/homme-limited-edition',
-    bg: '#f3ede4',
   },
   {
     word: 'IVORY',
     title: 'Signature Femme Ivory',
     copy: 'Soft luminous elegance bottled in an alabaster silhouette.',
     href: '/collection/femme-ivory',
-    bg: '#f6f2ed',
   },
   {
     word: 'BLUSH',
     title: 'Signature Femme Blush',
     copy: 'Delicate floral radiance encased in a rose-tinted flacon.',
     href: '/collection/femme-blush',
-    bg: '#f5eceb',
   },
   {
     word: 'SILVER',
     title: 'Signature Homme Silver',
     copy: 'Crisp modern clarity with a cool metallic edge.',
     href: '/collection/homme-silver',
-    bg: '#eef0f1',
   },
   {
     word: 'NOIR',
     title: 'Signature Homme Noir',
     copy: 'Deep nocturnal intensity with understated French poise.',
     href: '/collection/homme-noir',
-    bg: '#ecebe9',
   },
   {
     word: 'ROUGE',
     title: 'Signature Rouge',
     copy: 'A graduated crimson flacon presented in a red velvet coffret.',
     href: '/collection/signature-rouge',
-    bg: '#f5ebee',
   },
 ];
 
@@ -207,7 +201,7 @@ export function SignatureHomePage({
 
   return (
     <div className="sig-home">
-      <div id="start">
+      <div id="start" className="signature-front">
         {currentCampaign && (
           <section
             id="campaign"
@@ -368,7 +362,6 @@ export function SignatureHomePage({
           <section
             id="editions-femme"
             className="sig-spotlight"
-            style={{ backgroundColor: SPOTLIGHTS[spotIdx].bg }}
           >
             <div className="sig-spotlight-header">
               <small>Signature · Paris</small>
