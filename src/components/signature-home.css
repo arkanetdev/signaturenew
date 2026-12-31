@@ -3387,3 +3387,43 @@
   .sig-home #home .sig-diff-stage { min-height: clamp(340px, 95vw, 480px); }
   .sig-home #home .sig-diff-copy { padding-inline: 6vw; }
 }
+
+.sig-home #start.signature-front > section:is(#gemstone-edit,#lights-edit) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0;
+  padding:0; margin:0; width:100%;max-width:none;align-items:stretch;
+}
+#gemstone-edit .gem-scene {
+  position:relative;display:block;overflow:hidden;min-height:clamp(390px,37.5vw,900px);
+  background:radial-gradient(ellipse at 50% 40%,#fff6df, #c2a98c 72%, #967860);
+}
+#gemstone-edit .gem-scene img,#start #lights-edit>img {
+  width:100%;height:100%;object-fit:cover;display:block;animation:none;clip-path:none;
+}
+#gemstone-edit .gem-scene img {position:absolute;inset:0;object-position:50% 52%}
+#gemstone-edit .gem-scene:not([data-stone="jade"]) img {
+  object-fit:contain;padding:10% 0;filter:drop-shadow(10px 15px 12px #21130844);
+}
+#gemstone-edit .gem-panel {
+  display:grid;align-items:center;position:relative;background:#000;color:white;
+  text-align:center;padding:64px 5% 88px;font-family:Jost,sans-serif;
+}
+.sig-home #start #gemstone-edit .gem-panel small {color:#fff;font:400 11px Jost,sans-serif;letter-spacing:.18em}
+#gemstone-edit .gem-panel h2 {font:400 clamp(30px,2.8vw,46px)/1.12 Jost,sans-serif;color:white;text-transform:uppercase;margin:18px 0}
+#gemstone-edit .gem-panel p {font:400 clamp(15px,1.15vw,19px)/1.5 Jost,sans-serif;color:white;margin:0 auto 32px}
+#gemstone-edit .gem-panel a {display:inline-block;background:white;color:black;padding:16px 28px;border-radius:40px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#gemstone-edit .gem-choices {position:absolute;inset:auto 4% 6%;display:flex;justify-content:center;gap:4px clamp(12px,1.4vw,28px);flex-wrap:wrap}
+#gemstone-edit .gem-choices button {font:400 11px Jost,sans-serif;text-transform:uppercase;color:#ccc;letter-spacing:.08em;border-bottom:1px solid transparent;padding:10px 0}
+#gemstone-edit .gem-choices button:is([aria-pressed=true],:hover){color:white;border-color:white}
+#start #lights-edit article {align-self:center}
+#start #lights-edit>img {aspect-ratio:4/3;min-height:0}
+@media(max-width:850px){
+ .sig-home #start.signature-front > section:is(#gemstone-edit,#lights-edit){grid-template-columns:1fr}
+ #gemstone-edit .gem-scene {min-height:0;aspect-ratio:4/3}
+ #gemstone-edit .gem-panel {padding:32px 5% 20px;gap:18px}
+ #gemstone-edit .gem-choices {position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+ #gemstone-edit .gem-panel p {margin-bottom:20px}
+ #gemstone-edit .gem-panel h2 {margin:12px 0}
+}
+
+.sig-home #start > section#gemstone-edit,
+.sig-home #start > section#lights-edit {padding:0 !important;scroll-margin-top:80px}
