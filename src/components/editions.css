@@ -509,3 +509,24 @@
 img[src="/images/products/diamond-duo-transparent.webp"] {
   rotate: -1.25deg;
 }
+
+/* Align the photographed flacon axes. Only single-bottle sources are targeted. */
+img[src="/images/products/jade-duo-transparent.webp"] { rotate: -0.86deg; }
+img[src="/images/products/ambre-duo-transparent.webp"] { rotate: 0.2deg; }
+img[src="/images/products/opal-duo-transparent.webp"] { rotate: -0.9deg; }
+img[src="/images/products/sapphire-duo-transparent.webp"] { rotate: -1.04deg; }
+img[src="/images/products/onyx-duo-transparent.webp"] { rotate: -0.26deg; }
+img[src="/images/products/rose-duo-transparent.webp"] { rotate: -0.32deg; }
+img[src="/images/products/oud-duo-transparent.webp"] { rotate: -1.76deg; }
+img[src="/images/products/musk-duo-transparent.webp"] { rotate: -0.13deg; }
+img[src="/images/products/santal-duo-transparent.webp"] { rotate: -0.2deg; }
+img[src="/images/products/charm-duo-transparent.webp"] { rotate: -1.2deg; }
+img[src="/images/products/muse-duo-transparent.webp"] { rotate: -0.85deg; }
+img[src="/images/products/paradiso-duo-transparent.webp"] { rotate: -1deg; }
+img[src="/images/products/aura-duo-transparent.webp"] { rotate: -0.49deg; }
+img[src="/images/products/femme-blush-bottle.webp"] { rotate: -0.32deg; }
+img[src="/images/products/homme-silver-bottle.webp"] { rotate: -0.76deg; }
+img[src="/images/products/homme-noir-bottle.webp"] { rotate: -0.42deg; }
+img[src="/images/products/homme-limited-edition-bottle.webp"] { rotate: -0.67deg; }
+img[src="/images/products/signature-rouge-bottle.webp"] { rotate: -0.53deg; }
+img[src="/bottle/celi"] { rotate: -0.18deg; }
