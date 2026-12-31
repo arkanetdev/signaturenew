@@ -1,7 +1,6 @@
 'use client';
 
 import { BottlePair } from './BottlePair';
-import { Viewer, Stones } from '@/components/Atelier';
 import React, { useEffect, useRef, useState } from 'react';
 import { getImageProps } from 'next/image';
 import { CollectionCards } from './CollectionCards';
@@ -145,7 +144,7 @@ export function SignatureHomePage({
     return item && <BottlePair image={item.image} hoverImage={item.hoverImage} alt={item.name} />;
   };
   const enabled = (id: string) => categories.some((c) => c.id === id);
-  const [selectedDiffuser, selectDiffuser] = useState('Diamond');
+  const [diffIdx, setDiffIdx] = useState(0);
   const diffusers = [
     { name: 'Diamond', desc: 'Lemon · Incense · Oud' },
     { name: 'Chamonix', desc: 'Crisp Alpine Air' },
@@ -153,8 +152,6 @@ export function SignatureHomePage({
     { name: 'St Tropez', desc: 'Sunlit Riviera' },
     { name: 'Côte d’Azur', desc: 'Coastal Breeze' },
   ].filter((d) => visible(getProductSlug(d.name + ' Diffuser')));
-  const diffuser = diffusers.find(d => d.name === selectedDiffuser) ?? diffusers[0];
-  const featured = diffuser && products.find(p => p.slug === getProductSlug(diffuser.name + ' Diffuser'));
   const CAMPAIGNS = campaigns.filter((c) => visible(getProductSlug(c.name)));
   const SPOTLIGHTS = editions.filter((c) => visible(c.href.split('/').pop()!));
   const router = useRouter();
@@ -265,9 +262,6 @@ export function SignatureHomePage({
               <button className="cta solid" onClick={() => openDetail(currentCampaign.name)}>
                 Discover {currentCampaign.name}
               </button>
-              {currentCampaign.name === 'Jade' && (
-                <Viewer label="Jade in motion · 3D study" onPlay={() => setPaused(true)} />
-              )}
             </div>
             <div className="switches" role="group" aria-label="Choose a fragrance">
               <button
@@ -334,7 +328,17 @@ export function SignatureHomePage({
         </section>
 
         {enabled('gemstone') && (
-          <Stones products={products.filter((p) => p.categoryId === 'gemstone')} />
+          <section className="band house-stone">
+            <article>
+              <small>Gemstone collection</small>
+              <h2>From stone to scent</h2>
+              <p>Explore six fragrances through the stones that inspired them.</p>
+              <Link className="cta" href="/collection?category=gemstone-collection">
+                Discover the gemstones
+              </Link>
+            </article>
+            <img loading="lazy" src="/assets/jade-sunset.png" alt="Jade at sunset" />
+          </section>
         )}
         {enabled('lights') && (
           <section className="band">
@@ -463,43 +467,68 @@ export function SignatureHomePage({
           </section>
         )}
 
-        {featured && diffuser && (
-          <section className="band house-stone" id="home" aria-label="Reed diffusers">
-            <article>
-              <small>Reed diffusers</small>
-              <h2>Signature at home</h2>
-              <div className="stone-options">
-                {diffusers.map(({ name }) => (
-                  <button key={name} aria-pressed={diffuser.name === name} onClick={() => selectDiffuser(name)}>
-                    {name}
-                  </button>
-                ))}
+        {diffusers.length > 0 && (
+          <section className="chapter sig-home-diff" id="home">
+            <div className="sig-diff-layout">
+              <div className="sig-diff-copy">
+                <small>Reed Diffusers</small>
+                <h2>Signature at home</h2>
+                <p>
+                  Architectural glass vessels designed to scent living spaces with quiet, enduring
+                  presence.
+                </p>
+                <div className="sig-diff-tabs" role="tablist" aria-label="Choose a diffuser">
+                  {diffusers.map((d, idx) => (
+                    <button
+                      key={d.name}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === diffIdx}
+                      className={idx === diffIdx ? 'active' : ''}
+                      onClick={() => setDiffIdx(idx)}
+                    >
+                      <span>{d.name}</span>
+                      <small>{d.desc}</small>
+                    </button>
+                  ))}
+                </div>
+                <button className="cta" onClick={() => goToCollection(4)}>
+                  {diffusers.length === 5 ? 'Explore all five diffusers' : 'Explore diffusers'}
+                </button>
               </div>
-              <div className="stone-copy" aria-live="polite" key={featured.slug}>
-                <strong>{featured.tagline || diffuser.name}</strong>
-                <p>{featured.story}</p>
-                <small>{diffuser.desc}</small>
-              </div>
-              <Link className="cta" href={'/collection/' + featured.slug}>Discover {diffuser.name}</Link>
-              <Link className="edition-link" href="/collection?category=home-fragrances">All diffusers →</Link>
-            </article>
-            <Link className="stone-view" href={'/collection/' + featured.slug}>
-              {pair(featured.slug)}
-            </Link>
+              <button
+                type="button"
+                className="sig-diff-stage"
+                onClick={() => openDetail(`${diffusers[diffIdx].name} Diffuser`)}
+              >
+                <img
+                  key={diffIdx}
+                  src={products.find(p => p.slug === getProductSlug(diffusers[diffIdx].name + " Diffuser"))?.image}
+                  alt={`${diffusers[diffIdx].name} Reed Diffuser`}
+                  className="sig-spot-anim"
+                />
+                <span className="sig-diff-caption">{diffusers[diffIdx].name} · Home Fragrance</span>
+              </button>
+            </div>
           </section>
         )}
+
         {visible('discovery-set') && (
-          <div role="region" aria-labelledby="coffret-title" className="scent-coffret">
-            <Link href="/collection/discovery-set" className="coffret-visual">
-              {pair('discovery-set')}
-            </Link>
-            <div>
+          <section className="band gift">
+            <article>
               <small>Signature · Paris</small>
-              <h2 id="coffret-title">The Discovery Set</h2>
+              <h2>The Discovery Set</h2>
               <p>Wear a different fragrance each day and see which one stays with you.</p>
-              <Link href="/collection/discovery-set" className="edition-link">Discover the set →</Link>
-            </div>
-          </div>
+              <button className="cta" onClick={() => openDetail('Discovery Set')}>
+                Discover the set
+              </button>
+            </article>
+            <img
+              loading="lazy"
+              src="/assets/discovery-set.webp"
+              alt="Open black presentation box with perfume samples"
+            />
+          </section>
         )}
         <div className="house-visit">
           <small>Experience Signature</small>

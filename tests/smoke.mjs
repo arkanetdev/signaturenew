@@ -6,7 +6,6 @@ for(const [name,prefix] of [['categories','/editions/'],['products','/collection
   const list=JSON.parse(await readFile('data/store/'+name+'.json','utf8'));
   for (const item of list) if (!['Inactive','Closed','Filled'].includes(item.status)) routes.add(prefix+(item.slug||item.id));
 }
-const films=new Set();
 const images=new Set();
 for(const path of routes){
   const r=await fetch(base+path);
@@ -18,14 +17,8 @@ for(const path of routes){
     assert.match(html,/aria-label="View (Bottle|Vials)"/,path);
     assert.match(html,/wa\.me\/971567117700/,path);
   }
-  for (const m of html.matchAll(/<source [^>]*?src="(\/assets\/[^"]+\.mp4)"/g)) films.add(m[1]);
+  assert.doesNotMatch(html, /<video\b|Jade in motion|Watch film/i, path);
   for(const match of html.matchAll(/<img [^>]*?src="(\/[^"]+)"/g)) images.add(match[1]);
-}
-assert.deepEqual([...films].sort(), ['/assets/jade-1280.mp4', '/assets/jade-720.mp4']);
-for(const film of films){
-  const r=await fetch(base+film,{method:'HEAD'});
-  assert.equal(r.status,200,film);
-  assert.match(r.headers.get('content-type'),/^video\/mp4/,film);
 }
 for(const img of images){
   const r=await fetch(base+img,{method:'HEAD'});

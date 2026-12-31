@@ -1,26 +1,21 @@
 'use client';
 import { useRef, useState, useEffect } from 'react';
-import { BottlePair } from './BottlePair';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { Product } from '@/data/products';
 
 export function Viewer({
   src,
   label,
-  onPlay,
   gallery,
   select,
 }: {
   gallery?: { src: string; label: string }[];
   select?: (i: number) => void;
-  src?: string;
+  src: string;
   label: string;
-  onPlay?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [full, show] = useState(false);
-  const video = useRef<HTMLVideoElement>(null);
   const [zoom, setZoom] = useState(false);
   const step = (dir: number) => {
     if (gallery && select) {
@@ -31,15 +26,13 @@ export function Viewer({
   return (
     <>
       <button
-        className={src ? 'studio-expand' : 'studio-film'}
+        className="studio-expand"
         onClick={() => {
           show(true);
           ref.current?.showModal();
-          onPlay?.();
-          video.current?.play().catch(() => {});
         }}
       >
-        {src ? '＋ Enlarge' : '▷ Jade in motion · 0:09'}
+        ＋ Enlarge
       </button>
       <dialog
         className="studio-view"
@@ -50,7 +43,6 @@ export function Viewer({
         aria-label={label}
         ref={ref}
         onClose={() => {
-          video.current?.pause();
           show(false);
           setZoom(false);
         }}
@@ -69,7 +61,6 @@ export function Viewer({
             </button>
           </div>
         )}
-        {src ? (
           <button
             className="studio-photo"
             aria-label={zoom ? 'Zoom out' : 'Zoom in'}
@@ -78,58 +69,8 @@ export function Viewer({
           >
             {full && <img src={src} alt={label} />}
           </button>
-        ) : (
-          <video ref={video} controls playsInline muted preload="none" aria-label={label}>
-            <source
-              media="(orientation: portrait)"
-              src={'/assets/jade-720.mp4'}
-            />
-            <source src={'/assets/jade-1280.mp4'} />
-          </video>
-        )}
       </dialog>
     </>
-  );
-}
-
-export function Stones({ products }: { products: Product[] }) {
-  const [slug, choose] = useState('jade');
-  const p = products.find((item) => item.slug === slug) || products[0];
-  if (!p) return null;
-  return (
-    <section className="band house-stone">
-      <article>
-        <small>Gemstone collection</small>
-        <h2>From stone to scent</h2>
-        <div className="stone-options">
-          {products.map((item) => (
-            <button
-              key={item.slug}
-              aria-pressed={item.slug === p.slug}
-              onClick={() => choose(item.slug)}
-            >
-              {item.slug}
-            </button>
-          ))}
-        </div>
-        <div aria-live="polite" key={p.slug} className="stone-copy">
-          <strong>{p.tagline}</strong>
-          <p>{p.gemstoneHistory || p.story}</p>
-          <small>
-            {[p.notes?.top?.[0], p.notes?.heart?.[0], p.notes?.base?.[0]].filter(Boolean).join(' · ')}
-          </small>
-        </div>
-        <Link className="cta" href={'/collection/' + p.slug}>
-          Discover {p.slug}
-        </Link>
-        <Link href="/stone-to-scent" className="edition-link">
-          Find your stone →
-        </Link>
-      </article>
-      <Link className="stone-view" href={'/collection/' + p.slug}>
-        <BottlePair key={p.slug} image={p.image} hoverImage={p.hoverImage} alt={p.name} />
-      </Link>
-    </section>
   );
 }
 
