@@ -1,8 +1,7 @@
 'use client';
 
 import { Viewer, Notes, Retail, Consultation } from '@/components/Atelier';
-import { Turntable } from './Turntable';
-import { wardrobe, whatsapp, stones } from '@/data/styleGuide';
+import { wardrobe, whatsapp } from '@/data/styleGuide';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -71,8 +70,9 @@ export function ProductDetail({
       ? [{ label: 'Presentation', src: '/images/products/' + p.slug + '-duo-main.webp' }]
       : []),
   ];
-  const spin = selectedGalleryIndex === galleryImages.length;
   const activeMainImage = galleryImages[selectedGalleryIndex]?.src || bottleImage;
+  const activeLabel = galleryImages[selectedGalleryIndex]?.label || '';
+  const isCampaignSlide = activeLabel === 'Campaign';
   const guide = wardrobe[p.slug];
   const profile = new Set(p.allNotes?.map((n) => n.toLowerCase()));
   const score = (other: Product) =>
@@ -171,7 +171,7 @@ export function ProductDetail({
                       alt={img.label}
                       fill
                       sizes="96px"
-                      className="object-contain p-1.5"
+                      className={img.label === 'Campaign' ? 'object-cover' : 'object-contain p-1.5 mix-blend-multiply'}
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.src = bottleImage;
@@ -179,56 +179,42 @@ export function ProductDetail({
                     />
                   </button>
                 ))}
-                {stones.includes(p.slug) && (
-                  <button
-                    type="button"
-                    className="turn-control"
-                    aria-pressed={spin}
-                    onClick={() => setSelectedGalleryIndex(galleryImages.length)}
-                  >
-                    360°
-                  </button>
-                )}
               </div>
             )}
 
-            {/* Big Main Stage Image (No padding so image fills the card) */}
+            {/* Big Main Stage Image — single unified box */}
             <div className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center">
-              {spin ? (
-                <Turntable slug={p.slug} />
-              ) : (
-                <>
-                  <Viewer
-                    src={activeMainImage}
-                    label={p.name}
-                    gallery={galleryImages}
-                    select={setSelectedGalleryIndex}
-                  />
+              <Viewer
+                src={activeMainImage}
+                label={p.name}
+                gallery={galleryImages}
+                select={setSelectedGalleryIndex}
+              />
 
-                  {/* Main Image */}
-                  <div
-                    className={`relative flex items-center justify-center transition-all duration-300 ${
-                      galleryImages.length > 1 && selectedGalleryIndex === 0
-                        ? 'w-[85%] h-[85%]'
-                        : 'w-[90%] h-[90%]'
-                    }`}
-                  >
-                    <Image
-                      key={activeMainImage}
-                      src={activeMainImage}
-                      alt={`${p.name} Luxury Presentation`}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 55vw"
-                      className="object-contain transition-all duration-300"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = bottleImage;
-                      }}
-                    />
-                  </div>
-                </>
-              )}
+              {/* Main Image */}
+              <div
+                className={`relative flex items-center justify-center transition-all duration-300 ${
+                  isCampaignSlide ? 'w-full h-full' : 'w-[94%] h-[94%]'
+                }`}
+              >
+                <Image
+                  key={activeMainImage}
+                  src={activeMainImage}
+                  alt={`${p.name} Luxury Presentation`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className={
+                    isCampaignSlide
+                      ? 'object-cover transition-all duration-300'
+                      : 'object-contain mix-blend-multiply transition-all duration-300'
+                  }
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = bottleImage;
+                  }}
+                />
+              </div>
             </div>
           </div>
 

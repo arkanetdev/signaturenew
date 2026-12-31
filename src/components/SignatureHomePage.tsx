@@ -370,37 +370,43 @@ export function SignatureHomePage({
 
         <GemstoneEdit gems={gems} campaign />
         {SPOTLIGHTS.length > 0 && (
-          <section id="editions-femme" className="sig-amouage-section">
-            <div className="sig-amouage-head">
+          <section id="editions-femme" className="sig-minimal-fh">
+            <div className="sig-minimal-fh-head">
               <small>Signature · Paris</small>
               <h2>Femme &amp; Homme</h2>
             </div>
-            <div className="sig-amouage-grid">
-              {SPOTLIGHTS.slice(0, 4).map((item, idx) => {
+            <div className="sig-minimal-fh-grid">
+              {SPOTLIGHTS.slice(0, 4).map((item) => {
                 const slug = item.href.split('/').pop()!;
                 const prod = products.find((p) => p.slug === slug);
-                const relightMap: Record<string, string> = {
-                  'homme-limited-edition': '/assets/sig-relight-homme-limited.webp',
-                  'femme-ivory': '/assets/sig-relight-femme-ivory.webp',
-                  'femme-blush': '/assets/sig-relight-femme-blush.webp',
-                  'homme-silver': '/assets/sig-relight-homme-silver.webp',
+                const packshotMap: Record<string, string> = {
+                  'homme-limited-edition': '/images/products/homme-limited-edition-coffret.webp',
+                  'femme-ivory': '/images/products/femme-ivory-coffret.webp',
+                  'femme-blush': '/images/products/femme-blush-coffret.webp',
+                  'homme-silver': '/images/products/homme-silver-coffret.webp',
                 };
+                const hoverSrc = packshotMap[slug] || (prod?.hoverImage !== prod?.image ? prod?.hoverImage : undefined);
                 return (
-                  <Link key={slug} href={item.href} className="sig-amouage-card">
-                    <span className="sig-amouage-index" aria-hidden="true">
-                      0{idx + 1}
-                    </span>
-                    <div className="sig-amouage-stage">
+                  <Link key={slug} href={item.href} className="sig-minimal-fh-card">
+                    <div className="sig-minimal-fh-stage">
                       <img
                         loading="lazy"
-                        src={relightMap[slug] || prod?.image}
+                        src={prod?.image}
                         alt={item.title}
-                        className="sig-amouage-bottle"
+                        className="sig-minimal-fh-bottle is-primary"
                       />
+                      {hoverSrc && (
+                        <img
+                          loading="lazy"
+                          src={hoverSrc}
+                          alt={`${item.title} coffret packshot`}
+                          aria-hidden="true"
+                          className="sig-minimal-fh-bottle is-packshot"
+                        />
+                      )}
                     </div>
-                    <strong className="sig-amouage-name">{item.title}</strong>
-                    <span className="sig-amouage-sub">{item.word} · Eau de Parfum</span>
-                    <span className="sig-amouage-cta">Discover →</span>
+                    <strong className="sig-minimal-fh-title">{item.title}</strong>
+                    <span className="sig-minimal-fh-sub">{item.word}</span>
                   </Link>
                 );
               })}
