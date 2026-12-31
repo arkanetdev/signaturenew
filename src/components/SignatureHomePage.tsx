@@ -290,11 +290,49 @@ export function SignatureHomePage({
           </section>
         )}
 
+        {enabled('lights') && (
+          <section className="band" id="lights-edit">
+            <img
+              loading="lazy"
+              src="/assets/lights-white-square.webp"
+              alt="Five coloured bottles from the Lights collection"
+            />
+            <article>
+              <small>Five eaux de parfum</small>
+              <h2>The Lights Collection</h2>
+              <button className="cta" onClick={() => goToCollection(2)}>
+                Explore all five
+              </button>
+            </article>
+          </section>
+        )}
         <div className="house-selection" id="collection">
           <small>Signature · Paris</small>
           <h2>Explore the collections</h2>
           <CollectionCards categories={categories} />
         </div>
+
+        <section id="editions" className="sig-house-campaign">
+          <img
+            loading="lazy"
+            src="/assets/house-of-signature-santal-bw.jpg"
+            alt="Signature Sillage d’Orient Santal monochrome campaign"
+            className="sig-house-campaign-bg"
+          />
+          <div className="sig-house-campaign-inner">
+            <small>Signature · Paris</small>
+            <h2>The House of Signature</h2>
+            <p>
+              Born in Paris from French haute parfumerie and the poetry of the Orient, Signature by
+              Sillage d’Orient crafts rare eaux de parfum inspired by sacred gemstones and composed in
+              France by Julia Volet.
+            </p>
+            <Link href="/about" className="cta">
+              Discover our story →
+            </Link>
+          </div>
+        </section>
+
         <main id="icons">
           <small>Selected fragrances</small>
           <h2>Signature Icons</h2>
@@ -314,100 +352,54 @@ export function SignatureHomePage({
           </Link>
         </main>
 
-        <section id="editions" className="sig-house-centered">
-          <div className="sig-hc-inner">
-            <small>Signature · Paris</small>
-            <h2>The House of Signature</h2>
-            <p>
-              Born in Paris from French haute parfumerie and the poetry of the Orient, Signature by
-              Sillage d’Orient crafts rare eaux de parfum inspired by sacred gemstones and composed in
-              France by Julia Volet.
-            </p>
-            <Link href="/about" className="cta">
-              Discover our story →
+        <div id="finder" className="house-visit sig-finder-banner">
+          <img
+            loading="lazy"
+            src="/assets/signature-ingredients-banner.jpg"
+            alt="Natural botanical ingredients from Musk, Santal, Charm, and Muse"
+            className="sig-finder-bg"
+          />
+          <div className="sig-finder-inner">
+            <small>By scent</small>
+            <h2>Find your Signature</h2>
+            <Link className="cta" href="/discover">
+              Take the fragrance quiz
             </Link>
           </div>
-        </section>
+        </div>
 
         <GemstoneEdit gems={gems} campaign />
-        {enabled('lights') && (
-          <section className="band" id="lights-edit">
-            <img
-              loading="lazy"
-              src="/assets/lights-white-square.webp"
-              alt="Five coloured bottles from the Lights collection"
-            />
-            <article>
-              <small>Five eaux de parfum</small>
-              <h2>The Lights Collection</h2>
-              <button className="cta" onClick={() => goToCollection(2)}>
-                Explore all five
-              </button>
-            </article>
-          </section>
-        )}
-
-        <div id="finder" className="house-visit">
-          <small>By scent</small>
-          <h2>Find your Signature</h2>
-          <Link className="cta" href="/discover">
-            Take the fragrance quiz
-          </Link>
-        </div>
         {SPOTLIGHTS.length > 0 && (
-          <section
-            id="editions-femme"
-            className="sig-spotlight"
-          >
-            <div className="sig-spotlight-header">
+          <section id="editions-femme" className="sig-amouage-section">
+            <div className="sig-amouage-head">
               <small>Signature · Paris</small>
               <h2>Femme &amp; Homme</h2>
             </div>
-            <button
-              type="button"
-              className="sig-spot-side sig-spot-prev"
-              aria-label="Previous edition"
-              onClick={() => setSpotIdx((s) => (s - 1 + SPOTLIGHTS.length) % SPOTLIGHTS.length)}
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="sig-spot-side sig-spot-next"
-              aria-label="Next edition"
-              onClick={() => setSpotIdx((s) => (s + 1) % SPOTLIGHTS.length)}
-            >
-              ›
-            </button>
-            <div key={`word-${spotIdx}`} className="sig-spotlight-word sig-spot-anim" aria-hidden="true">
-              {SPOTLIGHTS[spotIdx].word}
-            </div>
-            <Link
-              key={spotIdx}
-              className="sig-spotlight-bottle sig-spot-bottle-anim"
-              href={SPOTLIGHTS[spotIdx].href}
-            >
-              {pair(SPOTLIGHTS[spotIdx].href.split('/').pop()!)}
-            </Link>
-            <div className="sig-spotlight-meta">
-              <p key={`copy-${spotIdx}`} className="sig-spotlight-copy sig-spot-anim">
-                <strong>{SPOTLIGHTS[spotIdx].title}</strong>
-                {SPOTLIGHTS[spotIdx].copy}
-              </p>
-              <div className="sig-spotlight-dots" role="group" aria-label="Choose edition">
-                {SPOTLIGHTS.map((item, idx) => (
-                  <button
-                    key={item.word}
-                    type="button"
-                    aria-label={`Show ${item.title}`}
-                    aria-current={idx === spotIdx ? 'true' : undefined}
-                    onClick={() => setSpotIdx(idx)}
-                  />
-                ))}
-              </div>
-              <Link href={SPOTLIGHTS[spotIdx].href} className="sig-spotlight-cta">
-                Discover {SPOTLIGHTS[spotIdx].word} <span aria-hidden="true">→</span>
-              </Link>
+            <div className="sig-amouage-grid">
+              {SPOTLIGHTS.slice(0, 4).map((item) => {
+                const slug = item.href.split('/').pop()!;
+                const prod = products.find((p) => p.slug === slug);
+                const relightMap: Record<string, string> = {
+                  'homme-limited-edition': '/assets/sig-relight-homme-limited.webp',
+                  'femme-ivory': '/assets/sig-relight-femme-ivory.webp',
+                  'femme-blush': '/assets/sig-relight-femme-blush.webp',
+                  'homme-silver': '/assets/sig-relight-homme-silver.webp',
+                };
+                return (
+                  <Link key={slug} href={item.href} className="sig-amouage-card">
+                    <div className="sig-amouage-stage">
+                      <img
+                        loading="lazy"
+                        src={relightMap[slug] || prod?.image || item.img}
+                        alt={item.title}
+                        className="sig-amouage-bottle"
+                      />
+                    </div>
+                    <strong className="sig-amouage-name">{item.title}</strong>
+                    <span className="sig-amouage-sub">{item.word} · Eau de Parfum</span>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}
@@ -457,75 +449,109 @@ export function SignatureHomePage({
           </section>
         )}
 
-        {diffusers.length > 0 && (
-          <section className="chapter sig-home-diff" id="home">
-            <div className="sig-diff-layout">
-              <div className="sig-diff-copy">
-                <small>Reed Diffusers</small>
-                <h2>Signature at home</h2>
-                <p>
-                  Architectural glass vessels designed to scent living spaces with quiet, enduring
-                  presence.
-                </p>
-                <div className="sig-diff-tabs" role="tablist" aria-label="Choose a diffuser">
-                  {diffusers.map((d, idx) => (
+        {(diffusers.length > 0 || visible('discovery-set')) && (
+          <section className="sig-combined-maison" id="home">
+            <div className="sig-cm-grid">
+              {visible('discovery-set') && (
+                <article className="sig-cm-col sig-cm-editorial">
+                  <button
+                    type="button"
+                    className="sig-cm-photo"
+                    onClick={() => openDetail('Discovery Set')}
+                    aria-label="Discover the Discovery Set"
+                  >
+                    <img
+                      loading="lazy"
+                      src="/assets/discovery-set-editorial.jpg"
+                      alt="Signature by Sillage d’Orient Discovery Set campaign"
+                    />
+                  </button>
+                  <div className="sig-cm-bar">
+                    <div className="sig-cm-bar-text">
+                      <small>Signature · Paris</small>
+                      <h3>The Discovery Set</h3>
+                    </div>
                     <button
-                      key={d.name}
                       type="button"
-                      role="tab"
-                      aria-selected={idx === diffIdx}
-                      className={idx === diffIdx ? 'active' : ''}
-                      onClick={() => setDiffIdx(idx)}
+                      className="cta"
+                      onClick={() => openDetail('Discovery Set')}
                     >
-                      <span>{d.name}</span>
-                      <small>{d.desc}</small>
+                      Discover the set →
                     </button>
-                  ))}
-                </div>
-                <button className="cta" onClick={() => goToCollection(4)}>
-                  {diffusers.length === 5 ? 'Explore all five diffusers' : 'Explore diffusers'}
-                </button>
-              </div>
-              <button
-                type="button"
-                className="sig-diff-stage"
-                onClick={() => openDetail(`${diffusers[diffIdx].name} Diffuser`)}
-              >
-                <img
-                  key={diffIdx}
-                  src={products.find(p => p.slug === getProductSlug(diffusers[diffIdx].name + " Diffuser"))?.image}
-                  alt={`${diffusers[diffIdx].name} Reed Diffuser`}
-                  className="sig-spot-anim"
-                />
-                <span className="sig-diff-caption">{diffusers[diffIdx].name} · Home Fragrance</span>
-              </button>
+                  </div>
+                </article>
+              )}
+
+              {diffusers.length > 0 && (
+                <article className="sig-cm-col sig-cm-editorial">
+                  <button
+                    type="button"
+                    className="sig-cm-photo"
+                    onClick={() => openDetail(`${diffusers[diffIdx].name} Diffuser`)}
+                    aria-label={`Discover ${diffusers[diffIdx].name} Reed Diffuser`}
+                  >
+                    <img
+                      loading="lazy"
+                      src="/assets/diamond-diffuser-editorial.jpg"
+                      alt="Signature by Sillage d’Orient Reed Diffuser campaign"
+                      className="is-editorial"
+                    />
+                  </button>
+                  <div className="sig-cm-bar">
+                    <div className="sig-cm-bar-text">
+                      <small>Reed Diffusers · {diffusers[diffIdx].name}</small>
+                      <h3>Signature at Home</h3>
+                    </div>
+                    <div className="sig-cm-bar-right">
+                      <div className="sig-cm-tabs" role="tablist" aria-label="Choose a diffuser">
+                        {diffusers.map((d, idx) => (
+                          <button
+                            key={d.name}
+                            type="button"
+                            role="tab"
+                            aria-selected={idx === diffIdx}
+                            className={idx === diffIdx ? 'active' : ''}
+                            onClick={() => setDiffIdx(idx)}
+                          >
+                            {d.name}
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        className="cta"
+                        onClick={() => goToCollection(4)}
+                      >
+                        Explore all five →
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              )}
             </div>
           </section>
         )}
-
-        {visible('discovery-set') && (
-          <section className="band gift">
-            <article>
-              <small>Signature · Paris</small>
-              <h2>The Discovery Set</h2>
-              <p>Wear a different fragrance each day and see which one stays with you.</p>
-              <button className="cta" onClick={() => openDetail('Discovery Set')}>
-                Discover the set
-              </button>
-            </article>
-            <img
-              loading="lazy"
-              src="/assets/discovery-set.webp"
-              alt="Open black presentation box with perfume samples"
-            />
-          </section>
-        )}
-        <div className="house-visit">
-          <small>Experience Signature</small>
-          <h2>Visit an Elixir boutique</h2>
-          <Link className="cta" href="/boutiques">
-            Find a boutique →
-          </Link>
+        <div className="house-visit house-visit--video">
+          <video
+            className="house-visit-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/assets/elixir-boutique-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="/assets/elixir-boutique-bg.mp4" type="video/mp4" />
+          </video>
+          <div className="house-visit-scrim" aria-hidden="true" />
+          <div className="house-visit-content">
+            <small>Experience Signature</small>
+            <h2>Visit an Elixir boutique</h2>
+            <Link className="cta" href="/boutiques">
+              Find a boutique →
+            </Link>
+          </div>
         </div>
       </div>
     </div>
