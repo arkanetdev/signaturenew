@@ -390,7 +390,7 @@ export function SignatureHomePage({
                     <div className="sig-amouage-stage">
                       <img
                         loading="lazy"
-                        src={relightMap[slug] || prod?.image || item.img}
+                        src={relightMap[slug] || prod?.image}
                         alt={item.title}
                         className="sig-amouage-bottle"
                       />
