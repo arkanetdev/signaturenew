@@ -145,6 +145,7 @@ export function SignatureHomePage({
     return item && <BottlePair image={item.image} hoverImage={item.hoverImage} alt={item.name} />;
   };
   const enabled = (id: string) => categories.some((c) => c.id === id);
+  const [selectedDiffuser, selectDiffuser] = useState('Diamond');
   const diffusers = [
     { name: 'Diamond', desc: 'Lemon · Incense · Oud' },
     { name: 'Chamonix', desc: 'Crisp Alpine Air' },
@@ -152,6 +153,8 @@ export function SignatureHomePage({
     { name: 'St Tropez', desc: 'Sunlit Riviera' },
     { name: 'Côte d’Azur', desc: 'Coastal Breeze' },
   ].filter((d) => visible(getProductSlug(d.name + ' Diffuser')));
+  const diffuser = diffusers.find(d => d.name === selectedDiffuser) ?? diffusers[0];
+  const featured = diffuser && products.find(p => p.slug === getProductSlug(diffuser.name + ' Diffuser'));
   const CAMPAIGNS = campaigns.filter((c) => visible(getProductSlug(c.name)));
   const SPOTLIGHTS = editions.filter((c) => visible(c.href.split('/').pop()!));
   const router = useRouter();
@@ -460,25 +463,30 @@ export function SignatureHomePage({
           </section>
         )}
 
-        {diffusers.length > 0 && (
-          <div role="region" aria-labelledby="home-title" id="home" className="scent-shelf">
-            <div className="shelf-heading">
-              <div><small>Reed diffusers</small><h2 id="home-title">Signature at home</h2></div>
-              <Link className="edition-link" href="/collection?category=home-fragrances">View all →</Link>
-            </div>
-            <div className="shelf-products">
-              {diffusers.map(({name,desc}) => {
-                const slug = getProductSlug(name + ' Diffuser');
-                return (
-                  <Link key={slug} href={'/collection/' + slug}>
-                    {pair(slug)}
-                    <strong>{name}</strong>
-                    <span>{desc}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+        {featured && diffuser && (
+          <section className="band house-stone" id="home" aria-label="Reed diffusers">
+            <article>
+              <small>Reed diffusers</small>
+              <h2>Signature at home</h2>
+              <div className="stone-options">
+                {diffusers.map(({ name }) => (
+                  <button key={name} aria-pressed={diffuser.name === name} onClick={() => selectDiffuser(name)}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <div className="stone-copy" aria-live="polite" key={featured.slug}>
+                <strong>{featured.tagline || diffuser.name}</strong>
+                <p>{featured.story}</p>
+                <small>{diffuser.desc}</small>
+              </div>
+              <Link className="cta" href={'/collection/' + featured.slug}>Discover {diffuser.name}</Link>
+              <Link className="edition-link" href="/collection?category=home-fragrances">All diffusers →</Link>
+            </article>
+            <Link className="stone-view" href={'/collection/' + featured.slug}>
+              {pair(featured.slug)}
+            </Link>
+          </section>
         )}
         {visible('discovery-set') && (
           <div role="region" aria-labelledby="coffret-title" className="scent-coffret">
