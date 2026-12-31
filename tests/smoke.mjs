@@ -1,18 +1,31 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const base=process.env.BASE_URL || 'http://127.0.0.1:3000';
-const routes=new Set(['/','/about','/contact','/careers','/career','/blog','/collection','/admin','/sitemap.xml']);
-for(const [name,prefix] of [['products','/collection/'],['careers','/careers/'],['articles','/blog/']]){
+const routes=new Set(['/','/about','/discover','/stone-to-scent','/boutiques','/showcase','/contact','/careers','/career','/blog','/collection','/admin','/sitemap.xml']);
+for(const [name,prefix] of [['categories','/editions/'],['products','/collection/'],['careers','/careers/'],['articles','/blog/']]){
   const list=JSON.parse(await readFile('data/store/'+name+'.json','utf8'));
   for (const item of list) if (!['Inactive','Closed','Filled'].includes(item.status)) routes.add(prefix+(item.slug||item.id));
 }
+const films=new Set();
 const images=new Set();
 for(const path of routes){
   const r=await fetch(base+path);
   assert.equal(r.status,200,path);
   const html=await r.text();
   if(path!='/sitemap.xml') assert.match(html,/<title>[^<]+/,path);
+  if (path.startsWith('/collection/')) {
+    assert.match(html,/aria-pressed="true" aria-label="View Packshot"/,path);
+    assert.match(html,/aria-label="View (Bottle|Vials)"/,path);
+    assert.match(html,/wa\.me\/971567117700/,path);
+  }
+  for (const m of html.matchAll(/<source [^>]*?src="(\/assets\/[^"]+\.mp4)"/g)) films.add(m[1]);
   for(const match of html.matchAll(/<img [^>]*?src="(\/[^"]+)"/g)) images.add(match[1]);
+}
+assert.equal(films.size,4);
+for(const film of films){
+  const r=await fetch(base+film,{method:'HEAD'});
+  assert.equal(r.status,200,film);
+  assert.match(r.headers.get('content-type'),/^video\/mp4/,film);
 }
 for(const img of images){
   const r=await fetch(base+img,{method:'HEAD'});

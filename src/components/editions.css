@@ -1,0 +1,459 @@
+.bottle-pair {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+}
+.bottle-pair > img,
+.sig-home .bottle-pair > img,
+.sig-home #start .bottle-pair > img,
+.house-catalog .bottle-pair > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 0;
+  transition:
+    opacity 0.42s ease,
+    transform 0.6s ease;
+  transform: none;
+  mix-blend-mode: normal;
+  filter: none;
+}
+.bottle-pair img + img {
+  opacity: 0;
+}
+:is(a, button):focus-visible .bottle-pair img:first-child:not(:only-child) {
+  opacity: 0;
+}
+:is(a, button):focus-visible .bottle-pair img + img {
+  opacity: 1;
+}
+@media (hover: hover) {
+  :is(a, button):hover .bottle-pair img:first-child:not(:only-child) {
+    opacity: 0;
+  }
+  :is(a, button):hover .bottle-pair img + img {
+    opacity: 1;
+  }
+}
+.house-results .bottle-pair {
+  width: 72px;
+  flex-shrink: 0;
+  height: 84px;
+}
+.house-compare .bottle-pair {
+  height: 165px;
+  margin-bottom: 20px;
+}
+.house-compare b {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.sig-home .nav-merit-thumb .bottle-pair {
+  height: 87%;
+}
+.sig-home #icons .grid .bottle-pair {
+  margin: 7% auto;
+  width: 90%;
+  height: clamp(145px, 19vw, 360px);
+}
+.sig-home #start .sig-spotlight-bottle {
+  display: block;
+  width: min(470px, 86%);
+  margin-inline: auto;
+  pointer-events: auto;
+}
+.sig-home .sig-diff-stage .bottle-pair {
+  height: clamp(265px, 30vw, 470px);
+  margin: auto;
+}
+.sig-home .discovery-pair {
+  padding: 10%;
+  height: clamp(220px, 37vw, 550px);
+}
+.sig-home .stone-view {
+  display: block;
+  padding: 7%;
+  height: clamp(300px, 36vw, 530px);
+}
+.edition-link,
+.sig-home .edition-link {
+  display: table;
+  font:
+    400 12px/1.5 Jost,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-top: 18px;
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.house-stone .edition-link,
+.house-stores .edition-link,
+.edition-grid .edition-link {
+  margin: 20px auto;
+}
+.sig-home #campaign .caption .studio-film {
+  margin: 14px 0 0;
+  padding: 6px 0;
+}
+.studio-layer .material-photo {
+  height: 82px;
+  background-image: url(/assets/materials.png);
+  background-size: 300% 200%;
+}
+.edition-tools,
+.edition-page nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font:
+    400 14px/1.5 Jost,
+    sans-serif;
+}
+.edition-tools button,
+.edition-tools a,
+.edition-page nav a {
+  border-bottom: 1px solid #29272175;
+  padding: 5px 0;
+}
+.edition-tools button:disabled {
+  opacity: 0.5;
+}
+.wear-guide {
+  color: #292721;
+  margin-top: 22px;
+  font:
+    400 16px Jost,
+    sans-serif;
+}
+.wear-guide small,
+.edition-page small,
+.quiz-stage small {
+  display: block;
+  font:
+    400 11px Jost,
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #655c50;
+  margin-bottom: 5px;
+}
+.turn-control {
+  height: 64px;
+  min-width: 64px;
+  background: #faf8f4;
+  font:
+    400 14px Jost,
+    sans-serif;
+}
+.turn-control[aria-pressed='true'] {
+  outline: 1px solid;
+  outline-offset: -1px;
+}
+.edition-turn {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#fff, #f3ede4);
+  text-align: center;
+}
+.edition-turn canvas {
+  height: 78%;
+  max-width: 100%;
+  margin: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.edition-turn label {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font:
+    400 13px Jost,
+    sans-serif;
+}
+.edition-turn input {
+  accent-color: #421d25;
+  width: min(65%, 220px);
+}
+.editorial-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: fixed;
+  z-index: 3;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #292721;
+  font:
+    400 13px Jost,
+    sans-serif;
+  box-shadow: 0 3px 18px #29272114;
+}
+.editorial-nav button {
+  padding: 12px 20px;
+  font-size: 19px;
+}
+.edition-page,
+.quiz-stage {
+  font:
+    400 16px/1.6 Jost,
+    sans-serif;
+  color: #292721;
+}
+.edition-cover,
+.quiz-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #faf8f4;
+}
+.edition-photo,
+.blotter-photo {
+  background-image: url(/assets/editions.png);
+  background-size: 300% 200%;
+  aspect-ratio: 1;
+  align-self: center;
+  width: 100%;
+}
+.blotter-photo {
+  background: url(/assets/blotters.png) center/cover;
+}
+.edition-cover article,
+.quiz-content {
+  padding: 7% 11%;
+  text-align: left;
+}
+.edition-cover h1,
+.edition-cover h2,
+.edition-grid h3,
+.house-guide .quiz-stage h2 {
+  font:
+    300 clamp(23px, 2.8vw, 44px) / 1.2 Jost,
+    sans-serif;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  margin: 14px 0 20px;
+}
+.edition-cover p,
+.edition-grid article p {
+  max-width: 50ch;
+  line-height: 1.7;
+  color: #655c50;
+}
+.edition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+  margin: 55px auto;
+  gap: 44px 24px;
+  width: 92%;
+  max-width: 1320px;
+}
+.edition-grid article,
+.edition-grid > a:only-child {
+  max-width: 520px;
+  margin: auto;
+  text-align: center;
+  width: 100%;
+}
+.edition-grid article {
+  align-self: start;
+  margin-top: 0;
+}
+.edition-grid article p {
+  margin-top: 14px;
+}
+.edition-grid article .bottle-pair {
+  height: 230px;
+}
+.edition-page nav,
+.quiz-end .edition-tools {
+  justify-content: center;
+  padding: 18px 5% 50px;
+}
+.edition-grid article h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.portrait-quiz {
+  margin: 35px auto 55px;
+}
+.quiz-stage {
+  grid-template-columns: 42% 1fr;
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0;
+}
+.quiz-options button {
+  background: white;
+  border: 1px solid #29272130;
+  padding: 13px;
+  font-size: 15px;
+}
+.quiz-options button:is(:focus-visible, :hover) {
+  background: #292721;
+  color: white;
+}
+.quiz-content > button {
+  font-size: 14px;
+}
+.quiz-content button:disabled {
+  visibility: hidden;
+}
+.quiz-end .house-action {
+  margin: 20px auto 0;
+}
+@media (max-width: 760px) {
+  .edition-cover,
+  .quiz-stage {
+    grid-template-columns: 1fr;
+  }
+  .edition-cover article,
+  .quiz-content {
+    padding: 28px 7%;
+  }
+  .quiz-stage .edition-photo {
+    width: 100%;
+    aspect-ratio: 2.4;
+    background-size: 300% 480%;
+  }
+  .quiz-options button {
+    padding: 12px 3px;
+  }
+  .sig-home .stone-view,
+  .sig-home .discovery-pair {
+    grid-row: 1;
+  }
+  .sig-home #campaign .caption .studio-film {
+    margin: 7px auto 0;
+  }
+  .house-compare .bottle-pair {
+    height: 122px;
+  }
+  .house-editorial .edition-link {
+    font-size: 10px;
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lift-edition {
+    from {
+      opacity: 0.25;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .house-drop,
+  .house-drop .nav-merit-row,
+  .quiz-content,
+  .quiz-end,
+  .studio-box .edition-reveal,
+  .edition-cover article,
+  .edition-turn,
+  .house-stone .bottle-pair {
+    animation: lift-edition 0.45s ease-out both;
+  }
+  .house-drop .nav-merit-row {
+    animation-delay: 0.07s;
+  }
+  @supports (animation-timeline: view()) {
+    .studio-box > img.edition-reveal,
+    .edition-cover .edition-photo,
+    .blotter-photo {
+      animation: studio-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .stone-view .bottle-pair {
+      animation: stone-depth linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottle-pair > img,
+  .house-drop *,
+  .studio-card * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.house-editorial .bottle-pair {
+  height: clamp(90px, 12vw, 176px);
+  margin-block: 14px;
+}
+.house-selection .nav-merit-thumb .bottle-pair > img + img,
+.house-drop .nav-merit-thumb .bottle-pair > img + img {
+  scale: 1.22;
+}
+.studio-card:focus-visible {
+  outline: 1px solid #655c50;
+  outline-offset: 4px;
+}
+.studio-card img {
+  mix-blend-mode: multiply;
+}
+@media (min-width: 761px) {
+  .house-editorial .bottle-pair {
+    margin-block: 23px;
+  }
+}
+@media (max-width: 440px) {
+  .turn-control {
+    min-width: 46px;
+  }
+  .studio-expand {
+    padding: 8px 10px;
+  }
+}
+
+.edition-film {
+  text-align: center;
+  padding: 48px 5%;
+  background: #faf8f4;
+}
+.sig-home .edition-film h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 18px auto;
+}
+.sig-home .edition-film p {
+  margin: 0 auto 18px;
+  max-width: 48ch;
+}
+.edition-film .studio-film {
+  font:
+    400 12px Jost,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 15px 20px;
+  background: #292721;
+  color: white;
+}
+
+@media (max-width: 760px) {
+  .sig-home #start.house-story > section[style*='grid'] {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    padding: 40px 6% !important;
+  }
+}

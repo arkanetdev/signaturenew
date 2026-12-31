@@ -1,5 +1,6 @@
 'use client';
 
+import { BottlePair } from './BottlePair';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -11,11 +12,14 @@ import { HouseFooter } from './HouseFooter';
 import './signature-home.css';
 import './house.css';
 import './atelier.css';
+import './editions.css';
 
 type Entry = {
   slug: string;
   name: string;
   image: string;
+  hoverImage?: string;
+  pyramid?: { top?: string[]; heart?: string[]; base?: string[] };
   notes: string[];
   size: string;
   category?: string;
@@ -74,6 +78,14 @@ export function House({
   useEffect(() => {
     function sync() {
       try {
+        const chosen: unknown = JSON.parse(localStorage.getItem('signature-compare') || '[]');
+        if (Array.isArray(chosen))
+          setCompare(
+            entries
+              .map((p) => p.slug)
+              .filter((slug) => chosen.includes(slug))
+              .slice(0, 3),
+          );
         const list: string[] = JSON.parse(localStorage.getItem('sig-wishlist') || '[]');
         setSaved(
           entries
@@ -146,9 +158,15 @@ export function House({
     } catch {}
   }
   function pick(slug: string) {
-    setCompare((old) =>
-      old.includes(slug) ? old.filter((x) => x !== slug) : old.length < 3 ? [...old, slug] : old,
-    );
+    const next = compare.includes(slug)
+      ? compare.filter((x) => x !== slug)
+      : compare.length < 3
+        ? [...compare, slug]
+        : compare;
+    setCompare(next);
+    try {
+      localStorage.setItem('signature-compare', JSON.stringify(next));
+    } catch {}
   }
   const notes = Array.from(new Set(entries.flatMap((p) => p.notes)))
     .filter(Boolean)
@@ -231,6 +249,12 @@ export function House({
   );
   const discover = (
     <div className="house-links">
+      {compare.length > 0 && (
+        <button onClick={() => open('Compare')}>Compare ({compare.length}/3)</button>
+      )}
+      <Link href="/stone-to-scent" onClick={close}>
+        From stone to scent
+      </Link>
       <Link href="/#icons" onClick={close}>
         Signature Icons
       </Link>
@@ -375,7 +399,9 @@ export function House({
           </div>
         </div>
       </header>
-      <div key={path} className="studio-page">{children}</div>
+      <div key={path} className="studio-page">
+        {children}
+      </div>
       <HouseFooter />
       <dialog
         ref={dialog}
@@ -424,7 +450,7 @@ export function House({
                   {results.map((p) => (
                     <div key={p.slug}>
                       <Link href={'/collection/' + p.slug} onClick={close}>
-                        <Image width={100} height={120} src={p.image} alt="" />
+                        <BottlePair image={p.image} hoverImage={p.hoverImage} />
                         <div>
                           <strong>{p.name}</strong>
                           <p>{p.tagline}</p>
@@ -432,7 +458,17 @@ export function House({
                             <>
                               <p>{p.category}</p>
                               <p>{p.size}</p>
-                              <p>{p.notes.join(' · ') || 'Notes unavailable'}</p>
+                              {p.notes.length ? (
+                                (['top', 'heart', 'base'] as const).map((k) => (
+                                  <p key={k}>
+                                    <b>{k.toUpperCase()}</b>
+                                    <br />
+                                    {p.pyramid?.[k]?.join(' · ') || '—'}
+                                  </p>
+                                ))
+                              ) : (
+                                <p>Notes unavailable</p>
+                              )}
                             </>
                           )}
                         </div>

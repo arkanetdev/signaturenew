@@ -1,7 +1,8 @@
 'use client';
 
-import {Consultation} from '@/components/Atelier';
-import { useState } from 'react';
+import { Consultation } from '@/components/Atelier';
+import { whatsapp } from '@/data/styleGuide';
+import { useState, useEffect } from 'react';
 import { boutiqueUrl } from '@/data/elixir';
 
 const locations = [
@@ -13,14 +14,29 @@ const locations = [
 ];
 
 export default function Boutiques() {
+  const [product, setProduct] = useState('');
+  useEffect(() => {
+    const value = new URLSearchParams(location.search).get('product');
+    if (value && /^[a-z0-9-]{1,60}$/.test(value)) setProduct(value.replaceAll('-', ' '));
+  }, []);
   const [place, setPlace] = useState('');
   const cities = Array.from(new Set(locations.map(([country, city]) => city + ', ' + country)));
   return (
     <main className="house-guide">
       <small>Signature · Elixir Beauty</small>
       <h1>Find a boutique</h1>
-      <p>Contact the boutique before your visit to confirm Signature stock and testers.</p>
-      <a href="tel:+971567117700">Call Elixir · +971 56 711 7700</a><Consultation/><select aria-label="City and country" value={place} onChange={(e) => setPlace(e.target.value)}>
+      <p>
+        Ask Elixir to confirm stock and testers{' '}
+        {product && (
+          <>
+            for <strong className="capitalize">Signature {product}</strong>{' '}
+          </>
+        )}
+        before your visit.
+      </p>
+      <a href="tel:+971567117700">Call Elixir · +971 56 711 7700</a>
+      <Consultation name={product ? 'Signature ' + product : undefined} />
+      <select aria-label="City and country" value={place} onChange={(e) => setPlace(e.target.value)}>
         <option value="">All locations</option>
         {cities.map((city) => (
           <option key={city}>{city}</option>
@@ -36,6 +52,22 @@ export default function Boutiques() {
               </small>
               <h2>{mall}</h2>
               <p>{address}</p>
+              <a
+                className="edition-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={whatsapp(
+                  'Hello Elixir, can you confirm stock and testers for Signature ' +
+                    (product || 'fragrances') +
+                    ' at ' +
+                    mall +
+                    ', ' +
+                    city +
+                    '?',
+                )}
+              >
+                Ask about stock ↗
+              </a>
               <a
                 href={
                   'https://www.google.com/maps/search/?api=1&query=' +

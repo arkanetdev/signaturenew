@@ -32,6 +32,7 @@ export async function FragranceShowcase() {
                   height={1600}
                   priority
                 />
+                {product.hoverImage&&<Image className="showcase-pack" src={product.hoverImage} alt="" width={420} height={420}/>}
                 <span aria-hidden="true">{name}</span>
               </Link>
             );

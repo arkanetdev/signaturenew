@@ -15,6 +15,7 @@ export async function GET(req: Request) {
       const price = card?.match(
         /<sale-price[^>]*>\s*(?:<span[^>]*>[^<]*<\/span>)?\s*([\d,.]+ AED)\s*<\/sale-price>/i,
       )?.[1];
+      if (card && />\s*Sold out\s*</i.test(card)) return Response.json({ price, available: false });
       if (price)
         return Response.json({
           price,

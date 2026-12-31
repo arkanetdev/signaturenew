@@ -7,6 +7,7 @@ export interface CategoryItem {
   tagline: string;
   description: string;
   image?: string;
+  hoverImage?: string;
   order?: number;
   accent?: string;
   status: 'Active' | 'Inactive';

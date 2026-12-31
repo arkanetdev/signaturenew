@@ -1,8 +1,9 @@
 'use client';
 
+import {BottlePair} from './BottlePair';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+
 import { useHouse } from './House';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
@@ -142,9 +143,9 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
             <div>
               <div className="house-intro">{selected.tagline}</div>
               <h1 className="heading-section uppercase mb-3">{selected.name}</h1>
-              <p>{descriptions[selected.id] || selected.description}</p>
+              <p>{descriptions[selected.id] || selected.description}</p><Link className="edition-link" href={'/editions/'+selected.slug}>Collection story ↗</Link>
             </div>
-            {selected.image && <Image width={460} height={300} priority src={selected.image} alt="" unoptimized={selected.image.startsWith('https://')} />}
+            {selected.image && <Link aria-label={'Explore '+selected.name+' story'} href={'/editions/'+selected.slug}><BottlePair image={selected.image} hoverImage={selected.hoverImage}/></Link>}
           </div> : <h1 className="heading-section uppercase mb-3">All Collections</h1>}
           <nav ref={strip} aria-label="Collections"  className="house-strip">
             {[{ id: 'all', slug: '', name: 'All Collections' }, ...categories].map(c => (

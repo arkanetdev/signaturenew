@@ -23,7 +23,7 @@ export default async function RootLayout({
 }>) {
   const {categories, products} = await publicCatalogue();
   const entries = products.map(p => ({
-    name:wishlistName(p), slug:p.slug, size:p.size, category:p.category, tagline:p.tagline, image:p.image,
+    name:wishlistName(p), slug:p.slug, size:p.size, category:p.category, tagline:p.tagline, image:p.image,hoverImage:p.hoverImage,pyramid:p.notes,
     notes:[...(p.notes?.top||[]), ...(p.notes?.heart||[]), ...(p.notes?.base||[])],
   }));
   return (

@@ -54,14 +54,14 @@ export function ProductCard({
             draggable={false}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className={`object-contain object-center transition-all duration-500 ease-out ${
-              hoverImage ? 'group-hover:opacity-0 group-hover:scale-95' : 'group-hover:scale-105'
+              hoverImage ? 'group-hover:opacity-0 group-focus-visible:opacity-0 group-hover:scale-95' : 'group-hover:scale-105'
             } pointer-events-none select-none`}
           />
         </div>
 
         {/* 2. Hover Packaging Box Cover */}
         {hoverImage && (
-          <div className="absolute inset-0 bg-[#fafafa] p-3 sm:p-3.5 md:p-4 overflow-hidden flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out z-10">
+          <div className="absolute inset-0 bg-[#fafafa] p-3 sm:p-3.5 md:p-4 overflow-hidden flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500 ease-out z-10">
             <div className="relative w-full h-full flex items-center justify-center">
               <Image
                 src={hoverImage}
@@ -75,16 +75,7 @@ export function ProductCard({
           </div>
         )}
 
-        {/* 3. Bottom-Center Hover Button */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 opacity-0 group-hover:opacity-100 translate-y-1.5 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
-          <div className="h-8 sm:h-8.5 px-4 sm:px-5 rounded-full bg-white text-[#000000] border border-black/10 shadow-md flex items-center justify-center">
-            <span className="text-[10.5px] sm:text-[11px] font-body font-medium tracking-wider uppercase whitespace-nowrap">
-              EXPLORE SCENT
-            </span>
-          </div>
-        </div>
       </div>
-
       {/* Clean Product Lockup */}
       <div className="mt-4.5 text-center sm:text-left px-1 flex flex-col items-center sm:items-start select-none">
         <h3 className="card-title text-[13px] sm:text-[16px] uppercase text-[#000000] group-hover:text-neutral-600 transition-colors mb-1 font-normal tracking-widest text-center sm:text-left">

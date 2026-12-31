@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { BottlePair } from './BottlePair';
 import { categoryHref, type CategoryItem } from '@/data/categories';
 
 export function CollectionCards({
@@ -15,16 +15,7 @@ export function CollectionCards({
         {categories.map((c) => (
           <Link key={c.id} className="nav-merit-item" href={categoryHref(c.slug)} onClick={close}>
             <span className="nav-merit-thumb">
-              {c.image && (
-                <Image
-                  src={c.image}
-                  alt=""
-                  width={190}
-                  height={120}
-                  sizes="(max-width: 700px) 36vw, 15vw"
-                  unoptimized={c.image.startsWith('https://')}
-                />
-              )}
+              {c.image && <BottlePair image={c.image} hoverImage={c.hoverImage} />}
             </span>
             <strong className="nav-merit-title">{c.name}</strong>
             <span className="nav-merit-sub">{c.tagline}</span>

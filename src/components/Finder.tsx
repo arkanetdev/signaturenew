@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { ProductCardItem } from '@/data/products';
+import { PortraitQuiz } from './PortraitQuiz';
 import { ProductCard } from './ProductCard';
 
 export function Finder({ items }: { items: ProductCardItem[] }) {
@@ -21,6 +22,8 @@ export function Finder({ items }: { items: ProductCardItem[] }) {
     <main className="house-guide">
       <small>Fragrance finder</small>
       <h1>Find your Signature</h1>
+      <PortraitQuiz items={items} />
+      <h2>Explore by ingredient</h2>
       <p>Start with a scent family, then select up to three notes you love.</p>
       <select
         aria-label="Scent family"

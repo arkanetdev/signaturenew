@@ -1,6 +1,7 @@
 'use client';
 
-import {Viewer,Stones} from '@/components/Atelier';
+import { BottlePair } from './BottlePair';
+import { Viewer, Stones } from '@/components/Atelier';
 import React, { useEffect, useRef, useState } from 'react';
 import { getImageProps } from 'next/image';
 import { CollectionCards } from './CollectionCards';
@@ -11,46 +12,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import './signature-home.css';
 
-const IMAGES: Record<string, string> = {
-  'ambre-mini-box': '/assets/ambre-mini-box.webp',
-  'aura-mini-box': '/assets/aura-mini-box.webp',
-  'celi-mini-box': '/assets/celi-mini-box.webp',
-  'chamonix-diffuser': '/assets/chamonix-diffuser.webp',
-  'charm-mini-box': '/assets/charm-mini-box.webp',
-  'cote-d-azur-diffuser': '/assets/cote-d-azur-diffuser.webp',
-  'diamond-diffuser': '/assets/diamond-diffuser.webp',
-  'diamond-mini-box': '/assets/diamond-mini-box.webp',
-  'discovery-set': '/assets/discovery-set.webp',
-  'jade-diffuser': '/assets/jade-diffuser.webp',
-  'jade-mini-box': '/assets/jade-mini-box.webp',
-  'muse-mini-box': '/assets/muse-mini-box.webp',
-  'musk-mini-box': '/assets/musk-mini-box.webp',
-  'onyx-mini-box': '/assets/onyx-mini-box.webp',
-  'opal-mini-box': '/assets/opal-mini-box.webp',
-  'oud-mini-box': '/assets/oud-mini-box.webp',
-  'paradiso-mini-box': '/assets/paradiso-mini-box.webp',
-  'rose-mini-box': '/assets/rose-mini-box.webp',
-  'santal-mini-box': '/assets/santal-mini-box.webp',
-  'sapphire-mini-box': '/assets/sapphire-mini-box.webp',
-  'st-tropez-diffuser': '/assets/st-tropez-diffuser.webp',
-  'homme-limited-edition': '/images/products/homme-limited-edition-bottle.webp',
-  'femme-ivory': '/images/products/femme-ivory-bottle.webp',
-  'femme-blush': '/images/products/femme-blush-bottle.webp',
-  'homme-silver': '/images/products/homme-silver-bottle.webp',
-  'homme-noir': '/images/products/homme-noir-bottle.webp',
-  'signature-rouge': '/images/products/signature-rouge-bottle.webp',
-  'signature-gold': '/images/products/gold-bottle.webp',
-};
-
-const GEM = ['Jade', 'Diamond', 'Ambre', 'Onyx', 'Opal', 'Sapphire'];
-const LIGHTS = ['Celi', 'Muse', 'Aura', 'Charm', 'Paradiso'];
-const ALL_PERFUMES = [...GEM, ...LIGHTS, 'Oud', 'Musk', 'Rose', 'Santal'];
 const editions = [
   {
     word: 'HOMME',
     title: 'Homme Limited Edition',
     copy: 'A collector’s eau de parfum crafted with warmth, depth, and refined presence.',
-    img: '/images/products/homme-limited-edition-bottle.webp',
     href: '/collection/homme-limited-edition',
     bg: '#f3ede4',
   },
@@ -58,7 +24,6 @@ const editions = [
     word: 'IVORY',
     title: 'Signature Femme Ivory',
     copy: 'Soft luminous elegance bottled in an alabaster silhouette.',
-    img: '/images/products/femme-ivory-bottle.webp',
     href: '/collection/femme-ivory',
     bg: '#f6f2ed',
   },
@@ -66,7 +31,6 @@ const editions = [
     word: 'BLUSH',
     title: 'Signature Femme Blush',
     copy: 'Delicate floral radiance encased in a rose-tinted flacon.',
-    img: '/images/products/femme-blush-bottle.webp',
     href: '/collection/femme-blush',
     bg: '#f5eceb',
   },
@@ -74,7 +38,6 @@ const editions = [
     word: 'SILVER',
     title: 'Signature Homme Silver',
     copy: 'Crisp modern clarity with a cool metallic edge.',
-    img: '/images/products/homme-silver-bottle.webp',
     href: '/collection/homme-silver',
     bg: '#eef0f1',
   },
@@ -82,7 +45,6 @@ const editions = [
     word: 'NOIR',
     title: 'Signature Homme Noir',
     copy: 'Deep nocturnal intensity with understated French poise.',
-    img: '/images/products/homme-noir-bottle.webp',
     href: '/collection/homme-noir',
     bg: '#ecebe9',
   },
@@ -90,7 +52,6 @@ const editions = [
     word: 'ROUGE',
     title: 'Signature Rouge',
     copy: 'A graduated crimson flacon presented in a red velvet coffret.',
-    img: '/images/products/signature-rouge-bottle.webp',
     href: '/collection/signature-rouge',
     bg: '#f5ebee',
   },
@@ -139,13 +100,6 @@ const campaigns = [
   },
 ];
 
-function getPic(name: string): string {
-  const key =
-    name.toLowerCase().replace('côte d’azur', 'cote-d-azur').replaceAll(' ', '-') +
-    (ALL_PERFUMES.includes(name) ? '-mini-box' : '');
-  return IMAGES[key] ?? '/assets/discovery-set.webp';
-}
-
 function getProductSlug(name: string): string {
   const n = name.toLowerCase().replace('côte d’azur', 'cote-d-azur').trim();
   const map: Record<string, string> = {
@@ -192,6 +146,10 @@ export function SignatureHomePage({
   products: Product[];
 }) {
   const visible = (slug: string) => products.some((p) => p.slug === slug);
+  const pair = (slug: string) => {
+    const item = products.find((p) => p.slug === slug);
+    return item && <BottlePair image={item.image} hoverImage={item.hoverImage} alt={item.name} />;
+  };
   const enabled = (id: string) => categories.some((c) => c.id === id);
   const diffusers = [
     { name: 'Diamond', desc: 'Lemon · Incense · Oud' },
@@ -310,7 +268,10 @@ export function SignatureHomePage({
               <p>{currentCampaign.copy}</p>
               <button className="cta solid" onClick={() => openDetail(currentCampaign.name)}>
                 Discover {currentCampaign.name}
-              </button><Viewer label="Signature campaign" onPlay={()=>setPaused(true)}/>
+              </button>
+              {currentCampaign.name === 'Jade' && (
+                <Viewer label="Jade in motion · 3D study" onPlay={() => setPaused(true)} />
+              )}
             </div>
             <div className="switches" role="group" aria-label="Choose a fragrance">
               <button
@@ -350,7 +311,7 @@ export function SignatureHomePage({
               .filter((x) => visible(getProductSlug(x)))
               .map((item) => (
                 <button key={item} onClick={() => openDetail(item)}>
-                  <img loading="lazy" alt="" src={getPic(item)} />
+                  {pair(getProductSlug(item))}
                   <h3>{item}</h3>
                   <span>{products.find((p) => p.slug === getProductSlug(item))?.tagline}</span>
                 </button>
@@ -377,7 +338,7 @@ export function SignatureHomePage({
         </section>
 
         {enabled('gemstone') && (
-          <Stones products={products.filter(p=>p.categoryId==='gemstone')}/>
+          <Stones products={products.filter((p) => p.categoryId === 'gemstone')} />
         )}
         {enabled('lights') && (
           <section className="band">
@@ -400,7 +361,7 @@ export function SignatureHomePage({
           <small>By scent</small>
           <h2>Find your Signature</h2>
           <Link className="cta" href="/discover">
-            Explore your notes
+            Take the fragrance quiz
           </Link>
         </div>
         {SPOTLIGHTS.length > 0 && (
@@ -432,12 +393,13 @@ export function SignatureHomePage({
             <div key={`word-${spotIdx}`} className="sig-spotlight-word sig-spot-anim" aria-hidden="true">
               {SPOTLIGHTS[spotIdx].word}
             </div>
-            <img
-              key={`img-${spotIdx}`}
-              src={SPOTLIGHTS[spotIdx].img}
-              alt={SPOTLIGHTS[spotIdx].title}
+            <Link
+              key={spotIdx}
               className="sig-spotlight-bottle sig-spot-bottle-anim"
-            />
+              href={SPOTLIGHTS[spotIdx].href}
+            >
+              {pair(SPOTLIGHTS[spotIdx].href.split('/').pop()!)}
+            </Link>
             <div className="sig-spotlight-meta">
               <p key={`copy-${spotIdx}`} className="sig-spotlight-copy sig-spot-anim">
                 <strong>{SPOTLIGHTS[spotIdx].title}</strong>
@@ -540,12 +502,7 @@ export function SignatureHomePage({
                 className="sig-diff-stage"
                 onClick={() => openDetail(`${diffusers[diffIdx].name} Diffuser`)}
               >
-                <img
-                  key={diffIdx}
-                  src={getPic(`${diffusers[diffIdx].name} Diffuser`)}
-                  alt={`${diffusers[diffIdx].name} Reed Diffuser`}
-                  className="sig-spot-anim"
-                />
+                {pair(getProductSlug(diffusers[diffIdx].name + ' Diffuser'))}
                 <span className="sig-diff-caption">{diffusers[diffIdx].name} · Home Fragrance</span>
               </button>
             </div>
@@ -562,11 +519,9 @@ export function SignatureHomePage({
                 Discover the set
               </button>
             </article>
-            <img
-              loading="lazy"
-              src="/assets/discovery-set.webp"
-              alt="Open black presentation box with perfume samples"
-            />
+            <Link href="/collection/discovery-set" className="discovery-pair">
+              {pair('discovery-set')}
+            </Link>
           </section>
         )}
         <div className="house-visit">

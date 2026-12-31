@@ -276,8 +276,19 @@ export async function publicCatalogue() {
   const categories = all.filter(c => c.status === 'Active')
     .sort((a,b) => (a.order ?? 999) - (b.order ?? 999));
   const products = records.filter(p => p.status === 'Active' && categories.some(c => c.id === p.categoryId));
+  const display = products.map(p=>{
+    if (p.image==='/assets/celi-mini-box.webp'||p.image==='/assets/discovery-set.webp'||/^\/assets\/(jade|diamond|chamonix|st-tropez|cote-d-azur)-diffuser\.webp$/.test(p.image))
+      return {...p,image:'/bottle/'+p.slug,hoverImage:p.image};
+    if(p.image.endsWith('-duo-transparent.webp')&&p.hoverImage?.endsWith('-duo-main.webp'))
+      return {...p,hoverImage:'/assets/'+p.slug+'-mini-box.webp'};
+    return p;
+  });
+  const covers=categories.map(c=>{
+    const hero=display.find(p=>p.categoryId===c.id&&[p.hoverImage,p.image].includes(c.image||''))||display.find(p=>p.categoryId===c.id);
+    return hero?{...c,image:hero.image,hoverImage:hero.hoverImage}:c;
+  });
   // Elixir lists Celi as a duo. Keep the original CMS copy until packaging is confirmed.
-  return { categories, products: products.map(p => p.slug === 'celi' ? {
+  return { categories:covers, products: display.map(p => p.slug === 'celi' ? {
     ...p,
     size:p.size.replace(/\s*\+ FUNNEL/i,''),
     name:p.name.replace(/\s*\+ Funnel/i,''),

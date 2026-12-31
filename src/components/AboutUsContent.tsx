@@ -2,12 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import {Viewer} from './Atelier';
 import './signature-home.css';
 
 export function AboutUsContent() {
   return (
     <div className="sig-home">
-      <div id="start">
+      <div id="start" className="house-story">
         {/* 1. Editorial Hero */}
         <section
           style={{
@@ -128,6 +129,7 @@ export function AboutUsContent() {
           </div>
         </section>
 
+        <section className="edition-film"><small>In the design studio</small><h2>Inside the cap</h2><p>See the layers of our digital Jade model, from the stepped metal edges to the soft band at the centre.</p><Viewer craft label="The making of the 3D flacon"/></section>
         {/* 4. The Perfumer */}
         <section
           style={{
@@ -170,7 +172,11 @@ export function AboutUsContent() {
           </div>
         </section>
 
-        {/* 5. CTA Band */}
+        <section className="edition-cover">
+          <div className="blotter-photo" role="img" aria-label="Two scent strips held in the light"/>
+          <article><small>Inside the atelier</small><h2>The blotter test</h2><p>Try Jade and Opal on separate paper strips. Give each one a little air. Look for the brightness of bergamot on the first strip and the rose and jasmine of Opal on the second. Set them aside and return later to compare the traces of vanilla.</p>
+          <Link href="/stone-to-scent" className="edition-link">From stone to scent →</Link></article>
+        </section>
         <section
           style={{
             background: '#f3ede4',
@@ -189,7 +195,7 @@ export function AboutUsContent() {
               margin: '0 auto 28px',
             }}
           >
-            Explore all 30 creations across our Gemstone Collection, Lights Collection, Femme
+            Explore the Gemstone Collection, Lights Collection, Power of Scent, Femme
             &amp; Homme editions, Reed Diffusers, and Discovery Coffret.
           </p>
           <Link href="/collection" className="cta solid">

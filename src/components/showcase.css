@@ -180,3 +180,21 @@
     transition: none;
   }
 }
+
+.showcase-bottle img.showcase-pack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.showcase-bottle img {transition: opacity .35s,transform .55s ease}
+.showcase-bottle:focus-visible img:first-child {opacity:0}
+.showcase-bottle:focus-visible img.showcase-pack {opacity:1}
+@media(hover:hover){
+  .showcase-bottle:hover img:first-child {opacity:0}
+  .showcase-bottle:hover img.showcase-pack {opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.showcase-bottle img{transition:none}}
