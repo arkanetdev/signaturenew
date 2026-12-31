@@ -3427,3 +3427,16 @@
 
 .sig-home #start > section#gemstone-edit,
 .sig-home #start > section#lights-edit {padding:0 !important;scroll-margin-top:80px}
+
+.gem-page #gemstone-edit {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;
+  font-family:Jost,sans-serif;
+}
+.gem-page #gemstone-edit .gem-panel h2 {letter-spacing:.07em}
+.gem-page #gemstone-edit .gem-panel small {font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.gem-page #gemstone-edit .gem-panel>div:first-child {color:white}
+details.house-guide.gem-quiz {padding:28px 0}
+.gem-quiz summary {cursor:pointer;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+@media(max-width:850px){.gem-page #gemstone-edit{grid-template-columns:1fr}}

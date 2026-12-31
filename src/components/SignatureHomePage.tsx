@@ -1,5 +1,6 @@
 'use client';
 
+import { GemstoneEdit } from './GemstoneEdit';
 import { BottlePair } from './BottlePair';
 import React, { useEffect, useRef, useState } from 'react';
 import { getImageProps } from 'next/image';
@@ -144,9 +145,7 @@ export function SignatureHomePage({
     return item && <BottlePair image={item.image} hoverImage={item.hoverImage} alt={item.name} />;
   };
   const enabled = (id: string) => categories.some((c) => c.id === id);
-  const [stone, setStone] = useState('jade');
   const gems = products.filter(p => p.categoryId === 'gemstone');
-  const gem = gems.find(p => p.slug === stone) ?? gems[0];
   const [diffIdx, setDiffIdx] = useState(0);
   const diffusers = [
     { name: 'Diamond', desc: 'Lemon · Incense · Oud' },
@@ -330,27 +329,7 @@ export function SignatureHomePage({
           </div>
         </section>
 
-        {gem && (
-          <section id="gemstone-edit" aria-label="From stone to scent">
-            <Link className="gem-scene" href={'/collection/' + gem.slug} data-stone={gem.slug}>
-              <img key={gem.slug} loading="lazy" alt={gem.name}
-                src={gem.slug === 'jade' ? '/assets/jade-sunset.png' : gem.image} />
-            </Link>
-            <div className="gem-panel">
-              <div aria-live="polite">
-                <small>From stone to scent</small>
-                <h2>{gem.slug}</h2>
-                <p>{gem.slug === 'jade' ? 'Bergamot, Bourbon vanilla and white musk' :
-                  [gem.notes?.top?.[0], gem.notes?.heart?.[0], gem.notes?.base?.[0]].filter(Boolean).join(' · ') || gem.tagline}</p>
-                <Link href={'/collection/' + gem.slug}>Discover {gem.slug}</Link>
-              </div>
-              <div className="gem-choices" role="group" aria-label="Choose a gemstone fragrance">
-                {gems.map(item => <button key={item.slug} aria-pressed={gem.slug === item.slug}
-                  onClick={() => setStone(item.slug)}>{item.slug}</button>)}
-              </div>
-            </div>
-          </section>
-        )}
+        <GemstoneEdit gems={gems} campaign />
         {enabled('lights') && (
           <section className="band" id="lights-edit">
             <img
