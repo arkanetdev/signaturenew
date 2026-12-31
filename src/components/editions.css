@@ -504,3 +504,8 @@
 .coffret-visual{width:min(68%,290px)}
 .scent-coffret .edition-link{margin:auto}
 }
+
+/* Level the Diamond flacon independently of hover transforms and packaging. */
+img[src="/images/products/diamond-duo-transparent.webp"] {
+  rotate: -1.25deg;
+}
