@@ -159,7 +159,6 @@ export function SignatureHomePage({
   const [slide, setSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState<number | null>(null);
   const [spotIdx, setSpotIdx] = useState(0);
-  const [diffIdx, setDiffIdx] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -462,60 +461,37 @@ export function SignatureHomePage({
         )}
 
         {diffusers.length > 0 && (
-          <section className="chapter sig-home-diff" id="home">
-            <div className="sig-diff-layout">
-              <div className="sig-diff-copy">
-                <small>Reed Diffusers</small>
-                <h2>Signature at home</h2>
-                <p>
-                  Architectural glass vessels designed to scent living spaces with quiet, enduring
-                  presence.
-                </p>
-                <div className="sig-diff-tabs" role="tablist" aria-label="Choose a diffuser">
-                  {diffusers.map((d, idx) => (
-                    <button
-                      key={d.name}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === diffIdx}
-                      className={idx === diffIdx ? 'active' : ''}
-                      onClick={() => setDiffIdx(idx)}
-                    >
-                      <span>{d.name}</span>
-                      <small>{d.desc}</small>
-                    </button>
-                  ))}
-                </div>
-                <button className="cta" onClick={() => goToCollection(4)}>
-                  {diffusers.length === 5 ? 'Explore all five diffusers' : 'Explore diffusers'}
-                </button>
-              </div>
-              <button
-                type="button"
-                className="sig-diff-stage"
-                onClick={() => openDetail(`${diffusers[diffIdx].name} Diffuser`)}
-              >
-                {pair(getProductSlug(diffusers[diffIdx].name + ' Diffuser'))}
-                <span className="sig-diff-caption">{diffusers[diffIdx].name} · Home Fragrance</span>
-              </button>
+          <div role="region" aria-labelledby="home-title" id="home" className="scent-shelf">
+            <div className="shelf-heading">
+              <div><small>Reed diffusers</small><h2 id="home-title">Signature at home</h2></div>
+              <Link className="edition-link" href="/collection?category=home-fragrances">View all →</Link>
             </div>
-          </section>
+            <div className="shelf-products">
+              {diffusers.map(({name,desc}) => {
+                const slug = getProductSlug(name + ' Diffuser');
+                return (
+                  <Link key={slug} href={'/collection/' + slug}>
+                    {pair(slug)}
+                    <strong>{name}</strong>
+                    <span>{desc}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         )}
-
         {visible('discovery-set') && (
-          <section className="band gift">
-            <article>
-              <small>Signature · Paris</small>
-              <h2>The Discovery Set</h2>
-              <p>Wear a different fragrance each day and see which one stays with you.</p>
-              <button className="cta" onClick={() => openDetail('Discovery Set')}>
-                Discover the set
-              </button>
-            </article>
-            <Link href="/collection/discovery-set" className="discovery-pair">
+          <div role="region" aria-labelledby="coffret-title" className="scent-coffret">
+            <Link href="/collection/discovery-set" className="coffret-visual">
               {pair('discovery-set')}
             </Link>
-          </section>
+            <div>
+              <small>Signature · Paris</small>
+              <h2 id="coffret-title">The Discovery Set</h2>
+              <p>Wear a different fragrance each day and see which one stays with you.</p>
+              <Link href="/collection/discovery-set" className="edition-link">Discover the set →</Link>
+            </div>
+          </div>
         )}
         <div className="house-visit">
           <small>Experience Signature</small>

@@ -473,3 +473,34 @@
   background: #f5f5f5;
   padding: 20px;
 }
+
+.sig-home #start.signature-front :is(.scent-shelf,.scent-coffret){
+ width:92%;max-width:1540px;margin:auto;padding:clamp(24px,2.4vw,40px) 0;
+ border-top:1px solid #29272124;text-align:left;
+}
+.sig-home #start :is(.scent-shelf,.scent-coffret) h2{
+ font:300 clamp(24px,2.2vw,36px)/1.18 Jost,sans-serif;letter-spacing:.05em;margin:7px 0 0;
+}
+.shelf-heading{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.shelf-heading .edition-link{white-space:nowrap}
+.shelf-products{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:23px;text-align:center}
+.shelf-products>a{min-width:0;display:block}
+.sig-home #start .shelf-products .bottle-pair{height:clamp(180px,15vw,246px);background:#faf8f4;overflow:hidden}
+.sig-home #start .shelf-products .bottle-pair img{padding:6% 0;mix-blend-mode:multiply}
+.shelf-products strong{display:block;margin:13px 0 4px;font:400 15px Jost,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.shelf-products a>span:last-child{font:400 13px Jost,sans-serif;color:#655c50}
+.scent-coffret{display:flex;justify-content:center;align-items:center;gap:clamp(30px,7vw,120px)}
+.coffret-visual{display:block;width:min(36%,420px);aspect-ratio:1.34;overflow:hidden}
+.sig-home #start .coffret-visual .bottle-pair img{height:179%;max-height:none;top:-50%}
+.sig-home #start .scent-coffret p{font:400 16px/1.55 Jost,sans-serif;max-width:39ch;color:#655c50;margin:14px 0 22px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.sig-home #start .shelf-products a:hover img{transform:scale(1.06)}
+}
+@media(max-width:760px){
+.shelf-products{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:43%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px}
+.shelf-products>a{scroll-snap-align:start}
+.shelf-heading .edition-link{font-size:10px}
+.sig-home #start.signature-front .scent-coffret{flex-direction:column;gap:18px;text-align:center}
+.coffret-visual{width:min(68%,290px)}
+.scent-coffret .edition-link{margin:auto}
+}
