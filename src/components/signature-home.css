@@ -4884,28 +4884,65 @@ html[data-nav-tone='dark'] header.house-bar img[alt*="Signature"] {
   filter: brightness(0) invert(1) !important;
 }
 
-/* Single Crisp Separation Line + Amouage-Matched Relight Plaster for Femme & Homme */
+/* Redesigned Atelier Gallery for Femme & Homme — Seamless Plaster, Balanced Height & Editorial Details */
 .sig-home #start > section#editions-femme.sig-amouage-section {
   background-color: #f4f0e8 !important;
   background-image: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-top: 1px solid rgba(58, 53, 48, 0.14) !important;
+  border-bottom: 0 !important;
 }
 
 .sig-home #editions-femme .sig-amouage-head {
   background-color: #f4f0e8 !important;
   background-image: none !important;
+  padding: 36px 5vw 28px !important;
+  text-align: center !important;
+}
+
+.sig-home #editions-femme .sig-amouage-head small {
+  font-size: 9.5px !important;
+  letter-spacing: 0.28em !important;
+  color: #8f7942 !important;
+  margin-bottom: 8px !important;
+}
+
+.sig-home #editions-femme .sig-amouage-head h2 {
+  font-size: clamp(26px, 2.6vw, 38px) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.14em !important;
+  color: #191613 !important;
+  margin: 0 !important;
 }
 
 .sig-home #editions-femme .sig-amouage-grid {
-  border-top: 1px solid rgba(58, 53, 48, 0.45) !important;
+  position: relative;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  border-top: 1px solid rgba(58, 53, 48, 0.26) !important;
   background-color: #eee1d8 !important;
-  background-image: url('/assets/amouage-plaster-ref.jpg') !important;
-  background-size: 680px 680px !important;
-  background-repeat: repeat !important;
+  background-image:
+    linear-gradient(112deg, rgba(255, 250, 245, 0.34) 0%, rgba(238, 225, 216, 0) 48%, rgba(154, 126, 108, 0.14) 100%),
+    url('/assets/amouage-plaster-ref.jpg') !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
 }
 
 .sig-home #editions-femme .sig-amouage-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  min-height: clamp(500px, 38vw, 590px) !important;
+  padding: 52px 24px 38px !important;
   background: transparent !important;
-  border-right: 1px solid rgba(58, 53, 48, 0.35) !important;
+  border-right: 1px solid rgba(58, 53, 48, 0.2) !important;
+  border-bottom: 0 !important;
+  transition: background-color 0.45s ease !important;
+  overflow: hidden;
 }
 
 .sig-home #editions-femme .sig-amouage-card:last-child {
@@ -4913,25 +4950,109 @@ html[data-nav-tone='dark'] header.house-bar img[alt*="Signature"] {
 }
 
 .sig-home #editions-femme .sig-amouage-card:hover {
-  background: rgba(255, 250, 245, 0.16) !important;
+  background: rgba(255, 250, 245, 0.22) !important;
+}
+
+.sig-home #editions-femme .sig-amouage-index {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: rgba(74, 62, 52, 0.52);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s ease;
+}
+
+.sig-home #editions-femme .sig-amouage-card:hover .sig-amouage-index {
+  color: #8f7942;
 }
 
 .sig-home #editions-femme .sig-amouage-stage {
-  height: clamp(390px, 31vw, 480px) !important;
-  margin-bottom: 28px !important;
+  height: clamp(320px, 25vw, 395px) !important;
+  margin-bottom: 22px !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
 }
 
 .sig-home #editions-femme .sig-amouage-bottle {
-  max-height: clamp(380px, 30vw, 470px) !important;
+  max-height: clamp(310px, 24.5vw, 385px) !important;
   max-width: 96% !important;
+  width: auto;
+  object-fit: contain;
   mix-blend-mode: normal !important;
   filter: none !important;
   transform: translateX(12px);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .sig-home #editions-femme .sig-amouage-card:hover .sig-amouage-bottle {
-  transform: translateX(12px) translateY(-8px) scale(1.025) !important;
+  transform: translateX(12px) translateY(-10px) scale(1.03) !important;
+}
+
+.sig-home #editions-femme .sig-amouage-name {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #191613 !important;
+  margin-bottom: 6px !important;
+  text-align: center;
+}
+
+.sig-home #editions-femme .sig-amouage-sub {
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+  color: #66594c !important;
+  margin-bottom: 10px !important;
+}
+
+.sig-home #editions-femme .sig-amouage-cta {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8f7942;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sig-home #editions-femme .sig-amouage-card:hover .sig-amouage-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .sig-home #editions-femme .sig-amouage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .sig-home #editions-femme .sig-amouage-card:nth-child(2n) {
+    border-right: 0 !important;
+  }
+  .sig-home #editions-femme .sig-amouage-card:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(58, 53, 48, 0.2) !important;
+  }
+  .sig-home #editions-femme .sig-amouage-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sig-home #editions-femme .sig-amouage-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .sig-home #editions-femme .sig-amouage-card {
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(58, 53, 48, 0.2) !important;
+    min-height: 440px !important;
+  }
+  .sig-home #editions-femme .sig-amouage-card:last-child {
+    border-bottom: 0 !important;
+  }
 }
 
 /* Universal Steady Menu Bar Color (Airy Light Ivory-White #fdfcfa) */

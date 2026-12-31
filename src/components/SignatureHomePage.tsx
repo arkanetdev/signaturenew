@@ -376,7 +376,7 @@ export function SignatureHomePage({
               <h2>Femme &amp; Homme</h2>
             </div>
             <div className="sig-amouage-grid">
-              {SPOTLIGHTS.slice(0, 4).map((item) => {
+              {SPOTLIGHTS.slice(0, 4).map((item, idx) => {
                 const slug = item.href.split('/').pop()!;
                 const prod = products.find((p) => p.slug === slug);
                 const relightMap: Record<string, string> = {
@@ -387,6 +387,9 @@ export function SignatureHomePage({
                 };
                 return (
                   <Link key={slug} href={item.href} className="sig-amouage-card">
+                    <span className="sig-amouage-index" aria-hidden="true">
+                      0{idx + 1}
+                    </span>
                     <div className="sig-amouage-stage">
                       <img
                         loading="lazy"
@@ -397,6 +400,7 @@ export function SignatureHomePage({
                     </div>
                     <strong className="sig-amouage-name">{item.title}</strong>
                     <span className="sig-amouage-sub">{item.word} · Eau de Parfum</span>
+                    <span className="sig-amouage-cta">Discover →</span>
                   </Link>
                 );
               })}
