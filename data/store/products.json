@@ -596,6 +596,30 @@
     "categoryId": "lights"
   },
   {
+    "slug": "celi",
+    "name": "Celi 100 Ml + 15 Ml + Funnel by Signature",
+    "tagline": "The Ruby Light",
+    "subline": "100 ML EDP + 15 ML Travel Spray + Funnel. From the Lights Collection.",
+    "image": "/assets/celi-mini-box.webp",
+    "hoverImage": "/assets/celi-pedestal.webp",
+    "story": "From the Lights Collection, Celi is presented in a luminous ruby red flacon paired with a refillable 15 ml travel spray and funnel.",
+    "closingLine": "",
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    },
+    "allNotes": [],
+    "accent": "#9e1b1b",
+    "size": "100 ML + 15 ML + FUNNEL",
+    "personality": "",
+    "gemstoneHistory": "",
+    "category": "Lights Collection",
+    "status": "Active",
+    "sku": "SIL-CELI",
+    "categoryId": "lights"
+  },
+  {
     "slug": "gold",
     "name": "Signature Gold",
     "tagline": "Celebration Edition • 10 Years Anniversary",
@@ -871,30 +895,6 @@
     "status": "Active",
     "sku": "SIL-SIGNATURE-ROUGE",
     "categoryId": "femme-homme"
-  },
-  {
-    "slug": "celi",
-    "name": "Celi 100 Ml + 15 Ml + Funnel by Signature",
-    "tagline": "The Ruby Light",
-    "subline": "100 ML EDP + 15 ML Travel Spray + Funnel. From the Lights Collection.",
-    "image": "/assets/celi-mini-box.webp",
-    "hoverImage": "/assets/celi-pedestal.webp",
-    "story": "From the Lights Collection, Celi is presented in a luminous ruby red flacon paired with a refillable 15 ml travel spray and funnel.",
-    "closingLine": "",
-    "notes": {
-      "top": [],
-      "heart": [],
-      "base": []
-    },
-    "allNotes": [],
-    "accent": "#9e1b1b",
-    "size": "100 ML + 15 ML + FUNNEL",
-    "personality": "",
-    "gemstoneHistory": "",
-    "category": "Lights Collection",
-    "status": "Active",
-    "sku": "SIL-CELI",
-    "categoryId": "lights"
   },
   {
     "slug": "jade-diffuser",

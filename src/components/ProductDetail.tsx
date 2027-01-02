@@ -50,17 +50,18 @@ export function ProductDetail({
     (isDiffuser || p.slug === 'discovery-set') && p.image === '/assets/' + p.slug + '.webp';
   const bottleImage = p.image;
   const boxImage = packFirst ? p.image : p.hoverImage !== p.image ? p.hoverImage : null;
-  const campaigns: Record<string, string> = {
-    'jade-diffuser': 'jade-diffuser-scene.webp',
-    'diamond-diffuser': 'diamond-diffuser-scene.webp',
-    'chamonix-diffuser': 'chamonix-diffuser-scene.webp',
-    'st-tropez-diffuser': 'st-tropez-diffuser-scene.webp',
-    'cote-d-azur-diffuser': 'cote-d-azur-diffuser-scene.webp',
-    jade: 'jade-sunset.png',
-    muse: 'muse-duo.webp',
-    paradiso: 'paradiso-duo.webp',
-    charm: 'charm-shadow.webp',
-    aura: 'aura-duo.webp',
+  const campaigns: Record<string, string[]> = {
+    'jade-diffuser': ['jade-diffuser-scene.webp'],
+    'diamond-diffuser': ['diamond-diffuser-scene.webp'],
+    'chamonix-diffuser': ['chamonix-diffuser-scene.webp'],
+    'st-tropez-diffuser': ['st-tropez-diffuser-scene.webp'],
+    'cote-d-azur-diffuser': ['cote-d-azur-diffuser-scene.webp'],
+    jade: ['jade-sunset.png', 'jade-shadow.webp', 'jade-spotlight.png'],
+    celi: ['celi-pedestal.webp', 'celi-sunset.webp', 'celi-flowers.webp', 'celi-hands.webp', 'celi-closeup.webp'],
+    muse: ['muse-duo.webp', 'muse-clouds.webp'],
+    paradiso: ['paradiso-duo.webp'],
+    charm: ['charm-shadow.webp'],
+    aura: ['aura-duo.webp'],
   };
   const [recent, setRecent] = useState<string[]>([]);
   useEffect(() => {
@@ -72,16 +73,16 @@ export function ProductDetail({
     } catch {}
   }, [p.slug]);
 
+  const hasNewPackshot = bottleImage.endsWith('-duo-transparent.webp');
+  const primaryPackshot = hasNewPackshot
+    ? '/images/products/' + p.slug + '-duo-main.webp'
+    : boxImage;
   const galleryImages = [
-    ...(boxImage ? [{ label: 'Packshot', src: boxImage }] : []),
+    ...(primaryPackshot ? [{ label: 'Packshot', src: primaryPackshot }] : []),
     ...(packFirst
       ? []
       : [{ label: isSet ? 'Vials' : 'Bottle', src: bottleImage }]),
-    ...(campaigns[p.slug] ? [{ label: 'Campaign', src: '/assets/' + campaigns[p.slug] }] : []),
-    ...(p.slug === 'celi' ? [{ label: 'Campaign', src: '/assets/celi-pedestal.webp' }] : []),
-    ...(bottleImage.endsWith('-duo-transparent.webp')
-      ? [{ label: 'Presentation', src: '/images/products/' + p.slug + '-duo-main.webp' }]
-      : []),
+    ...(campaigns[p.slug] || []).map((file) => ({ label: 'Campaign', src: '/assets/' + file })),
   ];
   const activeMainImage = galleryImages[selectedGalleryIndex]?.src || bottleImage;
   const activeLabel = galleryImages[selectedGalleryIndex]?.label || '';
@@ -181,7 +182,7 @@ export function ProductDetail({
                       sizes="96px"
                       className={
                         img.label === 'Campaign' || img.src.endsWith('-coffret.webp')
-                          ? 'object-contain'
+                          ? 'object-cover'
                           : 'object-contain p-1.5 mix-blend-multiply'
                       }
                       onError={(e) => {
@@ -218,10 +219,6 @@ export function ProductDetail({
                 portraitBox ? 'aspect-[3/4] w-full max-w-[55svh] max-sm:max-w-[38svh]' : 'w-full max-sm:max-h-[45svh] aspect-square'
               }`}
             >
-              {activeLabel === 'Campaign' && (
-                <div aria-hidden className="absolute inset-0 scale-125 bg-cover bg-center blur-xl"
-                  style={{ backgroundImage: 'url("' + activeMainImage + '")' }} />
-              )}
               <div
                 className={`relative flex items-center justify-center transition-all duration-300 ${
                   isScene ? 'w-full h-full' : 'w-[94%] h-[94%]'
@@ -237,8 +234,8 @@ export function ProductDetail({
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   className={
                     isScene
-                      ? 'object-contain transition-all duration-300'
-                      : 'object-contain mix-blend-multiply transition-all duration-300'
+                      ? 'object-cover object-center transition-all duration-300'
+                      : 'object-contain object-center mix-blend-multiply transition-all duration-300'
                   }
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -288,23 +285,6 @@ export function ProductDetail({
               <button aria-pressed={saved.includes(name)} onClick={() => save(name)}>
                 {saved.includes(name) ? '♥ Saved' : '♡ Save to wishlist'}
               </button>
-            </div>
-            <div className="house-service">
-              <Link href={'/boutiques?product=' + p.slug}>Check boutique availability</Link>
-              {url && (
-                <a
-                  href={whatsapp(
-                    'Hello Elixir, could you advise me on Signature ' +
-                      cleanProductName +
-                      ' and confirm the available sizes and price?',
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp Elixir ↗
-                </a>
-              )}
-              <a href={enquiry(p.name)}>Ask the concierge</a>
             </div>
 
             {guide && (
@@ -412,6 +392,24 @@ export function ProductDetail({
                 </div>
               );
             })}
+          </div>
+
+          <div className="house-service justify-center mt-10">
+            <Link href={'/boutiques?product=' + p.slug}>Check boutique availability</Link>
+            {url && (
+              <a
+                href={whatsapp(
+                  'Hello Elixir, could you advise me on Signature ' +
+                    cleanProductName +
+                    ' and confirm the available sizes and price?',
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Elixir ↗
+              </a>
+            )}
+            <a href={enquiry(p.name)}>Ask the concierge</a>
           </div>
         </div>
       </section>

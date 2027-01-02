@@ -9,8 +9,23 @@ export function GemstoneEdit({gems,campaign=false}:{gems:Product[];campaign?:boo
  if(!gem)return null;
  return (<section id="gemstone-edit" aria-label="From stone to scent">
             <Link className="gem-scene" href={'/collection/' + gem.slug} data-stone={campaign ? gem.slug : 'bottle'}>
-              <img key={gem.slug} loading="lazy" alt={gem.name}
-                src={campaign && gem.slug === 'jade' ? '/assets/jade-sunset.png' : gem.image} />
+              {campaign && gem.slug === 'jade' ? (
+                <video
+                  key="jade-video"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster="/assets/jade-edit-poster.jpg"
+                  aria-label={gem.name}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block', position: 'absolute', inset: 0 }}
+                >
+                  <source src="/assets/jade-edit.mp4" type="video/mp4" />
+                </video>
+              ) : (
+                <img key={gem.slug} loading="lazy" alt={gem.name} src={gem.image} />
+              )}
             </Link>
             <div className="gem-panel">
               <div aria-live="polite">

@@ -51,49 +51,6 @@ const editions = [
   },
 ];
 
-const campaigns = [
-  {
-    name: 'Jade',
-    mobileSrc: '/images/maison/jade-spotlight.webp',
-    wideSrc: '/images/maison/jade.webp',
-    copy: 'Bergamot · Bourbon vanilla · White musk',
-    color: '#090b09',
-    pos: '49%',
-    family: 'The Gemstone Collection',
-    day: false,
-  },
-  {
-    name: 'Muse',
-    mobileSrc: '/assets/muse-duo.webp',
-    wideSrc: '/images/maison/pano1.webp',
-    copy: 'White flowers · Heliotrope · Vanilla',
-    color: '#edf2f3',
-    pos: '50%',
-    family: 'The Lights Collection',
-    day: true,
-  },
-  {
-    name: 'Paradiso',
-    mobileSrc: '/assets/paradiso-duo.webp',
-    wideSrc: '/images/maison/pano2.webp',
-    copy: 'Mango · Bergamot · Sandalwood',
-    color: '#faf0e6',
-    pos: '52%',
-    family: 'The Lights Collection',
-    day: true,
-  },
-  {
-    name: 'Charm',
-    mobileSrc: '/assets/charm-shadow.webp',
-    wideSrc: '/images/maison/pano3.webp',
-    copy: 'Bergamot · Rose · Cedarwood',
-    color: '#f2f1ee',
-    pos: '50%',
-    family: 'The Lights Collection',
-    day: true,
-  },
-];
-
 function getProductSlug(name: string): string {
   const n = name.toLowerCase().replace('côte d’azur', 'cote-d-azur').trim();
   const map: Record<string, string> = {
@@ -156,26 +113,63 @@ export function SignatureHomePage({
     { name: 'St Tropez', desc: 'Sunlit Riviera' },
     { name: 'Côte d’Azur', desc: 'Coastal Breeze' },
   ].filter((d) => visible(getProductSlug(d.name + ' Diffuser')));
-  const CAMPAIGNS = campaigns.filter((c) => visible(getProductSlug(c.name)));
   const SPOTLIGHTS = editions.filter((c) => visible(c.href.split('/').pop()!));
   const router = useRouter();
-  const [slide, setSlide] = useState(0);
-  const [prevSlide, setPrevSlide] = useState<number | null>(null);
   const editionsRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
-  const touchStartX = useRef<number | null>(null);
+  const edges = useRef<HTMLCanvasElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
-    if (CAMPAIGNS.length < 2) return;
-    const timer = window.setTimeout(() => {
-      setPrevSlide(slide);
-      setSlide((s) => (s + 1) % CAMPAIGNS.length);
-    }, 7500);
-    return () => window.clearTimeout(timer);
-  }, [slide, CAMPAIGNS.length]);
+    const video = film.current;
+    if (!video) return;
+    const hero = video.closest<HTMLElement>('#campaign');
+    const header = document.querySelector('.house-bar');
+    const size = () => hero?.style.setProperty('--bar-height', (header?.getBoundingClientRect().height ?? 0) + 'px');
+    const observer = new ResizeObserver(size);
+    if (header) observer.observe(header);
+    size();
+    // Only the outer margins are stretched. The native video covers the join.
+    const ctx = edges.current?.getContext('2d');
+    let frame = 0;
+    const drawEdges = () => {
+      if (!ctx || !video.videoWidth || video.readyState < 2) return;
+      const { videoWidth: w, videoHeight: h } = video;
+      const margin = Math.round(w * 0.09);
+      ctx.drawImage(video, 0, h - 3, w, 3, 0, 720, 192, 360);
+      ctx.drawImage(video, 0, 0, margin, h, 0, 0, 96, 720);
+      ctx.drawImage(video, w - margin, 0, margin, h, 96, 0, 96, 720);
+    };
+    const update = () => {
+      drawEdges();
+      if (!video.paused) frame = video.requestVideoFrameCallback(update);
+    };
+    const start = () => {
+      if (frame) video.cancelVideoFrameCallback(frame);
+      update();
+    };
+    const supportsFrames = typeof video.requestVideoFrameCallback === 'function';
+    video.addEventListener('loadeddata', drawEdges);
+    video.addEventListener('seeked', drawEdges);
+    video.addEventListener(supportsFrames ? 'playing' : 'timeupdate', supportsFrames ? start : drawEdges);
+    const network = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    const lite = network?.saveData || ['slow-2g', '2g', '3g'].includes(network?.effectiveType ?? '');
+    video.src = lite ? '/assets/home-film-lite.mp4' : '/assets/home-film.mp4';
+    if (!network?.saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void video.play().catch(() => setPlaying(false));
+    }
+    return () => {
+      if (frame) video.cancelVideoFrameCallback(frame);
+      video.removeEventListener('loadeddata', drawEdges);
+      video.removeEventListener('seeked', drawEdges);
+      video.removeEventListener(supportsFrames ? 'playing' : 'timeupdate', supportsFrames ? start : drawEdges);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (window.location.hash === '#jade') router.replace('/collection/jade');
@@ -210,89 +204,55 @@ export function SignatureHomePage({
     };
   }, [SPOTLIGHTS.length]);
 
-  const currentCampaign = CAMPAIGNS[slide];
 
   return (
     <div className="sig-home">
       <div id="start" className="signature-front">
-        {currentCampaign && (
-          <section
-            id="campaign"
-            className={currentCampaign.day ? 'day' : ''}
-            style={{ backgroundColor: currentCampaign.color }}
-            aria-label="Featured fragrances"
-            aria-roledescription="carousel"
-          >
-            <div
-              className="frames"
-              onTouchStart={(e) => {
-                touchStartX.current = e.touches[0].clientX;
-              }}
-              onTouchEnd={(e) => {
-                if (touchStartX.current === null) return;
-                const dx = e.changedTouches[0].clientX - touchStartX.current;
-                if (Math.abs(dx) > 55) {
-                  setPrevSlide(slide);
-                  setSlide((s) => (s - Math.sign(dx) + CAMPAIGNS.length) % CAMPAIGNS.length);
-                }
-                touchStartX.current = null;
-              }}
-            >
-              {CAMPAIGNS.map((c, idx) => (
-                <div
-                  key={c.name}
-                  data-campaign={c.name}
-                  data-day={c.day}
-                  className={idx === slide ? 'live' : idx === prevSlide ? 'past' : ''}
-                  aria-hidden={idx !== slide}
-                >
-                  <picture style={{ '--mobile-scene': `url("${c.mobileSrc}")` } as React.CSSProperties}>
-                    <source
-                      media="(max-width: 760px), (orientation: landscape) and (max-height: 500px)"
-                      srcSet={c.mobileSrc}
-                    />
-                    <img
-                      {...getImageProps({
-                        src: c.wideSrc,
-                        alt: c.name + ' Eau de Parfum',
-                        width: 1920,
-                        height: 1080,
-                        sizes: '100vw',
-                        loading: idx === 0 ? 'eager' : 'lazy',
-                        fetchPriority: idx === 0 ? 'high' : 'auto',
-                      }).props}
-                      style={{ objectPosition: '50% ' + c.pos }}
-                    />
-                  </picture>
-                  {(idx === slide || idx === prevSlide) && (
-                    <div className="caption" inert={idx !== slide}>
-                      <small>{c.family}</small>
-                      <h1>{c.name}</h1>
-                      <p>{c.copy}</p>
-                      <button className="cta solid" onClick={() => openDetail(c.name)}>
-                        Discover {c.name}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              ))}
+        <section
+          id="campaign"
+          className="sig-hero-video"
+          aria-label="Signature Charm campaign film"
+        >
+          <div className="sig-hv-stage">
+            <div className="sig-hv-copy">
+              <small>The Lights Collection</small>
+              <h1>Charm</h1>
+              <p>Bergamot · Rose · Cedarwood</p>
+              <button type="button" className="cta solid" onClick={() => openDetail('Charm')}>
+                Discover Charm
+              </button>
             </div>
-            <div className="switches" role="group" aria-label="Choose a fragrance">
-              {CAMPAIGNS.map((c, idx) => (
-                <button
-                  key={c.name}
-                  type="button"
-                  aria-label={`Show ${c.name}`}
-                  aria-current={idx === slide ? 'true' : undefined}
-                  onClick={() => {
-                    setPrevSlide(slide);
-                    setSlide(idx);
-                  }}
-                />
-              ))}
+            <div className="sig-hv-media">
+              <canvas ref={edges} width={192} height={1080} aria-hidden="true" />
+              <video
+                className="sig-hv-player"
+                ref={film}
+                onPlaying={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster="/assets/home-film.jpg"
+                aria-hidden="true"
+              />
+              <button
+                type="button"
+                className="film-toggle"
+                aria-label={playing ? 'Pause film' : 'Play film'}
+                onClick={() => {
+                  const video = film.current;
+                  if (video?.paused) void video.play().catch(() => setPlaying(false));
+                  else video?.pause();
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d={playing ? 'M3 2h3v12H3zM10 2h3v12h-3z' : 'M3 1l11 7-11 7z'} />
+                </svg>
+              </button>
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {enabled('lights') && (
           <section className="band" id="lights-edit">
@@ -501,11 +461,18 @@ export function SignatureHomePage({
                     onClick={() => openDetail('Discovery Set')}
                     aria-label="Discover the Discovery Set"
                   >
-                    <img
-                      loading="lazy"
-                      src="/assets/discovery-set-editorial.jpg"
-                      alt="Signature by Sillage d’Orient Discovery Set campaign"
-                    />
+                    <video
+                      className="sig-cm-video"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      poster="/assets/discovery-set-poster.jpg"
+                      aria-hidden="true"
+                    >
+                      <source src="/assets/discovery-set-film.mp4" type="video/mp4" />
+                    </video>
                   </button>
                   <div className="sig-cm-bar">
                     <div className="sig-cm-bar-text">
@@ -533,12 +500,9 @@ export function SignatureHomePage({
                   >
                     <img
                       loading="lazy"
-                      key={diffusers[diffIdx].name}
-                      src={diffusers[diffIdx].name === 'Diamond'
-                        ? '/assets/diamond-diffuser-editorial.jpg'
-                        : '/assets/' + getProductSlug(diffusers[diffIdx].name + ' Diffuser') + '.webp'}
-                      alt={diffusers[diffIdx].name + ' Reed Diffuser'}
-                      className={diffusers[diffIdx].name === 'Diamond' ? 'is-editorial' : 'is-studio'}
+                      src="/assets/diamond-diffuser-editorial.jpg"
+                      alt="Signature by Sillage d’Orient Reed Diffuser"
+                      className="is-editorial"
                     />
                   </button>
                   <div className="sig-cm-bar">

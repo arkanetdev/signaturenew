@@ -5020,3 +5020,520 @@ html[data-nav-tone] header.house-bar img[alt*="Signature"] {
     height: clamp(320px, 92vw, 480px) !important;
   }
 }
+
+/* Guarantee flush edge-to-edge image sections on About Us (/about) */
+.sig-home #start.house-story > section[style*='grid'],
+.sig-home #start.house-story > section.edition-cover,
+.sig-home #start.house-story > section.maison-craft {
+  padding: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  max-width: none !important;
+}
+.sig-home #start.house-story > section.edition-cover .blotter-photo {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: clamp(420px, 42vw, 620px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  clip-path: none !important;
+  animation: none !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+/* Keep Maison / About Us hover underlines fitted strictly to text width */
+.sig-home #start.house-story .cta:not(.solid),
+.sig-home #start.house-story .edition-link {
+  width: fit-content !important;
+  align-self: flex-start !important;
+  display: inline-block !important;
+}
+
+/* Replace static default underline on .edition-link with center-out hover underline */
+.sig-home .edition-link,
+.edition-link {
+  position: relative !important;
+  border-bottom: 0 !important;
+  text-decoration: none !important;
+  padding-bottom: 4px !important;
+}
+.sig-home .edition-link::after,
+.edition-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sig-home .edition-link:hover::after,
+.edition-link:hover::after,
+.sig-home .edition-link:focus-visible::after,
+.edition-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Exact single-viewport editorial sections on About Us (/about) */
+.sig-home #start.house-story > section {
+  height: calc(100svh - 72px) !important;
+  max-height: calc(100svh - 72px) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.sig-home #start.house-story > section > div,
+.sig-home #start.house-story > section.edition-cover .blotter-photo {
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+.sig-home #start.house-story > section.edition-cover article {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  padding: 5% 8% !important;
+}
+.sig-home #start.house-story > section.maison-craft .craft-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .sig-home #start.house-story > section[style*='grid'] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .sig-home #start.house-story > section[style*='grid'] > div:not(:has(img)) {
+    padding: 20px 6% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  .sig-home #start.house-story > section[style*='grid'] h1 {
+    font-size: clamp(24px, 6.5vw, 34px) !important;
+    margin: 8px 0 10px !important;
+  }
+  .sig-home #start.house-story > section[style*='grid'] h2 {
+    font-size: clamp(22px, 5.8vw, 30px) !important;
+    margin: 6px 0 10px !important;
+  }
+  .sig-home #start.house-story > section[style*='grid'] p {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    margin: 0 0 12px !important;
+  }
+  .sig-home #start.house-story > section.maison-craft {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .sig-home #start.house-story > section.maison-craft > img {
+    position: static !important;
+    width: 100% !important;
+    height: 36% !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+  }
+  .sig-home #start.house-story > section.maison-craft .craft-copy {
+    width: 100% !important;
+    height: 64% !important;
+    padding: 20px 6% !important;
+  }
+  .sig-home #start.house-story > section.maison-craft .craft-copy ol {
+    gap: 10px !important;
+  }
+  .sig-home #start.house-story > section.maison-craft .craft-copy p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .sig-home #start.house-story > section.edition-cover {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 48%) minmax(0, 52%) !important;
+  }
+  .sig-home #start.house-story > section.edition-cover .blotter-photo {
+    aspect-ratio: auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .sig-home #start.house-story > section.edition-cover article {
+    padding: 20px 6% !important;
+  }
+  .sig-home #start.house-story > section.edition-cover article p {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+  }
+  .sig-home #start.house-story > section.complete-wardrobe-section {
+    background-image: none !important;
+    background-color: #f3ede4 !important;
+    padding: 32px 6% !important;
+  }
+}
+
+/* Match Complete Wardrobe banner height exactly to #finder.sig-finder-banner reference */
+.sig-home #start.house-story > section.complete-wardrobe-section {
+  height: clamp(320px, 28vw, 440px) !important;
+  max-height: 440px !important;
+  min-height: 320px !important;
+  padding: 40px 4vw !important;
+  background-size: cover !important;
+  background-position: center 72% !important;
+}
+@media (max-width: 720px) {
+  .sig-home #start.house-story > section.complete-wardrobe-section {
+    height: 280px !important;
+    min-height: 280px !important;
+    padding: 32px 6% !important;
+  }
+}
+
+/* Fix Jost's descending uppercase J so JADE sits flush on a single baseline */
+#gemstone-edit .gem-panel h2 {
+  font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.14em !important;
+}
+
+/* Footer Social Icons & Payment Method Badges */
+.sig-home footer.sig-unified-footer .sig-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+.sig-home footer.sig-unified-footer .sig-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #292721;
+  opacity: 0.78;
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.sig-home footer.sig-unified-footer .sig-footer-social a:hover {
+  color: #8f7942;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.sig-home footer.sig-unified-footer .sig-footer-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.sig-home footer.sig-unified-footer .sig-footer-payments {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.sig-home footer.sig-unified-footer .pay-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid rgba(41, 39, 33, 0.14);
+  font: 600 9.5px/1 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.02em;
+  color: #23201b;
+  white-space: nowrap;
+}
+.sig-home footer.sig-unified-footer .pay-pill--visa {
+  background: #1a1f71;
+  border-color: #1a1f71;
+  color: #ffffff;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.sig-home footer.sig-unified-footer .pay-pill--mc {
+  background: #23201b;
+  border-color: #23201b;
+  padding: 0 10px;
+}
+.sig-home footer.sig-unified-footer .pay-pill--mc i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.sig-home footer.sig-unified-footer .pay-pill--mc .mc-l {
+  background: #eb001b;
+}
+.sig-home footer.sig-unified-footer .pay-pill--mc .mc-r {
+  background: #f79e1b;
+  margin-left: -4px;
+  opacity: 0.9;
+}
+
+/* Full viewport film, below the sticky navigation */
+.sig-home #start > section#campaign.sig-hero-video {
+  position: relative !important;
+  width: 100% !important;
+  height: calc(100dvh - var(--bar-height, 88px)) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #100e0e !important;
+  container-type: size;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-stage,
+.sig-home #campaign.sig-hero-video .sig-hv-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-copy {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+  color: white;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-copy small {
+  display: block;
+  font: 400 11px Jost, sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c9a96e;
+  margin-bottom: 14px;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-copy h1 {
+  font: 300 clamp(38px, 5.2vw, 76px) / 1.04 Jost, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #faf7f2;
+  margin: 0 0 18px;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-copy p {
+  font: 300 clamp(14px, 1.15vw, 18px) / 1.6 Jost, sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(246, 242, 235, 0.78);
+  margin: 0 0 34px;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-copy .cta.solid {
+  background: #faf7f2;
+  color: #141210;
+  border-radius: 999px;
+  padding: 15px 34px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 0;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-copy .cta.solid:hover {
+  background: #c9a96e;
+  color: #0d0c0b;
+  transform: translateY(-2px);
+}
+.sig-home #campaign .sig-hv-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080506dc, #08050688 27%, transparent 55%);
+  pointer-events: none;
+}
+.sig-home #campaign .sig-hv-media {
+  --film-height: 100cqh;
+  --film-center: 60%;
+}
+.sig-home #campaign .sig-hv-media canvas,
+.sig-home #campaign.sig-hero-video .sig-hv-player {
+  position: absolute;
+  top: 0;
+  left: var(--film-center);
+  transform: translateX(-50%);
+  height: var(--film-height);
+}
+.sig-home #campaign .sig-hv-media canvas {
+  width: 120%;
+  height: calc(var(--film-height) * 1.5);
+  max-width: none;
+  background: url('/assets/home-film.jpg') center / 100% 100%;
+}
+.sig-home #campaign.sig-hero-video .sig-hv-player {
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.sig-home #campaign .film-toggle {
+  position: absolute;
+  right: 1vw;
+  bottom: 1vw;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0007;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sig-home #campaign .film-toggle { z-index: 3; }
+@container (aspect-ratio < 1.1) {
+  .sig-home #campaign .sig-hv-media {
+    --film-height: calc(100cqh - 120px);
+    --film-center: 50%;
+  }
+
+  .sig-home #campaign .sig-hv-media::after {
+    background: linear-gradient(0deg, #090708d9 0, #09070899 120px, transparent 132px);
+  }
+  .sig-home #campaign.sig-hero-video .sig-hv-copy {
+    inset: auto 0 12px;
+    transform: none;
+    text-align: center;
+  }
+  .sig-home #campaign.sig-hero-video .sig-hv-copy small { margin-bottom: 6px; font-size: 10px; }
+  .sig-home #campaign.sig-hero-video .sig-hv-copy h1 { font-size: 30px; margin-bottom: 10px; }
+}
+@container (aspect-ratio < 1.1) or (height < 440px) {
+  .sig-home #campaign.sig-hero-video .sig-hv-copy p { display: none; }
+  .sig-home #campaign.sig-hero-video .sig-hv-copy .cta.solid { padding: 12px 19px; font-size: 10px; }
+}
+
+/* Clean Split Layout: Discovery Set Video + Static Diffuser Photo with Unobstructed Caption Bar Below */
+.sig-home #start > section#home.sig-combined-maison {
+  background: #faf8f4 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.sig-home #home .sig-cm-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 0 !important;
+  border-top: 1px solid rgba(58, 53, 48, 0.16) !important;
+  border-bottom: 1px solid rgba(58, 53, 48, 0.16) !important;
+}
+.sig-home #start > section#home .sig-cm-col.sig-cm-editorial {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: #faf8f4 !important;
+  overflow: hidden !important;
+}
+.sig-home #start > section#home .sig-cm-col.sig-cm-editorial:first-child {
+  border-right: 1px solid rgba(58, 53, 48, 0.16) !important;
+}
+.sig-home #home .sig-cm-photo {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: clamp(500px, 46vw, 700px) !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  background: #141210 !important;
+  display: block !important;
+}
+.sig-home #home .sig-cm-photo::before,
+.sig-home #home .sig-cm-photo::after {
+  display: none !important;
+}
+.sig-home #home .sig-cm-video,
+.sig-home #home .sig-cm-photo img.is-editorial {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+.sig-home #home .sig-cm-bar {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 24px 32px !important;
+  min-height: 104px !important;
+  background: #faf8f4 !important;
+  border-top: 1px solid rgba(58, 53, 48, 0.12) !important;
+  pointer-events: auto !important;
+}
+.sig-home #home .sig-cm-bar-text {
+  text-align: left !important;
+}
+.sig-home #home .sig-cm-bar-text small {
+  color: #8f7942 !important;
+  text-shadow: none !important;
+  margin-bottom: 5px !important;
+}
+.sig-home #home .sig-cm-bar-text h3 {
+  color: #191613 !important;
+  font-size: clamp(20px, 1.6vw, 26px) !important;
+  text-shadow: none !important;
+}
+.sig-home #home .sig-cm-bar-right {
+  align-items: flex-end !important;
+  gap: 8px !important;
+}
+.sig-home #home .sig-cm-bar .sig-cm-tabs {
+  justify-content: flex-end !important;
+  gap: 14px !important;
+}
+.sig-home #home .sig-cm-bar .sig-cm-tabs button {
+  color: #6b6154 !important;
+  text-shadow: none !important;
+}
+.sig-home #home .sig-cm-bar .sig-cm-tabs button[aria-selected='true'],
+.sig-home #home .sig-cm-bar .sig-cm-tabs button:hover {
+  color: #191613 !important;
+}
+.sig-home #home .sig-cm-bar .cta {
+  color: #191613 !important;
+  text-shadow: none !important;
+}
+.sig-home #home .sig-cm-bar .cta::after {
+  background: #8f7942 !important;
+}
+@media (max-width: 860px) {
+  .sig-home #home .sig-cm-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .sig-home #start > section#home .sig-cm-col.sig-cm-editorial:first-child {
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(58, 53, 48, 0.16) !important;
+  }
+  .sig-home #home .sig-cm-photo {
+    height: clamp(380px, 110vw, 560px) !important;
+  }
+  .sig-home #home .sig-cm-bar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 20px 22px !important;
+  }
+  .sig-home #home .sig-cm-bar-right {
+    align-items: flex-start !important;
+  }
+  .sig-home #home .sig-cm-bar .sig-cm-tabs {
+    justify-content: flex-start !important;
+  }
+}
