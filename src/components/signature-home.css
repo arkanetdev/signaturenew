@@ -4129,7 +4129,7 @@ details.house-guide.gem-quiz {padding:28px 0}
 #icons .grid .bottle-pair img[src="/bottle/celi?silhouette"] {
   mix-blend-mode: multiply;
 }
-#editions-track img {
+#editions-track img:not(.edition-backdrop) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4137,28 +4137,32 @@ details.house-guide.gem-quiz {padding:28px 0}
   object-fit: contain;
 }
 /* Extend the satin behind each cutout without cropping the bottle. */
-#editions-track .edition-box {
+.edition-box {
   position: absolute;
   inset: 0;
   opacity: 1;
   --framing: translateY(-3%) scale(1.22);
 }
-#editions-track .edition-box[data-product="homme-noir"] {
+.edition-box[data-product="homme-noir"] {
   --framing: translate(-7%, -8%) scale(1.42);
 }
-#editions-track .edition-box[data-product="femme-ivory"] {
+.edition-box[data-product="femme-ivory"] {
   --framing: translate(-8%, -13%) scale(1.55);
 }
-#editions-track .edition-box[data-product="femme-blush"] {
+.edition-box[data-product="femme-blush"] {
   --framing: translate(-6%, -6%) scale(1.48);
 }
-#editions-track .edition-backdrop {
+.edition-box .edition-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   padding: 0;
   object-fit: cover;
   transform: scale(2.5);
   filter: blur(8px);
 }
-#editions-track .edition-coffret {
+.edition-box .edition-coffret {
   padding: 0;
   filter: none;
   transform: var(--framing);
@@ -4190,7 +4194,7 @@ details.house-guide.gem-quiz {padding:28px 0}
   #editions-track { scroll-behavior: smooth; }
   #icons .grid .bottle-pair::after,
   .sig-home #start #icons .grid .bottle-pair > img,
-  #editions-track img, #editions-track .edition-box, .edition-plus { transition: opacity .45s ease; }
+  #editions-track img, .edition-box, .edition-plus { transition: opacity .45s ease; }
 }
 @media (max-width: 960px) {
   .sig-home #start > :is(#icons, #editions-femme) {
@@ -4817,11 +4821,7 @@ html[data-nav-tone] header.house-bar img[alt*="Signature"] {
 }
 
 @media (max-width: 760px) {
-  .sig-home #campaign .caption {
-    top: auto;
-    bottom: max(54px, 7%);
-    transform: none;
-  }
+
   .sig-home #campaign .frames > div::after {
     background: linear-gradient(transparent 46%, #100a04d9);
   }
@@ -4938,18 +4938,79 @@ html[data-nav-tone] header.house-bar img[alt*="Signature"] {
   }
 }
 @media (max-width: 760px) {
-  .sig-home #campaign { height: calc(146vw + 142px); }
-  .sig-home #campaign .frames > div[data-day="true"] img {
-    height: calc(100% - 142px);
-    object-position: 50% center !important;
-    mask-image: linear-gradient(black 91%, transparent);
+  .sig-home #campaign {
+    --controls: 196px;
+    height: min(calc(100svh - 72px), calc(150vw + var(--controls)));
+    min-height: 440px;
   }
-  .sig-home #campaign .frames > div[data-day="true"] .caption {
-    bottom: 34px;
+  .sig-home #campaign .frames > div picture {
+    position: absolute;
+    inset: 0 0 var(--controls);
+    overflow: hidden;
+    mask-image: linear-gradient(black 92%, transparent);
   }
-  .sig-home #campaign .frames > div[data-day="true"]::after {
-    background: none;
+  .sig-home #campaign picture::before {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    background: var(--mobile-scene) center / cover;
+    filter: blur(22px);
   }
+  .sig-home #campaign .frames picture img {
+    object-fit: contain;
+    object-position: center !important;
+  }
+  .sig-home #campaign [data-campaign="Jade"] picture img { object-fit: cover; }
+  .sig-home #campaign .frames > div::after,
+  .sig-home #campaign .frames > div[data-day="true"]::after { background: none; }
+  .sig-home #campaign .frames .caption {
+    inset: auto 0 76px;
+    width: 100%;
+    transform: none;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+  .sig-home #campaign .caption h1 { font-size: 32px; margin: 0; }
+  .sig-home #campaign .caption .cta { margin: 0; min-height: 42px; }
+  .sig-home #campaign .switches {
+    inset: auto 0 18px;
+    justify-content: center;
+    transform: none;
+  }
+  .sig-home #campaign .switches button { width: 40px; height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sig-home #start #campaign { height: calc(100svh - 72px); min-height: 232px; max-height: none; }
+  .sig-home #campaign .frames .caption {
+    inset: 44% auto auto 2%;
+    width: 44%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: white;
+  }
+  .sig-home #campaign .caption h1 { font-size: 28px; margin: 0; }
+  .sig-home #campaign .caption p { display: none; }
+  .sig-home #campaign .caption .cta { background: white; color: #191613; padding: 12px 16px; }
+  .sig-home #campaign .switches { inset: auto auto 4px 2%; width: 44%; justify-content: center; color: white; }
+  .sig-home #campaign .frames > div picture {
+    position: absolute;
+    inset: 0 0 0 46%;
+    mask-image: linear-gradient(90deg, transparent, black 14%);
+    overflow: hidden;
+  }
+  .sig-home #campaign .frames > div picture::before {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    background: var(--mobile-scene) center / cover;
+    filter: blur(22px);
+  }
+  .sig-home #start #campaign .frames > div picture img { object-fit: contain; object-position: center !important; }
+  .sig-home #start #campaign .frames > div::after { background: none; }
+  .sig-home #campaign .frames .caption { display:grid; justify-items:center; gap:10px; }
+  .sig-home #campaign .switches button { width: 40px; height: 40px; }
 }
 .sig-home #start #home .sig-cm-photo img.is-editorial {
   object-position: center 50% !important;

@@ -15,6 +15,7 @@ export interface ProductCardProps {
   className?: string;
   imageHeightClass?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  catalog?: boolean;
   priority?: boolean;
 }
 
@@ -29,8 +30,11 @@ export function ProductCard({
   className = '',
   imageHeightClass = 'h-[54vw] sm:h-[310px] md:h-[330px] lg:h-[26vw] lg:max-h-[410px]',
   onClick,
+  catalog = false,
   priority = false,
 }: ProductCardProps) {
+  const coffret = catalog && hoverImage === `/images/products/${slug}-coffret.webp`
+    ? `/images/home-editions/${slug}-coffret.webp` : null;
   const subtitle = sub || tagline;
 
   return (
@@ -60,7 +64,14 @@ export function ProductCard({
         </div>
 
         {/* 2. Hover Packaging Box Cover */}
-        {hoverImage && (
+        {coffret ? (
+          <div className="absolute inset-0 overflow-hidden opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500 z-10">
+            <span className="edition-box" data-product={slug}>
+              <Image src={coffret} alt="" fill unoptimized className="edition-backdrop" />
+              <Image src={coffret} alt="" fill unoptimized className="edition-coffret object-contain" />
+            </span>
+          </div>
+        ) : hoverImage && (
           <div className="absolute inset-0 bg-[#fafafa] p-3 sm:p-3.5 md:p-4 overflow-hidden flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500 ease-out z-10">
             <div className="relative w-full h-full flex items-center justify-center">
               <Image

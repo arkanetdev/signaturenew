@@ -246,9 +246,9 @@ export function SignatureHomePage({
                   className={idx === slide ? 'live' : idx === prevSlide ? 'past' : ''}
                   aria-hidden={idx !== slide}
                 >
-                  <picture>
+                  <picture style={{ '--mobile-scene': `url("${c.mobileSrc}")` } as React.CSSProperties}>
                     <source
-                      media="(max-width: 760px)"
+                      media="(max-width: 760px), (orientation: landscape) and (max-height: 500px)"
                       srcSet={c.mobileSrc}
                     />
                     <img

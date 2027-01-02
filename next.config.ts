@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep the storefront preview independent of the default dev server.
+  distDir: process.env.npm_lifecycle_event === 'preview:storefront' ? '.next-preview' : '.next',
   experimental: { cpus: 2 },
   async redirects() {
     return [

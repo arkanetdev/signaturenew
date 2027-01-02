@@ -603,3 +603,7 @@ img[src="/bottle/celi"] { rotate: -0.18deg; }
 .sig-home #collection .nav-merit-item:is(:hover, :focus-visible) img + img[src*="celi-mini-box."] {
   translate: 0 -8%;
 }
+.studio-card .edition-box img {
+  mix-blend-mode: normal;
+  scale: none;
+}

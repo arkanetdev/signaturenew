@@ -311,6 +311,8 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
                     </button>
                     <ProductCard
                       slug={item.slug}
+                      catalog
+                      imageHeightClass="aspect-[4/5]"
                       name={item.name}
                       notes={item.notes}
                       sub={item.sub}

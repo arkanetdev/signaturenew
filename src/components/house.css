@@ -384,23 +384,6 @@
   }
 }
 @media (max-width: 760px) {
-  .sig-home #campaign .caption {
-    top: auto;
-    bottom: 10%;
-    left: 5%;
-    transform: none;
-    width: 90%;
-    text-align: center;
-  }
-  .sig-home #campaign .caption .cta {
-    margin: 0 auto;
-  }
-  .sig-home #campaign .switches {
-    bottom: 1%;
-    right: 50%;
-    transform: translateX(50%);
-    display: flex;
-  }
   .sig-home #campaign .frames > div::after {
     background: linear-gradient(transparent 54%, #100a04e0 95%);
     z-index: 2;
@@ -687,23 +670,6 @@
   .house-editorial p {
     display: none;
   }
-  .sig-home #campaign .switches {
-    left: 0;
-    right: 0;
-    bottom: 1%;
-    transform: none;
-    justify-content: center;
-  }
-  .sig-home #campaign .switches button {
-    width: 38px;
-    height: 42px;
-  }
-  .sig-home #campaign .frames > div:not([data-campaign='Jade']) img {
-    object-position: center 85% !important;
-  }
-  .sig-home #campaign .caption {
-    bottom: 8%;
-  }
   .house-buy button {
     min-height: 40px;
   }
@@ -971,4 +937,48 @@
   .boutique-tools { flex-direction: column; padding: 6px 0 18px; margin-top: 24px; }
   .boutique-tools [role="group"] { width: min(100%, 460px); justify-content: space-between; gap: 5px; flex-wrap: wrap; }
   .boutique-tools button { font-size: clamp(10px, 2.9vw, 13px); letter-spacing: .04em; }
+}
+
+/* Product details on portrait and landscape tablets */
+@media (min-width: 640px) and (max-width: 1180px) {
+  article .house-intro,
+  article .wear-guide small,
+  article .scent-tier {
+    font-size: 15px;
+    font-weight: 500;
+    color: #50483e;
+    line-height: 1.45;
+  }
+  article .house-intro + h1 + p,
+  article .house-intro ~ .flex > span,
+  article .house-service,
+  article .house-buy .house-action {
+    font-size: 16px;
+    font-weight: 400;
+  }
+  article .house-service,
+  article .house-buy {
+    flex-wrap: wrap;
+    gap: 14px 22px;
+  }
+  article .house-service a {
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  article .house-buy button,
+  article .studio-ask,
+  article .wear-guide,
+  article .scent-row li {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  article .scent-row {
+    grid-template-columns: minmax(132px, 23%) minmax(0, 1fr);
+    padding-block: 20px;
+  }
+  article .scent-tier { text-align: center; }
+  article .scent-layers ~ div .body-text { font-size: 17px; font-weight: 400; }
+  article .scent-row li span { width: 56px; }
+  article .scent-row ul { gap: 16px 24px; }
 }
