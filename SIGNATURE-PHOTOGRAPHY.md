@@ -19,3 +19,9 @@ Create a square contact sheet of exactly 4x4 equal square edge-to-edge luxury pe
 ## Existing photography
 
 The mobile Jade and three panorama WebP images are optimised versions of the existing campaign files in public/assets. The supplementary accords sheet comes from public/assets/accords.png. Mall photos in public/images/boutiques come from [Elixir Beauty](https://www.elixirbeauty.com/pages/contact).
+
+## Femme Blush coffret
+
+Built-in imagegen edit for public/images/products/femme-blush-coffret.webp. The original bottle and box lettering were composited over the extended scene.
+
+Edit this photograph in place. Output opaque 3:4 portrait. Keep exact coordinates, scale, bottle, logos, gold lettering, satin folds and angled pink box unchanged. Fill only the transparent missing pixels to complete a full bleed luxury studio photograph. Extend the cropped box edges to left and right as needed so there is no vertical cut edge. Outside the box show gently draped luminous blush pink silk fabric filling every corner with soft directional shadows under the box, continuing beyond all frame edges. Absolutely no white or black voids, no borders, no added objects. Do not zoom or reposition.
