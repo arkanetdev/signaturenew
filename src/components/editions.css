@@ -61,9 +61,10 @@
   height: 87%;
 }
 .sig-home #icons .grid .bottle-pair {
-  margin: 7% auto;
-  width: 90%;
-  height: clamp(145px, 19vw, 360px);
+  margin: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
 }
 .sig-home #start .sig-spotlight-bottle {
   display: block;
@@ -497,9 +498,57 @@ img[src="/bottle/celi"] { rotate: -0.18deg; }
 .sig-home #collection.house-selection {padding-block:clamp(26px,3vw,52px)}
 .sig-home #collection .nav-merit-thumb {height:clamp(178px,18vw,320px);margin-bottom:14px}
 .sig-home #collection .nav-merit-thumb .bottle-pair {height:97%}
-.sig-home #collection .nav-merit-thumb img[src="/assets/discovery-set.webp"] {height:145%;max-height:none;top:-30%}
-@media(max-width:760px){
-  .sig-home #collection .nav-merit-thumb {height:clamp(144px,41vw,200px)}
+.sig-home #collection .nav-merit-item:not(:hover, :focus-visible) .bottle-pair:has(img + img) {
+  filter: drop-shadow(0 3px 3px rgb(45 31 15 / 12%)) drop-shadow(3px 8px 6px rgb(45 31 15 / 14%));
+}
+.sig-home #collection .nav-merit-thumb .bottle-pair > img:first-child {
+  width: auto;
+  max-width: none;
+  left: 50%;
+  translate: -50% 0;
+  transform: none;
+  pointer-events: none;
+}
+/* The Celi source has a white matte around the cap and shoulders. */
+.sig-home #collection .nav-merit-thumb img[src="/bottle/celi"] {
+  clip-path: polygon(17% 1%, 83% 1%, 83% 23%, 94% 24%, 94% 99%, 6% 99%, 6% 24%, 17% 23%);
+}
+/* Frame the packaged products by their visible edges, excluding studio padding. */
+.sig-home #collection .bottle-pair:has(> img[src="/assets/diamond-diffuser.webp"]),
+.sig-home #collection .bottle-pair:has(> img[src="/assets/discovery-set.webp"]) {
+  overflow: hidden;
+}
+.sig-home #collection .nav-merit-thumb img[src="/assets/diamond-diffuser.webp"] {
+  height: 104%;
+  top: -0.5%;
+  max-height: none;
+  object-fit: cover;
+}
+.sig-home #collection .nav-merit-thumb img[src="/assets/discovery-set.webp"] {
+  height: 185%;
+  top: -55%;
+  max-height: none;
+}
+@media (min-width: 1151px) {
+  .sig-home #start #collection .nav-merit-sub {letter-spacing: .075em; font-size: clamp(10px, .88vw, 12px)}
+  .sig-home #collection .nav-merit-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) min(25vw, 445px);
+    column-gap: 1vw;
+  }
+}
+@media (min-width: 701px) and (max-width: 1150px) {
+  .sig-home #collection .nav-merit-thumb {height: 18vw}
+  .sig-home #collection .nav-merit-row {column-gap: 1vw}
+}
+@media (max-width: 700px) {
+  .sig-home #collection .nav-merit-thumb {height: min(38vw, 200px)}
+  .sig-home #collection .nav-merit-row {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    column-gap: 0;
+  }
+  .sig-home #collection .nav-merit-item {grid-column: span 5}
+  .sig-home #collection .nav-merit-item:has(img[src="/assets/diamond-diffuser.webp"]) {grid-column: span 4}
+  .sig-home #collection .nav-merit-item:has(img[src="/assets/discovery-set.webp"]) {grid-column: span 6}
 }
 
 /* Keep small labels legible at narrow widths and browser zoom. */
