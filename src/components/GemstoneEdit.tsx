@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import {useState} from 'react';
-import type {Product} from '@/data/products';
+import { useState } from 'react';
+import type { Product } from '@/data/products';
 
 export function GemstoneEdit({gems,campaign=false}:{gems:Product[];campaign?:boolean}){
  const [stone,setStone]=useState(campaign?'jade':'onyx');

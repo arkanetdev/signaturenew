@@ -588,3 +588,18 @@ img[src="/bottle/celi"] { rotate: -0.18deg; }
     transition: opacity .42s ease, transform .5s ease, scale .5s ease;
   }
 }
+
+/* Enlarge the visible set within the gap between neighbouring bottles. */
+.sig-home #collection .nav-merit-item:is(:hover, :focus-visible) .bottle-pair:has(img + img[src*="-mini-box."]) {
+  z-index: 2;
+  overflow: visible;
+}
+.sig-home #collection .nav-merit-item:is(:hover, :focus-visible) img + img[src*="-mini-box."] {
+  scale: 1.95;
+  transform: none;
+  pointer-events: none;
+  clip-path: inset(18% 12%);
+}
+.sig-home #collection .nav-merit-item:is(:hover, :focus-visible) img + img[src*="celi-mini-box."] {
+  translate: 0 -8%;
+}

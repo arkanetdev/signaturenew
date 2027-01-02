@@ -58,9 +58,7 @@ export default function Boutiques() {
   }, []);
   const [place, setPlace] = useState('');
   const [openMap, setOpenMap] = useState('');
-  const cities = Array.from(
-    new Set(locations.map(([country, city]) => city + ', ' + country)),
-  );
+  const cities = ['', ...new Set(locations.map(([, city]) => city))];
   return (
     <main className="house-guide">
       <small>Signature · Elixir Beauty</small>
@@ -74,25 +72,25 @@ export default function Boutiques() {
         )}
         before your visit.
       </p>
-      <a href="tel:+971567117700">Call Elixir · +971 56 711 7700</a>
-      <select
-        aria-label="City and country"
-        value={place}
-        onChange={(e) => {
-          setPlace(e.target.value);
-          setOpenMap('');
-        }}
-      >
-        <option value="">All locations</option>
-        {cities.map((city) => (
-          <option key={city}>{city}</option>
-        ))}
-      </select>
+      <div className="boutique-tools">
+        <div role="group" aria-label="Filter boutiques by city">
+          {cities.map(city => (
+            <button key={city} type="button" aria-pressed={place === city}
+              onClick={() => { setPlace(city); setOpenMap(''); }}>
+              {city || 'All locations'}
+            </button>
+          ))}
+        </div>
+        <a href="tel:+971567117700">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+            <path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 1.1-.9 2-2 2A17 17 0 0 1 3 5c0-1.1.9-2 2-2Z" />
+          </svg>
+          Call Elixir <span>+971 56 711 7700</span>
+        </a>
+      </div>
       <div className="house-stores">
         {locations
-          .filter(
-            ([country, city]) => !place || city + ', ' + country === place,
-          )
+          .filter(([, city]) => !place || city === place)
           .map(([country, city, mall, address, photo, shop]) => {
             const destination = encodeURIComponent(
               [shop, mall, city, country].join(', '),

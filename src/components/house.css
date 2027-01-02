@@ -929,3 +929,46 @@
     transition: none !important;
   }
 }
+
+.boutique-tools, .boutique-tools [role="group"], .boutique-tools a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.boutique-tools {
+  justify-content: space-between;
+  gap: 16px;
+  border-block: 1px solid #dedad3;
+  margin: 36px 0 24px;
+  padding: 12px 0;
+}
+.boutique-tools [role="group"] { gap: clamp(16px, 2.4vw, 38px); }
+.boutique-tools button {
+  min-height: 44px;
+  font: 400 13px Jost, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #655c50;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.boutique-tools button:is([aria-pressed="true"], :hover) {
+  color: #191613;
+  border-color: currentColor;
+}
+.boutique-tools a {
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: #292721;
+  color: white;
+  font-size: 14px;
+  transition: background-color .25s;
+}
+.boutique-tools a:hover { background: #554f45; }
+.boutique-tools a span { padding-left: 12px; border-left: 1px solid #ffffff60; }
+@media (max-width: 850px) {
+  .boutique-tools { flex-direction: column; padding: 6px 0 18px; margin-top: 24px; }
+  .boutique-tools [role="group"] { width: min(100%, 460px); justify-content: space-between; gap: 5px; flex-wrap: wrap; }
+  .boutique-tools button { font-size: clamp(10px, 2.9vw, 13px); letter-spacing: .04em; }
+}

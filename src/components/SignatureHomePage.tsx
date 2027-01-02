@@ -421,14 +421,17 @@ export function SignatureHomePage({
                 const slug = item.href.split('/').pop()!;
                 const product = products.find((p) => p.slug === slug);
                 if (!product) return null;
+                const coffret = product.hoverImage === `/images/products/${slug}-coffret.webp`
+                  ? `/images/home-editions/${slug}-coffret.webp`
+                  : product.hoverImage;
                 return (
                   <Link key={slug} href={item.href} className="edition-tile">
                     <span className="edition-photo-box">
                       <img loading="lazy" src={product.image} alt="" />
-                      {product.hoverImage && (
+                      {coffret && (
                         <span className="edition-box" data-product={slug}>
-                          <img loading="lazy" src={product.hoverImage} alt="" className="edition-backdrop" />
-                          <img loading="lazy" src={product.hoverImage} alt="" className="edition-coffret" />
+                          <img loading="lazy" src={coffret} alt="" className="edition-backdrop" />
+                          <img loading="lazy" src={coffret} alt="" className="edition-coffret" />
                         </span>
                       )}
                       <span className="edition-plus" aria-hidden="true">+</span>

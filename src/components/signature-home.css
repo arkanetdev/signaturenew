@@ -4141,6 +4141,16 @@ details.house-guide.gem-quiz {padding:28px 0}
   position: absolute;
   inset: 0;
   opacity: 1;
+  --framing: translateY(-3%) scale(1.22);
+}
+#editions-track .edition-box[data-product="homme-noir"] {
+  --framing: translate(-7%, -8%) scale(1.42);
+}
+#editions-track .edition-box[data-product="femme-ivory"] {
+  --framing: translate(-8%, -13%) scale(1.55);
+}
+#editions-track .edition-box[data-product="femme-blush"] {
+  --framing: translate(-6%, -6%) scale(1.48);
 }
 #editions-track .edition-backdrop {
   padding: 0;
@@ -4151,7 +4161,7 @@ details.house-guide.gem-quiz {padding:28px 0}
 #editions-track .edition-coffret {
   padding: 0;
   filter: none;
-  object-fit: contain;
+  transform: var(--framing);
 }
 #icons .grid .bottle-pair::after,
 .edition-plus {
