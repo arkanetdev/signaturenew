@@ -48,9 +48,14 @@ export function ProductDetail({
   const isDiffuser = p.slug.endsWith('-diffuser');
   const packFirst =
     (isDiffuser || p.slug === 'discovery-set') && p.image === '/assets/' + p.slug + '.webp';
-  const bottleImage = packFirst ? '/bottle/' + p.slug : p.image;
+  const bottleImage = p.image;
   const boxImage = packFirst ? p.image : p.hoverImage !== p.image ? p.hoverImage : null;
   const campaigns: Record<string, string> = {
+    'jade-diffuser': 'jade-diffuser-scene.webp',
+    'diamond-diffuser': 'diamond-diffuser-scene.webp',
+    'chamonix-diffuser': 'chamonix-diffuser-scene.webp',
+    'st-tropez-diffuser': 'st-tropez-diffuser-scene.webp',
+    'cote-d-azur-diffuser': 'cote-d-azur-diffuser-scene.webp',
     jade: 'jade-sunset.png',
     muse: 'muse-duo.webp',
     paradiso: 'paradiso-duo.webp',
@@ -69,7 +74,7 @@ export function ProductDetail({
 
   const galleryImages = [
     ...(boxImage ? [{ label: 'Packshot', src: boxImage }] : []),
-    ...(p.slug === 'discovery-set' && boxImage
+    ...(packFirst
       ? []
       : [{ label: isSet ? 'Vials' : 'Bottle', src: bottleImage }]),
     ...(campaigns[p.slug] ? [{ label: 'Campaign', src: '/assets/' + campaigns[p.slug] }] : []),
@@ -181,7 +186,7 @@ export function ProductDetail({
                       }
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
-                        target.src = bottleImage;
+                        if (target.getAttribute('src') !== bottleImage) target.src = bottleImage;
                       }}
                     />
                   </button>
@@ -237,7 +242,7 @@ export function ProductDetail({
                   }
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = bottleImage;
+                    if (target.getAttribute('src') !== bottleImage) target.src = bottleImage;
                   }}
                 />
               </div>
