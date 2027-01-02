@@ -54,8 +54,8 @@ const editions = [
 const campaigns = [
   {
     name: 'Jade',
-    mobileSrc: '/assets/jade-spotlight.png',
-    wideSrc: '/assets/jade-spotlight.png',
+    mobileSrc: '/images/maison/jade-spotlight.webp',
+    wideSrc: '/images/maison/jade.webp',
     copy: 'Bergamot · Bourbon vanilla · White musk',
     color: '#090b09',
     pos: '49%',
@@ -65,7 +65,7 @@ const campaigns = [
   {
     name: 'Muse',
     mobileSrc: '/assets/muse-duo.webp',
-    wideSrc: '/assets/pano1.png',
+    wideSrc: '/images/maison/pano1.webp',
     copy: 'White flowers · Heliotrope · Vanilla',
     color: '#edf2f3',
     pos: '50%',
@@ -75,7 +75,7 @@ const campaigns = [
   {
     name: 'Paradiso',
     mobileSrc: '/assets/paradiso-duo.webp',
-    wideSrc: '/assets/pano2.png',
+    wideSrc: '/images/maison/pano2.webp',
     copy: 'Mango · Bergamot · Sandalwood',
     color: '#faf0e6',
     pos: '52%',
@@ -85,7 +85,7 @@ const campaigns = [
   {
     name: 'Charm',
     mobileSrc: '/assets/charm-shadow.webp',
-    wideSrc: '/assets/pano3.png',
+    wideSrc: '/images/maison/pano3.webp',
     copy: 'Bergamot · Rose · Cedarwood',
     color: '#f2f1ee',
     pos: '50%',
@@ -249,10 +249,7 @@ export function SignatureHomePage({
                   <picture>
                     <source
                       media="(max-width: 760px)"
-                      srcSet={
-                        getImageProps({ src: c.mobileSrc, alt: '', fill: true, sizes: '100vw' }).props
-                          .srcSet
-                      }
+                      srcSet={c.mobileSrc}
                     />
                     <img
                       {...getImageProps({
@@ -533,9 +530,12 @@ export function SignatureHomePage({
                   >
                     <img
                       loading="lazy"
-                      src="/assets/diamond-diffuser-editorial.jpg"
-                      alt="Signature by Sillage d’Orient Reed Diffuser campaign"
-                      className="is-editorial"
+                      key={diffusers[diffIdx].name}
+                      src={diffusers[diffIdx].name === 'Diamond'
+                        ? '/assets/diamond-diffuser-editorial.jpg'
+                        : '/assets/' + getProductSlug(diffusers[diffIdx].name + ' Diffuser') + '.webp'}
+                      alt={diffusers[diffIdx].name + ' Reed Diffuser'}
+                      className={diffusers[diffIdx].name === 'Diamond' ? 'is-editorial' : 'is-studio'}
                     />
                   </button>
                   <div className="sig-cm-bar">

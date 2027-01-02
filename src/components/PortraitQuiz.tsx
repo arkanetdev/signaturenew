@@ -3,7 +3,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import type { ProductCardItem } from '@/data/products';
 import { ProductCard } from './ProductCard';
-import { useHouse } from './House';
 import { stones, wardrobe } from '@/data/styleGuide';
 
 const steps = [
@@ -19,7 +18,6 @@ const artwork = [1, 3, 0, 2];
 export function PortraitQuiz({ items, gem = false }: { items: ProductCardItem[]; gem?: boolean }) {
   const [answers, choose] = useState<string[]>([]);
   const step = steps[answers.length];
-  const { compare, pick, showComparison } = useHouse();
   const picks = items
     .filter((item) => wardrobe[item.slug] && (!gem || stones.includes(item.slug)))
     .map((item) => {
@@ -71,22 +69,9 @@ export function PortraitQuiz({ items, gem = false }: { items: ProductCardItem[];
               <div key={item.slug}>
                 <ProductCard {...item} />
                 <p>{reasons.length ? 'Matches ' + reasons.join(' · ') : 'A contrasting choice'}</p>
-                <button
-                  className="house-pick"
-                  aria-pressed={compare.includes(item.slug)}
-                  disabled={compare.length >= 3 && !compare.includes(item.slug)}
-                  onClick={() => pick(item.slug)}
-                >
-                  {compare.includes(item.slug) ? '✓ Selected' : '+ Compare'}
-                </button>
               </div>
             ))}
           </div>
-          {compare.length > 0 && (
-            <button className="house-action" onClick={showComparison}>
-              Compare ({compare.length}/3)
-            </button>
-          )}
           <div className="edition-tools">
             <button onClick={() => choose(answers.slice(0, -1))}>← Back</button>
             <button onClick={() => choose([])}>Start again</button>

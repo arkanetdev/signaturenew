@@ -1,6 +1,6 @@
 'use client';
 
-import { Viewer, Notes, Retail, Consultation } from '@/components/Atelier';
+import { Notes } from '@/components/Atelier';
 import { wardrobe, whatsapp } from '@/data/styleGuide';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -19,6 +19,11 @@ export function ProductDetail({
 }) {
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(0);
 
+  const gesture = React.useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    setSelectedGalleryIndex(0);
+  }, [product.slug]);
+
   // Accordions on right column
   const [openAccordion, setOpenAccordion] = useState<string | null>('story');
 
@@ -36,12 +41,13 @@ export function ProductDetail({
     .replace(/\s*\d+\s*(?:ml|edp|hm|fl\.?\s*oz).*$/i, '')
     .replace(/\s*-\s*Signature.*$/i, '')
     .trim();
-  const { saved, save, compare, pick, showComparison } = useHouse();
+  const { saved, save } = useHouse();
   const name = wishlistName(p);
   const url = elixirUrl(p.slug);
   const isSet = p.slug.endsWith('-set');
   const isDiffuser = p.slug.endsWith('-diffuser');
-  const packFirst = (isDiffuser || p.slug === 'discovery-set') && p.image === '/assets/' + p.slug + '.webp';
+  const packFirst =
+    (isDiffuser || p.slug === 'discovery-set') && p.image === '/assets/' + p.slug + '.webp';
   const bottleImage = packFirst ? '/bottle/' + p.slug : p.image;
   const boxImage = packFirst ? p.image : p.hoverImage !== p.image ? p.hoverImage : null;
   const campaigns: Record<string, string> = {
@@ -63,7 +69,9 @@ export function ProductDetail({
 
   const galleryImages = [
     ...(boxImage ? [{ label: 'Packshot', src: boxImage }] : []),
-    { label: isSet ? 'Vials' : 'Bottle', src: bottleImage },
+    ...(p.slug === 'discovery-set' && boxImage
+      ? []
+      : [{ label: isSet ? 'Vials' : 'Bottle', src: bottleImage }]),
     ...(campaigns[p.slug] ? [{ label: 'Campaign', src: '/assets/' + campaigns[p.slug] }] : []),
     ...(p.slug === 'celi' ? [{ label: 'Campaign', src: '/assets/celi-pedestal.webp' }] : []),
     ...(bottleImage.endsWith('-duo-transparent.webp')
@@ -76,13 +84,15 @@ export function ProductDetail({
   const guide = wardrobe[p.slug];
   const profile = new Set(p.allNotes?.map((n) => n.toLowerCase()));
   const score = (other: Product) =>
-    (other.categoryId === p.categoryId ? 3 : 0) +
+    (other.categoryId === p.categoryId ? 1 : 0) +
     (other.allNotes || []).filter((n) => profile.has(n.toLowerCase())).length;
   const relatedProducts = allProducts
     .filter((other) => other.slug !== p.slug && score(other) > 0)
     .sort((a, b) => score(b) - score(a))
     .slice(0, 4);
-  const viewed = recent.flatMap((slug) => allProducts.filter((item) => item.slug === slug));
+  const viewed = recent.flatMap((slug) =>
+    allProducts.filter((item) => item.slug === slug && !relatedProducts.includes(item)),
+  );
 
   const toggleAccordion = (key: string) => {
     setOpenAccordion((prev) => (prev === key ? null : key));
@@ -110,19 +120,11 @@ export function ProductDetail({
   const action = (
     <a
       className="house-action"
-      href={url || '#consultation'}
-      onClick={
-        url
-          ? undefined
-          : () => {
-              const panel = document.querySelector<HTMLDetailsElement>('#consultation');
-              if (panel) panel.open = true;
-            }
-      }
-      target={url ? '_blank' : undefined}
+      href={url || whatsapp('Hello Elixir, is Signature ' + cleanProductName + ' available?')}
+      target="_blank"
       rel="noopener noreferrer"
     >
-      {url ? 'Buy on Elixir ↗' : 'Enquire about availability ↗'}
+      {url ? 'Buy on Elixir ↗' : 'Ask Elixir on WhatsApp ↗'}
     </a>
   );
 
@@ -171,7 +173,11 @@ export function ProductDetail({
                       alt={img.label}
                       fill
                       sizes="96px"
-                      className={img.label === 'Campaign' ? 'object-cover' : 'object-contain p-1.5 mix-blend-multiply'}
+                      className={
+                        img.label === 'Campaign'
+                          ? 'object-cover'
+                          : 'object-contain p-1.5 mix-blend-multiply'
+                      }
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.src = bottleImage;
@@ -183,14 +189,27 @@ export function ProductDetail({
             )}
 
             {/* Big Main Stage Image — single unified box */}
-            <div className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center">
-              <Viewer
-                src={activeMainImage}
-                label={p.name}
-                gallery={galleryImages}
-                select={setSelectedGalleryIndex}
-              />
-
+            <div
+              onTouchStart={({ touches }) => {
+                gesture.current =
+                  touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+              }}
+              onTouchCancel={() => {
+                gesture.current = null;
+              }}
+              onTouchEnd={({ changedTouches }) => {
+                const start = gesture.current;
+                gesture.current = null;
+                if (!start || galleryImages.length < 2) return;
+                const dx = start.x - changedTouches[0].clientX;
+                if (Math.abs(dx) > Math.max(45, Math.abs(start.y - changedTouches[0].clientY))) {
+                  setSelectedGalleryIndex(
+                    (i) => (i + Math.sign(dx) + galleryImages.length) % galleryImages.length,
+                  );
+                }
+              }}
+              className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center"
+            >
               {/* Main Image */}
               <div
                 className={`relative flex items-center justify-center transition-all duration-300 ${
@@ -199,8 +218,9 @@ export function ProductDetail({
               >
                 <Image
                   key={activeMainImage}
+                  data-gallery-frame={activeLabel}
                   src={activeMainImage}
-                  alt={`${p.name} Luxury Presentation`}
+                  alt={`${p.name} — ${activeLabel}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 55vw"
@@ -252,7 +272,6 @@ export function ProductDetail({
               );
             })()}
 
-            {url && <Retail key={p.slug} slug={p.slug} />}
             <div className="house-buy">
               {action}
               <button aria-pressed={saved.includes(name)} onClick={() => save(name)}>
@@ -261,32 +280,22 @@ export function ProductDetail({
             </div>
             <div className="house-service">
               <Link href={'/boutiques?product=' + p.slug}>Check boutique availability</Link>
-              <a
-                href={whatsapp(
-                  'Hello Elixir, could you advise me on Signature ' +
-                    cleanProductName +
-                    ' and confirm the available sizes and price?',
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp Elixir ↗
-              </a>
+              {url && (
+                <a
+                  href={whatsapp(
+                    'Hello Elixir, could you advise me on Signature ' +
+                      cleanProductName +
+                      ' and confirm the available sizes and price?',
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp Elixir ↗
+                </a>
+              )}
               <a href={enquiry(p.name)}>Ask the concierge</a>
             </div>
 
-            <div className="edition-tools">
-              <button
-                disabled={compare.length >= 3 && !compare.includes(p.slug)}
-                aria-pressed={compare.includes(p.slug)}
-                onClick={() => pick(p.slug)}
-              >
-                {compare.includes(p.slug) ? 'Remove from comparison' : '+ Compare'}
-              </button>
-              {compare.length > 0 && (
-                <button onClick={showComparison}>View comparison ({compare.length}/3)</button>
-              )}
-            </div>
             {guide && (
               <p className="wear-guide">
                 <small>Our styling suggestion</small>
@@ -307,7 +316,6 @@ export function ProductDetail({
                 </a>
               </details>
             )}
-            <Consultation key={p.slug} name={p.name} />
             {hasNotes && <Notes key={p.slug} p={p} />}
             {/* Accordions List (Matching The Woods Collection UI) */}
             <div className="border-t border-black/10 divide-y divide-black/10">
@@ -353,25 +361,6 @@ export function ProductDetail({
         </div>
       </div>
 
-      {/* Without the notes section below, the stage would meet the next band
-          with no breathing room, so it keeps that section's own bottom gap. */}
-      {boxImage && (
-        <section className="studio-box">
-          <Image
-            className="edition-reveal"
-            src={boxImage}
-            width={560}
-            height={520}
-            alt={p.name + ' presentation'}
-          />
-          <div>
-            <small>Signature · Presentation</small>
-            <h2>{cleanProductName}</h2>
-            <p>{p.size}</p>
-            <Viewer label={p.name + ' presentation'} src={boxImage} />
-          </div>
-        </section>
-      )}
       <section className="py-20 sm:py-28 bg-[#ffffff] border-t border-b border-black/10">
         <div className="max-w-4xl lg:max-w-5xl mx-auto px-6 sm:px-8">
           <div className="text-center mb-12 sm:mb-16 space-y-2.5">
@@ -416,7 +405,7 @@ export function ProductDetail({
         </div>
       </section>
 
-      {/* 5. "RELATED PRODUCTS" GRID */}
+      {/* 5. "Explore similar scents" GRID */}
       {!!relatedProducts.length && (
         <section className="pt-16 sm:pt-20 pb-8 sm:pb-10 w-full px-6 md:px-10 lg:px-[40px]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">

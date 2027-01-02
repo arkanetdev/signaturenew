@@ -25,7 +25,7 @@ type Entry = {
   category?: string;
   tagline: string;
 };
-type Panel = 'Collections' | 'Discover' | 'The Maison' | 'Menu' | 'Search' | 'Wishlist' | 'Compare';
+type Panel = 'Collections' | 'Discover' | 'The Maison' | 'Menu' | 'Search' | 'Wishlist';
 const families = [
   ['fresh-citrus', 'Fresh & Citrus'],
   ['floral-rose', 'Floral & Rose'],
@@ -33,10 +33,7 @@ const families = [
 ];
 const store = createContext({
   saved: [] as string[],
-  compare: [] as string[],
   save: (_name: string) => {},
-  pick: (_slug: string) => {},
-  showComparison: () => {},
 });
 export const useHouse = () => useContext(store);
 
@@ -52,7 +49,6 @@ export function House({
   const path = usePathname();
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
-  const [compare, setCompare] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [byScent, setByScent] = useState(false);
   const [note, setNote] = useState('');
@@ -78,14 +74,6 @@ export function House({
   useEffect(() => {
     function sync() {
       try {
-        const chosen: unknown = JSON.parse(localStorage.getItem('signature-compare') || '[]');
-        if (Array.isArray(chosen))
-          setCompare(
-            entries
-              .map((p) => p.slug)
-              .filter((slug) => chosen.includes(slug))
-              .slice(0, 3),
-          );
         const list: string[] = JSON.parse(localStorage.getItem('sig-wishlist') || '[]');
         setSaved(
           entries
@@ -157,34 +145,21 @@ export function House({
       localStorage.setItem('sig-wishlist', JSON.stringify(next));
     } catch {}
   }
-  function pick(slug: string) {
-    const next = compare.includes(slug)
-      ? compare.filter((x) => x !== slug)
-      : compare.length < 3
-        ? [...compare, slug]
-        : compare;
-    setCompare(next);
-    try {
-      localStorage.setItem('signature-compare', JSON.stringify(next));
-    } catch {}
-  }
   const notes = Array.from(new Set(entries.flatMap((p) => p.notes)))
     .filter(Boolean)
     .sort();
   const results = entries.filter((p) =>
-    panel === 'Compare'
-      ? compare.includes(p.slug)
-      : panel === 'Wishlist'
-        ? saved.includes(p.name)
-        : note
-          ? p.notes.includes(note)
-          : query
-              .trim()
-              .toLowerCase()
-              .split(/\s+/)
-              .every((q) =>
-                [p.name, p.category, p.tagline, ...p.notes].join(' ').toLowerCase().includes(q),
-              ),
+    panel === 'Wishlist'
+      ? saved.includes(p.name)
+      : note
+        ? p.notes.includes(note)
+        : query
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .every((q) =>
+              [p.name, p.category, p.tagline, ...p.notes].join(' ').toLowerCase().includes(q),
+            ),
   );
   const finder = (
     <div className="house-finder">
@@ -249,9 +224,6 @@ export function House({
   );
   const discover = (
     <div className="house-links">
-      {compare.length > 0 && (
-        <button onClick={() => open('Compare')}>Compare ({compare.length}/3)</button>
-      )}
       <Link href="/stone-to-scent" onClick={close}>
         From stone to scent
       </Link>
@@ -275,7 +247,7 @@ export function House({
     </div>
   );
   return (
-    <store.Provider value={{ saved, save, compare, pick, showComparison: () => open('Compare') }}>
+    <store.Provider value={{ saved, save }}>
       <header
         className="house-bar"
         ref={root}
@@ -450,12 +422,10 @@ export function House({
                   <p role="status">
                     {panel === 'Search'
                       ? 'No matches. Try a different note.'
-                      : panel === 'Compare'
-                        ? 'Select up to three fragrances.'
-                        : 'Save a fragrance with the heart on its product card.'}
+                      : 'Save a fragrance with the heart on its product card.'}
                   </p>
                 )}
-                <div className={panel === 'Compare' ? 'house-compare' : 'house-results'}>
+                <div className="house-results">
                   {results.map((p) => (
                     <div key={p.slug}>
                       <Link href={'/collection/' + p.slug} onClick={close}>
@@ -463,30 +433,10 @@ export function House({
                         <div>
                           <strong>{p.name}</strong>
                           <p>{p.tagline}</p>
-                          {panel === 'Compare' && (
-                            <>
-                              <p>{p.category}</p>
-                              <p>{p.size}</p>
-                              {p.notes.length ? (
-                                (['top', 'heart', 'base'] as const).map((k) => (
-                                  <p key={k}>
-                                    <b>{k.toUpperCase()}</b>
-                                    <br />
-                                    {p.pyramid?.[k]?.join(' · ') || '—'}
-                                  </p>
-                                ))
-                              ) : (
-                                <p>Notes unavailable</p>
-                              )}
-                            </>
-                          )}
                         </div>
                       </Link>
                       {panel !== 'Search' && (
-                        <button
-                          aria-label={'Remove ' + p.name}
-                          onClick={() => (panel === 'Compare' ? pick(p.slug) : save(p.name))}
-                        >
+                        <button aria-label={'Remove ' + p.name} onClick={() => save(p.name)}>
                           Remove
                         </button>
                       )}

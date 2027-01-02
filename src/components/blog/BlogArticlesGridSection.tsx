@@ -30,7 +30,7 @@ export function BlogArticlesGridSection() {
         {/* Centered Editorial Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
           <h2 className="heading-section uppercase text-[#000000] text-2xl sm:text-3xl md:text-4xl font-light tracking-widest mb-3 sm:mb-4">
-            Latest Blog Posts
+            The Journal
           </h2>
           <p className="body-text text-sm sm:text-[15px] text-[#666666] leading-relaxed max-w-xl mx-auto font-light">
             Stories, inspirations, and insights from the world of fine French perfumery and sacred oriental gemstones.
@@ -39,15 +39,15 @@ export function BlogArticlesGridSection() {
 
         {/* 3-Column Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 lg:gap-9">
-          {articles.map((article) => (
+          {articles.map((article, index) => (
             <article
               key={article.slug}
-              className="group flex flex-col text-left cursor-pointer transition-transform duration-300"
+              className={index === 0 ? 'group flex flex-col text-left md:col-span-2 lg:row-span-2' : 'group flex flex-col text-left'}
             >
               {/* Card Image with soft rounded corners */}
               <Link
                 href={`/blog/${article.slug}`}
-                className="relative w-full aspect-[16/11] bg-[#f5f5f5] rounded-[8px] overflow-hidden mb-3.5 sm:mb-4 block"
+                className="relative w-full grow aspect-[16/11] bg-[#f5f5f5]  overflow-hidden mb-3.5 sm:mb-4 block"
               >
                 <Image
                   src={(article.image || article.heroImage || '/roseimage.webp') === '/Signature/aura-travel-refill-studio.webp' ? '/images/products/aura-duo-transparent.webp' : (article.image || article.heroImage || '/roseimage.webp')}
@@ -66,7 +66,7 @@ export function BlogArticlesGridSection() {
               </h3>
 
               {/* Bottom Metadata: Author (left) & Date (right) */}
-              <div className="flex items-center justify-between text-[11.5px] sm:text-[12px] lg:text-[12.5px] text-[#888888] font-light tracking-wide mt-auto pt-1">
+              <div className="flex items-center justify-between text-[11.5px] sm:text-[12px] lg:text-[12.5px] text-[#655c50] font-light tracking-wide pt-1">
                 <span>{article.author}</span>
                 <span>{article.date}</span>
               </div>

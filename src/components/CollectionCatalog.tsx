@@ -1,6 +1,5 @@
 'use client';
 
-import {BottlePair} from './BottlePair';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
@@ -13,7 +12,7 @@ import { categoryHref, legacyCategories, type CategoryItem } from '@/data/catego
 export function CollectionCatalog({ categories, products }: {categories: CategoryItem[]; products: Product[]}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const {saved:wishlist, save:toggleWishlist, compare, pick, showComparison} = useHouse();
+  const {saved:wishlist, save:toggleWishlist} = useHouse();
 
   // Filter Tray State
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -35,14 +34,6 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const descriptions:Record<string,string> = {
-    gemstone:'Six precious stones, interpreted through scent. Discover Jade, Diamond, Ambre, Opal, Sapphire and Onyx.',
-    lights:'Five colours in glass. Follow the light from the cool blue of Muse to the golden glow of Paradiso.',
-    pos:'Choose a favourite material and follow it through the composition. Rose, oud, musk and sandalwood each take the lead in turn.',
-    'femme-homme':'A study in contrasts, from soft ivory and blush to polished silver and deep noir.',
-    'home-fragrances':'Bring a favourite place into the room. Travel from Chamonix to the Riviera through a collection of reed diffusers.',
-    'discovery-set':'Wear a different scent each day. Return to the one you still remember at dusk.',
-  };
   const param = searchParams.get('category') || searchParams.get('tab') || '';
   const selected = categories.find(c => c.slug === param || c.id === param || c.id === legacyCategories[param]);
   const strip = useRef<HTMLElement>(null);
@@ -139,14 +130,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
 
         {/* Section Header */}
         <div className="text-center mb-3 sm:mb-6 max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
-          {selected ? <div key={selected.id} className="house-editorial"><span aria-hidden="true" className="studio-mark">{({gemstone:'◇',lights:'✧',pos:'◯','femme-homme':'◐','home-fragrances':'≋','discovery-set':'✳'} as Record<string,string>)[selected.id]}</span>
-            <div>
-              <div className="house-intro">{selected.tagline}</div>
-              <h1 className="heading-section uppercase mb-3">{selected.name}</h1>
-              <p>{descriptions[selected.id] || selected.description}</p><Link className="edition-link" href={'/editions/'+selected.slug}>Collection story ↗</Link>
-            </div>
-            {selected.image && <Link aria-label={'Explore '+selected.name+' story'} href={'/editions/'+selected.slug}><BottlePair image={selected.image} hoverImage={selected.hoverImage}/></Link>}
-          </div> : <h1 className="heading-section uppercase mb-3">All Collections</h1>}
+          <h1 className={selected ? "sr-only" : "heading-section uppercase mb-3"}>{selected?.name ?? "All Collections"}</h1>
           <nav ref={strip} aria-label="Collections"  className="house-strip">
             {[{ id: 'all', slug: '', name: 'All Collections' }, ...categories].map(c => (
               <Link key={c.id} href={c.slug ? categoryHref(c.slug) : '/collection'} scroll={false}
@@ -302,7 +286,7 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
         {/* 6. RICH PRODUCT CARDS GRID (Full Bleed Matching Homepage) */}
         <div className="w-full px-4 md:px-10 lg:px-[40px]">
           {sortedProducts.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
+            <div key={sortedProducts.map(p => p.slug).join(",")} className="scent-results grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-5">
               {sortedProducts.map((item) => {
                 const isSaved = wishlist.includes(item.wishlistName);
                 return (
@@ -334,9 +318,6 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
                       image={item.image}
                       hoverImage={item.hoverImage}
                     />
-                    <button type="button" className="house-pick" aria-pressed={compare.includes(item.slug)}
-                      disabled={compare.length >= 3 && !compare.includes(item.slug)}
-                      onClick={()=>pick(item.slug)}>{compare.includes(item.slug)?'✓ Selected':'+ Compare'}</button>
                   </div>
                 );
               })}
@@ -358,7 +339,6 @@ export function CollectionCatalog({ categories, products }: {categories: Categor
             </div>
           )}
         </div>
-        {!!compare.length && <button type="button" className="house-tray" onClick={showComparison}>Compare ({compare.length}/3) →</button>}
       </section>
 
     </div>

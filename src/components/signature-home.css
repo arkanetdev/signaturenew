@@ -4817,3 +4817,33 @@ html[data-nav-tone] header.house-bar img[alt*="Signature"] {
     background: #141210 url('/assets/elixir-boutique-poster.jpg') center / cover no-repeat;
   }
 }
+
+@media (max-width: 760px) {
+  .sig-home #campaign .caption {
+    top: auto;
+    bottom: max(54px, 7%);
+    transform: none;
+  }
+  .sig-home #campaign .frames > div::after {
+    background: linear-gradient(transparent 46%, #100a04d9);
+  }
+}
+@media (min-width: 761px) {
+  .sig-home #campaign [data-campaign="Jade"] picture img {
+    object-position: 69% center !important;
+  }
+  .sig-home #start > section#home .sig-cm-col.sig-cm-editorial {
+    height: clamp(470px, 42vw, 690px) !important;
+  }
+}
+.sig-home #home .sig-cm-photo:has(.is-studio) {
+  background: #faf8f4;
+}
+.sig-home #home .sig-cm-photo img.is-studio {
+  max-height: 61%;
+  transform: translateY(-24%);
+  mix-blend-mode: multiply;
+}
+.sig-home #home .sig-cm-photo:has(.is-studio)::after {
+  background: linear-gradient(transparent 48%, #1a1714ed 83%);
+}

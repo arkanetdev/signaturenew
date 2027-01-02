@@ -151,11 +151,11 @@ export function AboutUsContent() {
                 maxWidth: '460px',
               }}
             >
-              Working in France, perfumer Julia Volet shapes the olfactory architecture of
-              Signature—balancing luminous Mediterranean citrus and airy florals against deep
-              oriental amber, oud, Bourbon vanilla, and white musk.
+              In France, Julia Volet composes the fragrances of
+              Signature. She balances Mediterranean citrus and airy florals with
+              amber, oud, Bourbon vanilla, and white musk.
             </p>
-            <details className="studio-ask"><summary>Inside the composition</summary>
+            <details className="studio-ask"><summary>How Jade and Ambre differ</summary>
             <p className="my-4">Compare two interpretations of amber. In <Link className="underline" href="/collection/jade">Jade</Link>, bergamot, lemon and orange give way to amber and Bourbon vanilla. In <Link className="underline" href="/collection/ambre">Ambre</Link>, saffron and labdanum draw out a warmer, woody side of the same accord.</p></details>
             <Link href="/collection?tab=gemstones" className="cta">
               Discover Gemstone Creations →
@@ -163,8 +163,8 @@ export function AboutUsContent() {
           </div>
           <div style={{ width: '100%', aspectRatio: '4 / 3', overflow: 'hidden', background: '#f4f0e8' }}>
             <img
-              src="/assets/atelier.png"
-              alt="A drop of perfume at the blending table"
+              src="/images/maison/atelier.webp"
+              loading="lazy" alt="A perfumer’s pipette above a blending glass beside jade and bergamot"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 60%', display: 'block' }}
             />
           </div>

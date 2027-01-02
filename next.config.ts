@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     unoptimized: true,
+    localPatterns: [{ pathname: "/**", search: "" }, { pathname: "/bottle/celi", search: "?silhouette" }],
   },
   eslint: {
     ignoreDuringBuilds: true,
