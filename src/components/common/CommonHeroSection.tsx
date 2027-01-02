@@ -69,7 +69,7 @@ export function CommonHeroSection({
     <section className="relative bg-[#ffffff] overflow-hidden px-6 md:px-12 min-h-[85vh] sm:min-h-[85vh] md:min-h-[95vh] flex items-end md:items-center justify-start md:justify-center pt-[78px] md:pt-[92px] pb-7 sm:pb-10 md:py-0 border-b border-black/10 md:border-b-0">
       
       {/* Full-Bleed Hero Background Photography: seamless on mobile (top-0) and cleanly below single-row navbar on desktop (lg:top-[70px]) */}
-      <div className="absolute inset-x-0 bottom-0 top-0 lg:top-[70px] z-0">
+      <div className="absolute inset-0 z-0">
         {images.map((img, idx) => (
           <div
             key={img}

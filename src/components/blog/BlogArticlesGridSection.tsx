@@ -54,7 +54,7 @@ export function BlogArticlesGridSection() {
                   alt={article.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className={(article.image || article.heroImage || '/roseimage.webp') === '/Signature/aura-travel-refill-studio.webp' ? "blog-flacon" : "object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"}
+                  className={(article.image || article.heroImage || '/roseimage.webp') === '/Signature/aura-travel-refill-studio.webp' ? "blog-flacon" : "object-contain object-center"}
                 />
               </Link>
 

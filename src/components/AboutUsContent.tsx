@@ -54,7 +54,7 @@ export function AboutUsContent() {
             <img
               src="/assets/aura-duo.webp"
               alt="Signature Aura bottle and miniature in sunlight"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 29%', display: 'block' }}
             />
           </div>
         </section>
@@ -74,7 +74,7 @@ export function AboutUsContent() {
             <img
               src="/assets/jade-sunset.png"
               alt="Signature Jade reflected at sunset"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 60%', display: 'block' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 51%', display: 'block' }}
             />
           </div>
           <div style={{ textAlign: 'left' }}>
@@ -108,23 +108,26 @@ export function AboutUsContent() {
           </div>
         </section>
 
-        {/* 3. Three Pillars */}
-        <section className="sig-pillars" style={{ padding: '60px 4vw' }}>
-          <small>Our Philosophy</small>
-          <h2 style={{ margin: '10px 0 8px' }}>Craft &amp; Distinction</h2>
-          <div className="sig-pillars-grid">
-            <div className="sig-pillar">
-              <h3>Haute Parfumerie</h3>
-              <p>Composed in France with rare natural essences and balanced modern sillage.</p>
-            </div>
-            <div className="sig-pillar">
-              <h3>Sacred Gemstones</h3>
-              <p>Six precious stones—Jade, Diamond, Ambre, Opal, Sapphire, and Onyx.</p>
-            </div>
-            <div className="sig-pillar">
-              <h3>Dual Presentation</h3>
-              <p>Every signature coffret pairs a 100 ml flacon with a 15 ml travel spray.</p>
-            </div>
+        <section className="maison-craft" aria-labelledby="craft-heading">
+          <img loading="lazy" src="/images/maison/blending.webp"
+            alt="A drop of fragrance falling into a glass beaker beside jasmine flowers" />
+          <div className="craft-copy">
+            <small>Our philosophy</small>
+            <h2 id="craft-heading">Craft &amp; Distinction</h2>
+            <ol>
+              <li>
+                <h3>Haute Parfumerie</h3>
+                <p>In France, our perfumer balances rare natural essences to give each scent its own trail.</p>
+              </li>
+              <li>
+                <h3>Sacred Gemstones</h3>
+                <p>Six stones inspire six fragrances, from the brightness of Jade to the depth of Onyx.</p>
+              </li>
+              <li>
+                <h3>Dual Presentation</h3>
+                <p>A 100 ml flacon for home and a 15 ml travel spray carry the same scent in two sizes.</p>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -173,7 +176,7 @@ export function AboutUsContent() {
         <section className="edition-cover">
           <div className="blotter-photo" role="img" aria-label="Two scent strips held in the light"/>
           <article><small>Inside the atelier</small><h2>The blotter test</h2><p>Try Jade and Opal on separate paper strips. Give each one a little air. Look for the brightness of bergamot on the first strip and the rose and jasmine of Opal on the second. Set them aside and return later to compare the traces of vanilla.</p>
-          <Link href="/stone-to-scent" className="edition-link">From stone to scent →</Link></article>
+          <Link href="/collection?category=gemstone-collection" className="edition-link">Explore the Gemstone Collection →</Link></article>
         </section>
         <section
           style={{

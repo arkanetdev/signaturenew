@@ -224,18 +224,14 @@ export function House({
   );
   const discover = (
     <div className="house-links">
-      <Link href="/stone-to-scent" onClick={close}>
-        From stone to scent
-      </Link>
-      <Link href="/#icons" onClick={close}>
-        Signature Icons
-      </Link>
-      <Link href="/showcase" onClick={close}>
-        Fragrance showcase
-      </Link>
       {entries.some((p) => p.slug === 'discovery-set') && (
         <Link href="/collection/discovery-set" onClick={close}>
           Discovery Set
+        </Link>
+      )}
+      {entries.some((p) => p.slug.endsWith('-diffuser')) && (
+        <Link href="/collection?category=home-fragrances" onClick={close}>
+          Diffuser Set
         </Link>
       )}
       <Link href="/boutiques" onClick={close}>

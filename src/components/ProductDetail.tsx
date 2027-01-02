@@ -80,7 +80,8 @@ export function ProductDetail({
   ];
   const activeMainImage = galleryImages[selectedGalleryIndex]?.src || bottleImage;
   const activeLabel = galleryImages[selectedGalleryIndex]?.label || '';
-  const isCampaignSlide = activeLabel === 'Campaign';
+  const portraitBox = boxImage?.endsWith('-coffret.webp');
+  const isScene = activeLabel === 'Campaign' || (portraitBox && activeLabel === 'Packshot');
   const guide = wardrobe[p.slug];
   const profile = new Set(p.allNotes?.map((n) => n.toLowerCase()));
   const score = (other: Product) =>
@@ -174,8 +175,8 @@ export function ProductDetail({
                       fill
                       sizes="96px"
                       className={
-                        img.label === 'Campaign'
-                          ? 'object-cover'
+                        img.label === 'Campaign' || img.src.endsWith('-coffret.webp')
+                          ? 'object-contain'
                           : 'object-contain p-1.5 mix-blend-multiply'
                       }
                       onError={(e) => {
@@ -208,12 +209,17 @@ export function ProductDetail({
                   );
                 }
               }}
-              className="relative w-full max-sm:max-h-[40svh] aspect-square bg-[#f8f8f8] rounded-[16px] overflow-hidden flex items-center justify-center"
+              className={`relative mx-auto min-w-0 overflow-hidden rounded-[16px] bg-[#f8f8f8] flex items-center justify-center ${
+                portraitBox ? 'aspect-[3/4] w-full max-w-[55svh] max-sm:max-w-[38svh]' : 'w-full max-sm:max-h-[45svh] aspect-square'
+              }`}
             >
-              {/* Main Image */}
+              {activeLabel === 'Campaign' && (
+                <div aria-hidden className="absolute inset-0 scale-125 bg-cover bg-center blur-xl"
+                  style={{ backgroundImage: 'url("' + activeMainImage + '")' }} />
+              )}
               <div
                 className={`relative flex items-center justify-center transition-all duration-300 ${
-                  isCampaignSlide ? 'w-full h-full' : 'w-[94%] h-[94%]'
+                  isScene ? 'w-full h-full' : 'w-[94%] h-[94%]'
                 }`}
               >
                 <Image
@@ -225,8 +231,8 @@ export function ProductDetail({
                   priority
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   className={
-                    isCampaignSlide
-                      ? 'object-cover transition-all duration-300'
+                    isScene
+                      ? 'object-contain transition-all duration-300'
                       : 'object-contain mix-blend-multiply transition-all duration-300'
                   }
                   onError={(e) => {

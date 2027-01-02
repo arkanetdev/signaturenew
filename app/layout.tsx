@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { House } from '@/components/House';
 import { publicCatalogue } from '@/lib/serverStorage';
@@ -8,9 +8,9 @@ export const dynamic = 'force-dynamic';
 import { OrganizationJsonLd } from '@/components/JsonLd';
 import { constructMetadata } from '@/lib/seo';
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const montserrat = localFont({
+  src: '../public/fonts/Montserrat-latin.woff2',
+  weight: '400 700',
   display: 'swap',
 });
 

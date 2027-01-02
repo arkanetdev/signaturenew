@@ -180,7 +180,6 @@ export function MegaMenu({
             </div>
             <div>
               <p className="nav-range-title">Explore</p>
-              <Link href="/showcase" onClick={close}>Fragrance showcase</Link>
               <Link href="/blog" onClick={close}>
                 Journal
               </Link>

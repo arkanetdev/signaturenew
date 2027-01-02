@@ -75,7 +75,6 @@ export function PortraitQuiz({ items, gem = false }: { items: ProductCardItem[];
           <div className="edition-tools">
             <button onClick={() => choose(answers.slice(0, -1))}>← Back</button>
             <button onClick={() => choose([])}>Start again</button>
-            {!gem && <Link href="/stone-to-scent">Find your stone →</Link>}
           </div>
         </div>
       )}

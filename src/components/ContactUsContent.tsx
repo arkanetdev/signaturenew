@@ -366,13 +366,13 @@ export function ContactUsContent() {
           </div>
 
           {/* Right Side: Full Height Rose Fragrance Packaging Image */}
-          <div className="lg:col-span-6 min-h-[360px] lg:min-h-full relative border-t lg:border-t-0 lg:border-l border-black/10">
+          <div className="lg:col-span-6 aspect-[1398/1080] lg:aspect-auto lg:min-h-full relative border-t lg:border-t-0 lg:border-l border-black/10">
             <Image
               src="/images/pdf-extracted-named/power-of-scent-rose-packaging-black.webp"
-              alt="Signature Paris Rose Eau de Parfum Packaging"
+              alt="Signature perfume bottle on a palette of pigments"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
+              className="object-contain object-center bg-[#eee]"
             />
           </div>
 

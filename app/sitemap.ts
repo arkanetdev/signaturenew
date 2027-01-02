@@ -11,14 +11,12 @@ export default async function sitemap() {
     '',
     '/collection',
     '/discover',
-    '/stone-to-scent',
     ...categories
       .filter((c) =>
         ['gemstone', 'lights', 'pos', 'femme-homme', 'home-fragrances', 'discovery-set'].includes(c.id),
       )
       .map((c) => '/editions/' + c.slug),
     '/boutiques',
-    '/showcase',
     '/about',
     '/blog',
     '/careers',

@@ -106,7 +106,7 @@ export function BlogArticleDetailContent({ slug }: BlogArticleDetailContentProps
             fill
             priority
             sizes="(max-width: 1600px) 100vw, 1580px"
-            className={(article.heroImage || article.image) === '/Signature/aura-travel-refill-studio.webp' ? "blog-flacon" : "object-cover object-center"}
+            className={(article.heroImage || article.image) === '/Signature/aura-travel-refill-studio.webp' ? "blog-flacon" : "object-contain object-center"}
           />
         </div>
 
@@ -307,11 +307,11 @@ export function BlogArticleDetailContent({ slug }: BlogArticleDetailContentProps
                   className="relative w-full aspect-[16/11] bg-[#f5f5f5] rounded-[8px] overflow-hidden mb-3.5 block"
                 >
                   <Image
-                    src={nextArt.image}
+                    src={nextArt.image === '/Signature/aura-travel-refill-studio.webp' ? '/images/products/aura-duo-transparent.webp' : nextArt.image}
                     alt={nextArt.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className="object-contain transition-transform duration-500 ease-out"
                   />
                 </Link>
 

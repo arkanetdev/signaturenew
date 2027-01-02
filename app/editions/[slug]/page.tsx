@@ -64,9 +64,9 @@ export default async function Page({ params }: Props) {
           <p>{copy}</p>
           <Link
             className="edition-link"
-            href={category.id === 'gemstone' ? '/stone-to-scent' : categoryHref(slug)}
+            href={categoryHref(slug)}
           >
-            {category.id === 'gemstone' ? 'Find your stone' : 'Explore the collection'} →
+            Explore the collection →
           </Link>
         </article>
       </section>

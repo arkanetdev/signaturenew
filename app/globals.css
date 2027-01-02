@@ -535,3 +535,18 @@
 .store-panel{width:min(1080px,95vw);max-height:92svh;margin:auto;padding:0;background:white;color:#251f1b;overscroll-behavior:contain}
 .store-panel::backdrop{background:#100f0db3}
 body:has(.store-panel[open]){overflow:hidden}
+
+/* Frame the editorial heroes around the bottle, clear of the page title. */
+section:has(> div > div > img:is(.hero-img-blog, .hero-img-contact, .hero-img-career)) {
+  min-height: clamp(430px, 49vw, 100svh);
+}
+img.hero-img-career, img.hero-img-blog, img.hero-img-contact {
+  object-position: 68% center;
+  transform: none;
+}
+@media (max-width: 767px) {
+  section:has(> div > div > img:is(.hero-img-blog, .hero-img-contact, .hero-img-career)) {
+    min-height: min(165vw, 85svh);
+  }
+  img.hero-img-career, img.hero-img-blog, img.hero-img-contact { object-position: 69% center; }
+}

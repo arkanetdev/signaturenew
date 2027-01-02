@@ -368,10 +368,8 @@
 
 @media (min-width: 761px) {
   .sig-home .frames>div[data-campaign="Jade"] img {
-    width: min(68%, 130vh);
-    left: 30%;
-    object-position: 50% 42%;
-    mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
+    width: 100%;
+    left: 0;
   }
 }
 
@@ -3412,7 +3410,7 @@
 #gemstone-edit .gem-scene img,#start #lights-edit>img {
   width:100%;height:100%;object-fit:cover;display:block;animation:none;clip-path:none;
 }
-#gemstone-edit .gem-scene img {position:absolute;inset:0;object-position:50% 52%}
+#gemstone-edit .gem-scene img {position:absolute;inset:0;object-position:50% 51%}
 #gemstone-edit .gem-scene:not([data-stone="jade"]) img {
   object-fit:contain;padding:10% 0;filter:drop-shadow(10px 15px 12px #21130844);
 }
@@ -4122,7 +4120,7 @@ details.house-guide.gem-quiz {padding:28px 0}
   object-fit: cover;
   filter: url("#icon-set-shadow");
   mix-blend-mode: multiply;
-  transform: scale(1.035);
+  transform: scale(1.06);
 }
 #icons .grid .bottle-pair:has(img + img)::after {
   content: "+" / "";
@@ -4143,16 +4141,6 @@ details.house-guide.gem-quiz {padding:28px 0}
   position: absolute;
   inset: 0;
   opacity: 1;
-  --framing: translateY(-3%) scale(1.22);
-}
-#editions-track .edition-box[data-product="homme-noir"] {
-  --framing: translate(-7%, -8%) scale(1.42);
-}
-#editions-track .edition-box[data-product="femme-ivory"] {
-  --framing: translate(-8%, -13%) scale(1.55);
-}
-#editions-track .edition-box[data-product="femme-blush"] {
-  --framing: translate(-6%, -6%) scale(1.48);
 }
 #editions-track .edition-backdrop {
   padding: 0;
@@ -4163,7 +4151,7 @@ details.house-guide.gem-quiz {padding:28px 0}
 #editions-track .edition-coffret {
   padding: 0;
   filter: none;
-  transform: var(--framing);
+  object-fit: contain;
 }
 #icons .grid .bottle-pair::after,
 .edition-plus {
@@ -4830,7 +4818,7 @@ html[data-nav-tone] header.house-bar img[alt*="Signature"] {
 }
 @media (min-width: 761px) {
   .sig-home #campaign [data-campaign="Jade"] picture img {
-    object-position: 69% center !important;
+    object-position: 70% center !important;
   }
   .sig-home #start > section#home .sig-cm-col.sig-cm-editorial {
     height: clamp(470px, 42vw, 690px) !important;
@@ -4846,4 +4834,118 @@ html[data-nav-tone] header.house-bar img[alt*="Signature"] {
 }
 .sig-home #home .sig-cm-photo:has(.is-studio)::after {
   background: linear-gradient(transparent 48%, #1a1714ed 83%);
+}
+
+/* About — Craft & Distinction */
+.house-story .maison-craft {
+  position: relative;
+  isolation: isolate;
+  background: #1a1714;
+  color: white;
+  text-align: left;
+}
+.maison-craft > img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.maison-craft::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1a1714 34%, #1a1714eb 42%, transparent 69%);
+  z-index: -1;
+}
+.maison-craft .craft-copy {
+  width: min(51%, 760px);
+  padding: clamp(38px, 4vw, 76px) 0 clamp(30px, 3vw, 60px) 6vw;
+}
+.sig-home #start.house-story .craft-copy small {
+  color: #dfcfb6;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: 11px;
+}
+.sig-home #start .craft-copy h2 {
+  color: white;
+  font-size: clamp(26px, 2.6vw, 46px);
+  margin: 10px 0 28px;
+  line-height: 1.15;
+}
+.craft-copy ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: detail;
+  max-width: 530px;
+}
+.craft-copy li {
+  position: relative;
+  border-top: 1px solid #ffffff40;
+  padding: 18px 0 18px 44px;
+  counter-increment: detail;
+}
+.craft-copy li::before {
+  content: counter(detail, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 20px;
+  font-size: 12px;
+  color: #dfcfb6;
+  letter-spacing: .1em;
+}
+.sig-home #start .craft-copy h3 {
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin: 0 0 5px;
+}
+.sig-home #start.house-story .craft-copy p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #faf8f4;
+  margin: 0;
+  max-width: 48ch;
+}
+@media (max-width: 800px) {
+  .maison-craft > img { position: static; width: 100%; height: 56vw; display: block; }
+  .maison-craft::before { display: none; }
+  .maison-craft .craft-copy { width: 100%; padding: 28px 6vw 18px; }
+  .craft-copy ol { max-width: none; }
+  .craft-copy li { padding-left: 34px; }
+}
+
+/* Keep the flacons inside the photographic area on narrow and ultrawide displays. */
+@media (min-width: 761px) {
+  .sig-home #campaign { max-height: 75vw; }
+  .sig-home #campaign .frames > div[data-day="true"] img {
+    object-position: 63% center !important;
+  }
+}
+@media (max-width: 760px) {
+  .sig-home #campaign { height: calc(146vw + 142px); }
+  .sig-home #campaign .frames > div[data-day="true"] img {
+    height: calc(100% - 142px);
+    object-position: 50% center !important;
+    mask-image: linear-gradient(black 91%, transparent);
+  }
+  .sig-home #campaign .frames > div[data-day="true"] .caption {
+    bottom: 34px;
+  }
+  .sig-home #campaign .frames > div[data-day="true"]::after {
+    background: none;
+  }
+}
+.sig-home #start #home .sig-cm-photo img.is-editorial {
+  object-position: center 50% !important;
+}
+@media (max-width: 600px) {
+  .sig-home #start > section#home .sig-cm-col.sig-cm-editorial {
+    height: clamp(320px, 92vw, 480px) !important;
+  }
 }

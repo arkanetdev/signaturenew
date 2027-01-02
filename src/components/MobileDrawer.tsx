@@ -47,7 +47,6 @@ export function MobileDrawer({ close }: { close: () => void }) {
           <Link href={shopAll} onClick={close}>
             Shop all fragrances
           </Link>
-          <Link href="/showcase" onClick={close}>Fragrance showcase</Link>
           <details>
             <summary>Collections</summary>
             {groups.map((group) => (

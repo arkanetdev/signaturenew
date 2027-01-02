@@ -404,7 +404,7 @@
 }
 .house-selection .nav-merit-thumb .bottle-pair > img + img,
 .house-drop .nav-merit-thumb .bottle-pair > img + img {
-  scale: 1.22;
+  scale: 1;
 }
 .studio-card:focus-visible {
   outline: 1px solid #655c50;
@@ -518,16 +518,12 @@ img[src="/bottle/celi"] { rotate: -0.18deg; }
 .sig-home #collection .bottle-pair:has(> img[src="/assets/discovery-set.webp"]) {
   overflow: hidden;
 }
-.sig-home #collection .nav-merit-thumb img[src="/assets/diamond-diffuser.webp"] {
-  height: 104%;
-  top: -0.5%;
-  max-height: none;
-  object-fit: cover;
-}
-.sig-home #collection .nav-merit-thumb img[src="/assets/discovery-set.webp"] {
-  height: 185%;
-  top: -55%;
-  max-height: none;
+.sig-home #collection .nav-merit-thumb .bottle-pair > img:is([src="/assets/diamond-diffuser.webp"], [src="/assets/discovery-set.webp"]) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  translate: none;
 }
 @media (min-width: 1151px) {
   .sig-home #start #collection .nav-merit-sub {letter-spacing: .075em; font-size: clamp(10px, .88vw, 12px)}
@@ -577,4 +573,18 @@ img[src="/bottle/celi"] { rotate: -0.18deg; }
 }
 @media(max-height:540px) and (max-width:960px){
   .sig-home #start #campaign {min-height:480px}
+}
+
+/* The square mini-box photographs include a wide white studio margin. */
+:is(a, button):is(:hover, :focus-visible) [data-packshot][src*="-mini-box."],
+:is(a, button):is(:hover, :focus-visible) .nav-merit-thumb .bottle-pair img + img[src*="-mini-box."] {
+  scale: 1.28;
+}
+:is(a, button):is(:hover, :focus-visible) [data-packshot]:not([src*="-mini-box."]) {
+  scale: 1.04;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-packshot], .nav-merit-thumb .bottle-pair img + img {
+    transition: opacity .42s ease, transform .5s ease, scale .5s ease;
+  }
 }
